@@ -3,7 +3,7 @@
  * @type {RequestHandler}
  */
 export const viewStatus = (request, response) => {
-  const { scope } = request.app.locals;
+  const { scope } = response.locals;
 
   return response.render("status", {
     title: response.locals.__("status.title"),
