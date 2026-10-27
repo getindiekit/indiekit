@@ -74,6 +74,17 @@ export const codeValidator = async (request, response, next) => {
       );
     }
 
+    // A code issued without scope was for authentication only. It can be
+    // exchanged for a profile URL, but not for an access token: an empty
+    // scope is invalid, and Indiekit would treat a token without one as
+    // allowing `create`.
+    // @see {@link https://indieauth.spec.indieweb.org/#redeeming-the-authorization-code}
+    if (!isProfileExchange && !verifiedToken.scope) {
+      throw IndiekitError.badRequest(
+        response.locals.__("BadRequestError.invalidValue", "code"),
+      );
+    }
+
     request.verifiedToken = {
       ...verifiedToken,
       client_id: verifiedToken.client_id,
