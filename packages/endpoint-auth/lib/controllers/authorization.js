@@ -130,14 +130,17 @@ export const authorizationController = (options = {}) => ({
         );
       }
 
-      // Add client information to locals
-      request.app.locals.client = await getClientInformation(String(client_id));
-
-      // Use PKCE if code challenge parameters provided
-      request.app.locals.usePkce = code_challenge && code_challenge_method;
+      // Save client information and whether PKCE is used with the request, not
+      // in locals shared by every request, so the consent page shows those of
+      // the client that is asking
+      const client = await getClientInformation(String(client_id));
+      const hasPkce = Boolean(code_challenge && code_challenge_method);
 
       // Create Pushed Authorization Request (PAR) URI
-      const requestUri = createRequestUri(request);
+      const requestUri = createRequestUri(request, {
+        client,
+        usePkce: hasPkce,
+      });
 
       // Build authorization URL and redirect to consent form
       const consentUrl = new URL(`${request.baseUrl}/consent`, application.url);
