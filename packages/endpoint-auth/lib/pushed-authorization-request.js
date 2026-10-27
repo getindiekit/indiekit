@@ -8,13 +8,27 @@
  */
 
 /**
+ * An authorization request together with what the consent page needs to show
+ * about it, which belongs to the request rather than to locals shared by all
+ * of them
+ * @typedef {IndieAuthAuthorizationRequest & SavedConsentData} SavedAuthorizationRequest
+ */
+
+/**
+ * @typedef {object} SavedConsentData
+ * @property {ClientInformation} [client] - Client that made the request
+ * @property {boolean} [usePkce] - Whether the request uses PKCE
+ */
+
+/**
  * Create a PAR URI
  * @param {Request} request - Request
+ * @param {SavedConsentData} [data] - Data to save with the request
  * @returns {string} OAuth request URI
  */
-export const createRequestUri = (request) => {
+export const createRequestUri = (request, data = {}) => {
   const reference = crypto.randomUUID();
-  request.app.locals[reference] = request.query;
+  request.app.locals[reference] = { ...request.query, ...data };
 
   return "urn:ietf:params:oauth:request_uri:" + reference;
 };
@@ -22,7 +36,7 @@ export const createRequestUri = (request) => {
 /**
  * Get data from PAR URI
  * @param {Request} request - Request
- * @returns {IndieAuthAuthorizationRequest} Saved authorization request
+ * @returns {SavedAuthorizationRequest} Saved authorization request
  */
 export const getRequestUriData = (request) => {
   const { request_uri } = request.query;
@@ -33,4 +47,5 @@ export const getRequestUriData = (request) => {
 
 /**
  * @import { Request } from "express"
+ * @import { ClientInformation } from "./client.js"
  */

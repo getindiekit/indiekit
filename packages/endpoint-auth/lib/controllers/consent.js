@@ -21,16 +21,19 @@ export const consentController = {
     }
 
     try {
-      const { me, redirect_uri, scope } = getRequestUriData(request);
+      const { client, me, redirect_uri, scope, usePkce } =
+        getRequestUriData(request);
       const authType = scope === undefined ? "authenticate" : "authorize";
 
       if (process.env.PASSWORD_SECRET) {
         return response.render("consent", {
           title: response.locals.__(`auth.consent.${authType}.title`),
           authType,
+          client,
           me,
           redirect_uri,
           scopeItems: getScopeItems(scope, response),
+          usePkce,
         });
       }
       return response.redirect(request.baseUrl + "/new-password?setup=true");
@@ -53,12 +56,14 @@ export const consentController = {
 
     let scope = request.body?.scope;
     const {
+      client,
       client_id,
       code_challenge,
       code_challenge_method,
       me,
       redirect_uri,
       state,
+      usePkce,
     } = getRequestUriData(request);
     const authType = scope === undefined ? "authenticate" : "authorize";
 
@@ -67,10 +72,12 @@ export const consentController = {
       return response.status(422).render("consent", {
         title: response.locals.__(`auth.consent.${authType}.title`),
         authType,
+        client,
         errors: errors.mapped(),
         me,
         redirect_uri,
         scopeItems: getScopeItems(scope, response),
+        usePkce,
       });
     }
 
