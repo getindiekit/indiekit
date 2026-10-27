@@ -65,9 +65,11 @@ export const locals = (Indiekit) =>
       // Validation schemas
       request.app.locals.validationSchemas = Indiekit.validationSchemas;
 
-      // Persist scope and token
-      request.app.locals.scope ||= request.session?.scope;
-      request.app.locals.token ||= request.session?.access_token;
+      // Scope and token of this session, for the views that show or use them.
+      // Not in app locals: those are shared by every request, so they would
+      // hold whichever session set them first.
+      response.locals.scope = request.session?.scope;
+      response.locals.token = request.session?.access_token;
 
       return next();
     } catch (error) {
