@@ -126,11 +126,11 @@ export const TextareaFieldComponent = class extends HTMLElement {
 
     // Generate Markdown link syntax (without adding `https:`)
     // Place cursor within empty brackets for easier URL pasting
-    document.addEventListener(
+    this.addEventListener(
       "click",
       function (event) {
         const linkButton = /** @type {HTMLElement} */ (event.target)?.closest(
-          ".link",
+          ".editor-toolbar .link",
         );
 
         if (!linkButton) {
