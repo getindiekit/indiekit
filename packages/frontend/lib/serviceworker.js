@@ -17,10 +17,12 @@ async function updateAssetCache() {
     const assetCache = await caches.open(assetCacheName);
 
     // These items won’t block the installation of the service worker
-    assetCache.addAll(["/app.webmanifest"]);
+    // Relative URLs resolve against this script’s URL, so work if Indiekit is
+    // served from a subpath
+    assetCache.addAll(["app.webmanifest"]);
 
     // These items must be cached for service worker to complete installation
-    await assetCache.addAll(["APP_CSS_PATH", "APP_JS_PATH", "/offline"]);
+    await assetCache.addAll(["APP_CSS_PATH", "APP_JS_PATH", "offline"]);
   } catch (error) {
     console.error("Error updating asset cache", error);
   }
@@ -175,7 +177,7 @@ addEventListener("fetch", (event) => {
           // CACHE or OFFLINE PAGE
           return (
             responseFromCache ||
-            (await caches.match("/offline")) ||
+            (await caches.match("offline")) ||
             new Response("Offline", {
               status: 503,
               headers: { "Content-Type": "text/plain" },

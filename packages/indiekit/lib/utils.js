@@ -66,6 +66,59 @@ export const getUrl = (request) => {
 };
 
 /**
+ * Get base path from application URL
+ *
+ * Indiekit can be served from a subpath of a domain (for example, behind a
+ * reverse proxy at `https://website.example/indiekit`). The base path is the
+ * pathname of the configured application URL, without a trailing slash, or an
+ * empty string if Indiekit is served from the root of a domain.
+ * @param {string} [applicationUrl] - Configured application URL
+ * @returns {string} Base path, i.e. `/indiekit`, or `""`
+ */
+export const getBasePath = (applicationUrl) => {
+  if (!applicationUrl || !URL.canParse(applicationUrl)) {
+    return "";
+  }
+
+  const { pathname } = new URL(applicationUrl);
+
+  return pathname.replace(/\/+$/, "");
+};
+
+/**
+ * Prefix a root-relative path with base path
+ *
+ * Leaves alone anything that isn’t a root-relative path (absolute URLs,
+ * protocol-relative URLs, relative paths, fragments) and any path that already
+ * starts with the base path.
+ * @param {string} path - Path, i.e. `/status`
+ * @param {string} [basePath] - Base path, i.e. `/indiekit`
+ * @returns {string} Prefixed path, i.e. `/indiekit/status`
+ */
+export const withBasePath = (path, basePath) => {
+  if (
+    !basePath ||
+    typeof path !== "string" ||
+    !path.startsWith("/") ||
+    path.startsWith("//") ||
+    path.startsWith("/\\")
+  ) {
+    return path;
+  }
+
+  if (
+    path === basePath ||
+    path.startsWith(`${basePath}/`) ||
+    path.startsWith(`${basePath}?`) ||
+    path.startsWith(`${basePath}#`)
+  ) {
+    return path;
+  }
+
+  return path === "/" ? `${basePath}/` : basePath + path;
+};
+
+/**
  * Get package JSON object
  * @param {string} filePath - File path
  * @returns {{description?: string, version?: string}} package.json

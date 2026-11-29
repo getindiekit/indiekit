@@ -1,10 +1,10 @@
-import { getUrl } from "./utils.js";
+import { getUrl, withBasePath } from "./utils.js";
 
 /**
  * Get provided endpoint URL, else add path to application URL
  *
  * An endpoint with no URL, as its plug-in isn’t installed, is left out.
- * @param {Partial<IndiekitApplicationConfig>} application - Application configuration
+ * @param {Partial<IndiekitApplicationConfig & IndiekitApplicationLocals>} application - Application configuration
  * @param {Request} request - Request
  * @returns {Partial<Record<EndpointName, string>>} Endpoint URLs
  */
@@ -38,7 +38,8 @@ export const getEndpointUrls = (application, request) => {
 
     endpoints[endpoint] = URL.canParse(value)
       ? value
-      : new URL(value, getUrl(request)).href;
+      : new URL(withBasePath(value, application.basePath), getUrl(request))
+          .href;
   }
 
   return endpoints;

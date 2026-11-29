@@ -16,6 +16,7 @@ import { getInstalledPlugins } from "./lib/plugins.js";
 import { getPostTemplate } from "./lib/post-template.js";
 import { getPostTypes } from "./lib/post-types.js";
 import { getMediaStore, getStore } from "./lib/store.js";
+import { getBasePath } from "./lib/utils.js";
 
 const require = createRequire(import.meta.url);
 const package_ = require("./package.json");
@@ -60,6 +61,8 @@ export const Indiekit = class {
     // `config.application.url`, so the configured value has to be read here to
     // stay distinguishable from one derived from a request.
     this.applicationUrl = config.application?.url;
+    // Path Indiekit is served from, if not the root of a domain
+    this.basePath = getBasePath(this.applicationUrl);
     this.collections = new Map();
     this.collectionIndexes = new Map();
     this.endpoints = new Set();

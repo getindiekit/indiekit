@@ -86,6 +86,8 @@ declare global {
 
   /** Values `lib/middleware/locals.js` adds to the application for each request */
   interface IndiekitApplicationLocals {
+    /** Path application served from, taken from pathname of configured `url` */
+    basePath: string;
     /** Database collections, keyed by name */
     collections: Map<string, Collection>;
     /** Locale used for the current request */

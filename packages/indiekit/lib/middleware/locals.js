@@ -4,7 +4,7 @@ import { sha1 } from "@indiekit/util";
 import { getEndpointUrls } from "../endpoints.js";
 import { getNavigation } from "../navigation.js";
 import { getShortcuts } from "../shortcuts.js";
-import { getUrl } from "../utils.js";
+import { getBasePath, getUrl, withBasePath } from "../utils.js";
 
 const jsHash = sha1(await scripts());
 const cssHash = sha1(await styles());
@@ -25,15 +25,26 @@ export const locals = (Indiekit) =>
       // Application
       const { application } = Indiekit.config;
 
+      application.basePath = getBasePath(Indiekit.applicationUrl);
       application.collections = Indiekit.collections;
       application.localeUsed = response.locals.getLocale();
       application.package = Indiekit.package;
-      application.shortcuts = getShortcuts(Indiekit, response);
+      application.shortcuts = getShortcuts(
+        Indiekit,
+        response,
+        application.basePath,
+      );
       application.url = Indiekit.applicationUrl || getUrl(request);
 
       if (request.accepts("html")) {
-        application.cssPath = `/assets/app-${cssHash}.css`;
-        application.jsPath = `/assets/app-${jsHash}.js`;
+        application.cssPath = withBasePath(
+          `/assets/app-${cssHash}.css`,
+          application.basePath,
+        );
+        application.jsPath = withBasePath(
+          `/assets/app-${jsHash}.js`,
+          application.basePath,
+        );
 
         // Only update if serving HTML to prevent wrong session link being shown
         application.navigation = getNavigation(Indiekit, request, response);

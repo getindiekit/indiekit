@@ -32,7 +32,7 @@
 {% from "user/macro.njk" import user with context %}
 {% from "warning-text/macro.njk" import warningText with context %}
 {% from "widget/macro.njk" import widget with context %}
-{% set assetBase = assetPath | default("/assets") %}
+{% set assetBase = assetPath | default(application.basePath ~ "/assets") %}
 {% set appClasses = "app" + (" " + appClasses if appClasses) + (" app--minimalui" if minimalui) %}
 {% set mainClasses = "main" + (" " + mainClasses if mainClasses) %}
 <!DOCTYPE html>
@@ -53,10 +53,10 @@
   </style>
 
   <link rel="stylesheet" href="{{ application.cssPath | url(application.url) }}">
-  <link rel="alternate" href="{{ "feed.jf2" | url(application.url) }}" type="application/jf2feed+json" title="JF2 Feed">
+  <link rel="alternate" href="{{ (application.basePath ~ "/feed.jf2") | url(application.url) }}" type="application/jf2feed+json" title="JF2 Feed">
   <link rel="apple-touch-icon" href="{{ (assetBase ~ "/app-icon-180-any.png") | url(application.url) }}">
   <link rel="icon" href="{{ (assetBase ~ "/icon.svg") | url(application.url) }}">
-  <link rel="manifest" href="{{ "app.webmanifest" | url(application.url) }}">
+  <link rel="manifest" href="{{ (application.basePath ~ "/app.webmanifest") | url(application.url) }}">
 
   <meta name="supported-color-schemes" content="light dark">
   <meta name="theme-color" content="{{ themeColor(application.themeColor) }}" media="(prefers-color-scheme: light)">
@@ -109,8 +109,8 @@
 <script type="module">
   if (navigator.serviceWorker) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/serviceworker.js", {
-        scope: "/"
+      navigator.serviceWorker.register("{{ application.basePath }}/serviceworker.js", {
+        scope: "{{ application.basePath }}/"
       });
       if (navigator.serviceWorker.controller) {
         navigator.serviceWorker.controller.postMessage({
