@@ -36,4 +36,10 @@ describe("indiekit/lib/shortcuts", () => {
     assert.notEqual(result[0].url, "/foo");
     assert.equal(result[0].url, "/bar");
   });
+
+  it("Returns shortcut items within base path", () => {
+    const result = getShortcuts(indiekit, response, "/indiekit");
+
+    assert.equal(result[0].url, "/indiekit/bar");
+  });
 });

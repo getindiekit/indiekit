@@ -1,3 +1,5 @@
+import { withBasePath } from "./utils.js";
+
 /**
  * Shortcut item, as rendered
  * @typedef {Pick<IndiekitShortcutItem, "name"|"url"> &
@@ -10,9 +12,10 @@
  * Get shortcuts
  * @param {IndiekitInstance} Indiekit - Indiekit instance
  * @param {Response} response - Response
+ * @param {string} [basePath] - Path Indiekit is served from, i.e. `/indiekit`
  * @returns {ShortcutItem[]} Shortcuts
  */
-export const getShortcuts = (Indiekit, response) => {
+export const getShortcuts = (Indiekit, response, basePath = "") => {
   const { database, endpoints } = Indiekit;
 
   /**
@@ -37,6 +40,9 @@ export const getShortcuts = (Indiekit, response) => {
   }
 
   for (const item of shortcuts) {
+    // Resolve URL within path Indiekit is served from
+    item.url = withBasePath(item.url, basePath);
+
     // Translate text strings
     item.name = response.locals.__(item.name);
 
@@ -44,7 +50,10 @@ export const getShortcuts = (Indiekit, response) => {
     if (item.iconName) {
       item.icons = [
         {
-          src: `/assets/shortcut-icon-96-${item.iconName}.png`,
+          src: withBasePath(
+            `/assets/shortcut-icon-96-${item.iconName}.png`,
+            basePath,
+          ),
           sizes: "96x96",
         },
       ];

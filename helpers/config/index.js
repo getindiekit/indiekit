@@ -52,6 +52,7 @@ export const testConfig = async (options) => {
       name: "Test configuration",
       timeZone: "UTC",
       tokenEndpoint: options?.application?.tokenEndpoint,
+      url: options?.application?.url,
     },
     plugins: ["@indiekit-test/store", ...(options.plugins || [])],
     publication: {

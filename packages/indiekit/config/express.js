@@ -5,12 +5,14 @@ import makeDebug from "debug";
 import express from "express";
 import fileUpload from "express-fileupload";
 
+import { basePath } from "../lib/middleware/base-path.js";
 import * as error from "../lib/middleware/error.js";
 import { forceHttps } from "../lib/middleware/force-https.js";
 import { internationalisation } from "../lib/middleware/internationalisation.js";
 import { locals } from "../lib/middleware/locals.js";
 import { logging } from "../lib/middleware/logging.js";
 import { routes } from "../lib/routes.js";
+import { getBasePath } from "../lib/utils.js";
 import { views } from "../lib/views.js";
 
 const debug = makeDebug(`indiekit:express`);
@@ -60,14 +62,17 @@ export const expressConfig = (Indiekit) => {
   // Log requests
   app.use(logging);
 
+  // Prefix root-relative URLs if served from a subpath
+  app.use(basePath);
+
   // Views
   debug(`Add view engine and templates`);
   app.set("views", views(Indiekit));
   app.engine("njk", templates(app).render);
   app.set("view engine", "njk");
 
-  // Routes
-  app.use(routes(Indiekit));
+  // Routes, mounted at the path of the application URL, if it has one
+  app.use(getBasePath(Indiekit.applicationUrl) || "/", routes(Indiekit));
 
   // Handle errors
   debug(`Add error handling middlewares`);

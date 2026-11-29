@@ -99,8 +99,12 @@ export const IndieAuth = class {
       try {
         const { application } = request.app.locals;
         const applicationUrl = getCanonicalUrl(application.url);
-        const { href: clientId } = new URL("id", applicationUrl);
-        const { href: callbackUrl } = new URL("session/auth", applicationUrl);
+        const basePath = application.basePath || "";
+        const { href: clientId } = new URL(`${basePath}/id`, applicationUrl);
+        const { href: callbackUrl } = new URL(
+          `${basePath}/session/auth`,
+          applicationUrl,
+        );
 
         const { redirect } = request.query;
         this.redirectUri = redirect

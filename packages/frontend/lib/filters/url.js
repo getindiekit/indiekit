@@ -57,6 +57,7 @@ export const imageUrl = (string, application, kwargs) => {
   }
 
   const imageResizePath = path.join(
+    application.basePath || "/",
     application.imageEndpoint,
     modifierPath,
     encodeURIComponent(string),

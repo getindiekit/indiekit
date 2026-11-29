@@ -5,6 +5,7 @@
  */
 export const testApplication = (values) => ({
   authorizationEndpoint: "/auth",
+  basePath: "",
   collections: new Map(),
   introspectionEndpoint: "/auth/introspect",
   locale: "en",
