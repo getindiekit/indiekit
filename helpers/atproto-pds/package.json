@@ -6,7 +6,7 @@
   "license": "MIT",
   "dependencies": {
     "@atproto/api": "^0.32.0",
-    "@atproto/common-web": "^0.5.17",
+    "@atproto/common-web": "^0.5.20",
     "@atproto/lex-data": "^0.1.10"
   }
 }
