@@ -16,7 +16,7 @@ describe("endpoint-posts GET /posts/:uid/delete", () => {
   it("Redirects to post page if no delete permissions", async () => {
     const result = await request
       .get(`/posts/123/delete`)
-      .set("cookie", testCookie({ scope: "create" }));
+      .set("cookie", await testCookie({ scope: "create" }));
 
     assert.equal(result.status, 302);
     assert.match(result.text, /Found. Redirecting to \/posts\/(.*)/);

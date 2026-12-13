@@ -13,7 +13,7 @@ describe("indiekit GET /plugins/endpoint-micropub", () => {
   it("Returns installed plug-in detail page", async () => {
     const response = await request
       .get("/plugins/@indiekit-endpoint-micropub")
-      .auth(testToken(), { type: "bearer" });
+      .auth(await testToken(), { type: "bearer" });
     const { document } = new JSDOM(response.text).window;
     const $title = document.querySelector("title");
 

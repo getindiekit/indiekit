@@ -19,7 +19,7 @@ describe("endpoint-syndicate POST /syndicate", () => {
   before(async () => {
     await request
       .post("/micropub")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .send("h=entry")
       .send("name=foobar")
@@ -35,7 +35,7 @@ describe("endpoint-syndicate POST /syndicate", () => {
           source_url: "https://website.example/notes/foobar/",
           redirect_uri: "/posts/12345",
         },
-        access_token: testToken(),
+        access_token: await testToken(),
       });
 
     assert.equal(result.status, 302);

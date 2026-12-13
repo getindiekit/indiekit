@@ -17,7 +17,7 @@ describe("endpoint-files POST /files/upload", () => {
   it("Uploads the files it can and says how many", async () => {
     const result = await request
       .post("/files/upload")
-      .set("cookie", testCookie())
+      .set("cookie", await testCookie())
       .attach("file", getFixture("file-types/photo.jpg", false), "photo.jpg")
       .attach("file", getFixture("file-types/photo.jpg", false), "photo2.jpg");
 

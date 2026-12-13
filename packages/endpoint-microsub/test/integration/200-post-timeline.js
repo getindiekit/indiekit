@@ -13,7 +13,7 @@ const server = await testServer({
   plugins: ["@indiekit/endpoint-microsub"],
 });
 const request = supertest.agent(server);
-const cookie = testCookie();
+const cookie = await testCookie();
 
 // Indiekit uses ‘indiekit’ as its default database, not ‘test’
 const database = client.db("indiekit");

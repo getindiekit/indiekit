@@ -12,7 +12,7 @@ describe("endpoint-auth GET /auth/token", () => {
   it("Returns active access token", async () => {
     const result = await request
       .get("/auth/token")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json");
 
     assert.equal(result.status, 200);

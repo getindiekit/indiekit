@@ -14,7 +14,7 @@ describe("endpoint-media POST /media", () => {
     const photo = getFixture("file-types/photo.jpg", false);
     const result = await request
       .post("/media")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .attach("file", photo, "photo1.jpg")
       .attach("file", photo, "photo2.jpg");

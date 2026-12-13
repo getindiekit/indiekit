@@ -24,7 +24,7 @@ describe("endpoint-posts GET /posts/create?url=&name=", () => {
   it("Pre-fills the URL field and name of a bookmark", async () => {
     const response = await request
       .get("/posts/create")
-      .set("cookie", testCookie())
+      .set("cookie", await testCookie())
       .query({ type: "bookmark" })
       .query({ url: "https://example.website/article" })
       .query({ name: "An article" });
@@ -40,7 +40,7 @@ describe("endpoint-posts GET /posts/create?url=&name=", () => {
   it("Puts the URL in the content of a post type with no URL field", async () => {
     const response = await request
       .get("/posts/create")
-      .set("cookie", testCookie())
+      .set("cookie", await testCookie())
       .query({ type: "note" })
       .query({ url: "https://example.website/article" });
     const dom = new JSDOM(response.text);
@@ -54,7 +54,7 @@ describe("endpoint-posts GET /posts/create?url=&name=", () => {
   it("Ignores a name for a post type with no name field", async () => {
     const response = await request
       .get("/posts/create")
-      .set("cookie", testCookie())
+      .set("cookie", await testCookie())
       .query({ type: "note" })
       .query({ name: "Not a note title" });
     const dom = new JSDOM(response.text);

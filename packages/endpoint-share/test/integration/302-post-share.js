@@ -15,8 +15,8 @@ describe("endpoint-share POST /share", () => {
   it("Posts content and redirects back to share page", async () => {
     const result = await request
       .post("/share")
-      .set("cookie", testCookie())
-      .send(`access_token=${testToken()}`)
+      .set("cookie", await testCookie())
+      .send(`access_token=${await testToken()}`)
       .send("name=Foobar")
       .send("content=Test+of+sharing+a+bookmark")
       .send("bookmark-of=https://example.website");

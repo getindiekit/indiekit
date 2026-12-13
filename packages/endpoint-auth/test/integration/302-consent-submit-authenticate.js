@@ -37,7 +37,7 @@ describe("endpoint-auth POST /auth/consent", () => {
       .send({ password: "foo" });
     const code =
       new URL(result.headers.location).searchParams.get("code") ?? "MISSING";
-    const decoded = verifyToken(code);
+    const decoded = await verifyToken(code);
 
     assert.equal(result.status, 302);
     assert.match(result.headers.location, /code=(.*)&iss=(.*)&state=(.*)/);

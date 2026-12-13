@@ -11,7 +11,9 @@ const request = supertest.agent(server);
 
 describe("endpoint-posts GET /posts", () => {
   it("Returns no published posts (no database)", async () => {
-    const response = await request.get("/posts").set("cookie", testCookie());
+    const response = await request
+      .get("/posts")
+      .set("cookie", await testCookie());
     const { document } = new JSDOM(response.text).window;
     const $title = document.querySelector("title");
     const $heading = document.querySelector(".section__title");

@@ -6,7 +6,7 @@ import { testDatabase } from "@indiekit-test/database";
 import { mockAgent } from "@indiekit-test/mock-agent";
 import { testServer } from "@indiekit-test/server";
 import { testToken } from "@indiekit-test/token";
-import jwt from "jsonwebtoken";
+import { SignJWT } from "jose";
 import supertest from "supertest";
 
 await mockAgent("endpoint-syndicate");
@@ -25,7 +25,7 @@ describe("endpoint-syndicate POST /syndicate", () => {
 
     await request
       .post("/micropub")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .send("h=entry")
       .send("name=foobar")
@@ -34,13 +34,14 @@ describe("endpoint-syndicate POST /syndicate", () => {
 
   it("Syndicates recent post (via Netlify webhook)", async () => {
     const sha256 = createHash("sha256").update("foo").digest("hex");
+    const signature = await new SignJWT({ iss: "netlify", sha256 })
+      .setProtectedHeader({ alg: "HS256", typ: "JWT" })
+      .setIssuedAt()
+      .sign(new TextEncoder().encode(webhookSecret));
     const result = await request
       .post("/syndicate")
       .set("accept", "application/json")
-      .set(
-        "x-webhook-signature",
-        jwt.sign({ iss: "netlify", sha256 }, webhookSecret),
-      )
+      .set("x-webhook-signature", signature)
       .send({ url: "https://website.example" });
 
     assert.equal(result.status, 200);

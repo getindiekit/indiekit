@@ -18,7 +18,7 @@ describe("endpoint-micropub POST /micropub", () => {
   it("Creates post with normalised categories", async () => {
     const response = await request
       .post("/micropub")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .send("h=entry")
       .send("name=Foobar")
@@ -29,7 +29,7 @@ describe("endpoint-micropub POST /micropub", () => {
 
     const result = await request
       .get("/micropub")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .query({ q: "source" })
       .query({ url: response.headers.location });

@@ -17,7 +17,7 @@ describe("endpoint-micropub POST /micropub", () => {
   before(async () => {
     response = await request
       .post("/micropub")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .send({
         type: ["h-entry"],
         properties: {
@@ -31,7 +31,7 @@ describe("endpoint-micropub POST /micropub", () => {
   it("Returns 403 error action not supported (by scope)", async () => {
     const result = await request
       .post("/micropub")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .send({
         action: "foo",

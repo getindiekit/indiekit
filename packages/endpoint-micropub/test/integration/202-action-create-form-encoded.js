@@ -14,7 +14,7 @@ describe("endpoint-micropub POST /micropub", () => {
   it("Creates post (form-encoded)", async () => {
     const result = await request
       .post("/micropub")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .send("h=entry")
       .send("name=Foobar")

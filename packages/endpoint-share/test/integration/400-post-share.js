@@ -13,7 +13,7 @@ describe("endpoint-share POST /share", () => {
   it("Returns 400 error publishing post", async () => {
     const response = await request
       .post("/share")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .send("name=Foobar")
       .send("content=Test+of+sharing+a+bookmark")
       .send("bookmark-of=https://example.website");

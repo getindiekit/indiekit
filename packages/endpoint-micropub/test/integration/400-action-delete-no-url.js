@@ -13,7 +13,7 @@ describe("endpoint-micropub POST /micropub", () => {
     const result = await request
       .post("/micropub")
       .accept("application/json")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .send({
         action: "delete",
       });

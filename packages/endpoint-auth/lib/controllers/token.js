@@ -22,7 +22,7 @@ export const tokenController = (options = {}) => ({
 
     const tokenData = { me, ...(scope && { scope }) };
     const accessToken = {
-      access_token: signToken(tokenData, "90d"),
+      access_token: await signToken(tokenData, "90d"),
       token_type: "Bearer",
       ...tokenData,
     };

@@ -12,7 +12,7 @@ describe("endpoint-auth POST /auth/introspect", () => {
   it("Returns inactive access token", async () => {
     const result = await request
       .post("/auth/introspect")
-      .auth(testToken({ invalid: true }), { type: "bearer" })
+      .auth(await testToken({ invalid: true }), { type: "bearer" })
       .set("accept", "application/json");
 
     assert.equal(result.status, 200);

@@ -20,7 +20,7 @@ describe("endpoint-syndicate POST /syndicate", () => {
     for (const name of ["foo", "bar"]) {
       await request
         .post("/micropub")
-        .auth(testToken(), { type: "bearer" })
+        .auth(await testToken(), { type: "bearer" })
         .set("accept", "application/json")
         .send("h=entry")
         .send(`name=${name}`)
@@ -31,7 +31,7 @@ describe("endpoint-syndicate POST /syndicate", () => {
   it("Syndicates every post awaiting syndication, oldest first", async () => {
     const result = await request
       .post("/syndicate")
-      .query({ token: testToken() })
+      .query({ token: await testToken() })
       .set("accept", "application/json");
 
     assert.equal(result.status, 200);
@@ -60,7 +60,7 @@ describe("endpoint-syndicate POST /syndicate", () => {
   it("Has nothing left to syndicate afterwards", async () => {
     const result = await request
       .post("/syndicate")
-      .query({ token: testToken() })
+      .query({ token: await testToken() })
       .set("accept", "application/json");
 
     assert.equal(

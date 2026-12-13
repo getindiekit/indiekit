@@ -13,7 +13,7 @@ describe("endpoint-auth POST /auth/token", () => {
   // Every code this server issues records the profile URL it authorizes, so
   // a code without one is not one this server issued.
   it("Returns error redeeming a code without a profile URL", async () => {
-    const code = signToken({
+    const code = await signToken({
       client_id: "https://client.example",
       redirect_uri: "https://client.example/redirect",
       scope: "create",

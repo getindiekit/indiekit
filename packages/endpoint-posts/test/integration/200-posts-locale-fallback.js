@@ -39,7 +39,9 @@ const server = await testServer({
 const request = supertest.agent(server);
 
 const getDocument = async () => {
-  const response = await request.get("/posts").set("cookie", testCookie());
+  const response = await request
+    .get("/posts")
+    .set("cookie", await testCookie());
 
   return new JSDOM(response.text).window.document;
 };

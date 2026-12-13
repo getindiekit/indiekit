@@ -24,7 +24,7 @@ describe("endpoint-media POST /media", () => {
   before(async () => {
     response = await request
       .post("/media")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .attach("file", getFixture("file-types/photo.jpg", false), "photo.jpg");
   });
@@ -32,7 +32,7 @@ describe("endpoint-media POST /media", () => {
   it("Deletes file", async () => {
     const result = await request
       .post("/media")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .send({
         action: "delete",
         url: response.header.location,

@@ -21,7 +21,7 @@ const getDocument = async (query) => {
   const response = await request
     .get("/posts")
     .query(query)
-    .set("cookie", testCookie());
+    .set("cookie", await testCookie());
 
   return new JSDOM(response.text).window.document;
 };

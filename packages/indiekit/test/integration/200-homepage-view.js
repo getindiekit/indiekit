@@ -13,7 +13,7 @@ describe("indiekit GET /", () => {
   it("Homepage redirects to status page", async () => {
     const response = await request
       .get("/")
-      .auth(testToken(), { type: "bearer" });
+      .auth(await testToken(), { type: "bearer" });
     const { document } = new JSDOM(response.text).window;
     const $title = document.querySelector("title");
 

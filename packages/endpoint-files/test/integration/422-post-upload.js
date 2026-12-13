@@ -13,7 +13,7 @@ describe("endpoint-files POST /posts/create", () => {
   it("Returns 422 error invalid form submission", async () => {
     const response = await request
       .post("/files/upload")
-      .set("cookie", testCookie());
+      .set("cookie", await testCookie());
     const { document } = new JSDOM(response.text).window;
     const $title = document.querySelector("title");
     const $fileError = document.querySelector(

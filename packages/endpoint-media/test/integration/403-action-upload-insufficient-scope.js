@@ -13,7 +13,7 @@ describe("endpoint-media POST /media", () => {
   it("Returns 403 error token has insufficient scope", async () => {
     const result = await request
       .post("/media")
-      .auth(testToken({ scope: "foo" }), { type: "bearer" })
+      .auth(await testToken({ scope: "foo" }), { type: "bearer" })
       .set("accept", "application/json")
       .attach("file", getFixture("file-types/photo.jpg", false), "photo.jpg");
 

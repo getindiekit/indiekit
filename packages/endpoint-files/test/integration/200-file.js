@@ -17,7 +17,7 @@ describe("endpoint-files GET /files/:uid", () => {
   it("Returns uploaded file", async () => {
     const response = await request
       .get(`/files/123`)
-      .set("cookie", testCookie());
+      .set("cookie", await testCookie());
     const { document } = new JSDOM(response.text).window;
     const $title = document.querySelector("title");
 

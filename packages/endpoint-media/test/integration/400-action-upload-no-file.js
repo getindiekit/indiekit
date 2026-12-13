@@ -12,7 +12,7 @@ describe("endpoint-media POST /media", () => {
   it("Returns 400 error no file included in request", async () => {
     const result = await request
       .post("/media")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json");
 
     assert.equal(result.status, 400);

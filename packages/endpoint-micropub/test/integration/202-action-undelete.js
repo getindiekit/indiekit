@@ -24,7 +24,7 @@ describe("endpoint-micropub POST /micropub", () => {
     // Create post
     response = await request
       .post("/micropub")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .send({
         type: ["h-entry"],
         properties: {
@@ -33,16 +33,19 @@ describe("endpoint-micropub POST /micropub", () => {
       });
 
     // Delete post
-    await request.post("/micropub").auth(testToken(), { type: "bearer" }).send({
-      action: "delete",
-      url: response.header.location,
-    });
+    await request
+      .post("/micropub")
+      .auth(await testToken(), { type: "bearer" })
+      .send({
+        action: "delete",
+        url: response.header.location,
+      });
   });
 
   it("Un-deletes post", async () => {
     const result = await request
       .post("/micropub")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .send({
         action: "undelete",
         url: response.header.location,

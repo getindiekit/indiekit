@@ -22,13 +22,13 @@ describe("endpoint-media GET /media?q=source&uid=*", () => {
   before(async () => {
     await request
       .post("/media")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .attach("file", getFixture("file-types/photo.jpg", false), "photo.jpg");
 
     const result = await request
       .get("/media")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .query({ q: "source" });
 
@@ -38,7 +38,7 @@ describe("endpoint-media GET /media?q=source&uid=*", () => {
   it("Returns properties for a file by uid", async () => {
     const result = await request
       .get("/media")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .query({ q: "source" })
       .query({ uid: seededUid });

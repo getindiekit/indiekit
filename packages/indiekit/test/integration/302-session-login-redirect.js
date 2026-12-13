@@ -12,7 +12,7 @@ describe("indiekit GET /session/login", () => {
   it("Login redirects authenticated user to homepage", async () => {
     const result = await request
       .get("/session/login")
-      .set("cookie", testCookie());
+      .set("cookie", await testCookie());
 
     assert.equal(result.headers.location, "/");
   });

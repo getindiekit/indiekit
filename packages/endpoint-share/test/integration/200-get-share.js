@@ -11,7 +11,9 @@ const request = supertest.agent(server);
 
 describe("endpoint-share GET /share", () => {
   it("Returns share page", async () => {
-    const response = await request.get("/share").set("cookie", testCookie());
+    const response = await request
+      .get("/share")
+      .set("cookie", await testCookie());
     const { document } = new JSDOM(response.text).window;
     const $title = document.querySelector("title");
 

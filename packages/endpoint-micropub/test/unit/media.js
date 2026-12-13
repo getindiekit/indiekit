@@ -16,7 +16,7 @@ const files = {
   },
 };
 const mediaEndpoint = "https://media-endpoint.example";
-const token = testToken();
+const token = await testToken();
 
 describe("endpoint-micropub/lib/media", () => {
   /**

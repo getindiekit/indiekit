@@ -10,7 +10,9 @@ const request = supertest.agent(server);
 
 describe("endpoint-files GET /files/:uid", () => {
   it("Returns 404 error file not found", async () => {
-    const result = await request.get("/files/404").set("cookie", testCookie());
+    const result = await request
+      .get("/files/404")
+      .set("cookie", await testCookie());
 
     assert.equal(result.status, 404);
     assert.equal(

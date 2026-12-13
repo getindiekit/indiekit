@@ -14,7 +14,7 @@ describe("endpoint-micropub POST /micropub", () => {
     const result = await request
       .post("/micropub")
       .accept("application/json")
-      .auth(testToken({ scope: "create foo" }), { type: "bearer" })
+      .auth(await testToken({ scope: "create foo" }), { type: "bearer" })
       .send({ action: "foo", url: "https://website.example/foo" });
 
     assert.equal(result.status, 400);

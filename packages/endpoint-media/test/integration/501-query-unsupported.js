@@ -12,7 +12,7 @@ describe("endpoint-media POST /media?q=foo", () => {
   it("Returns 501 error unsupported parameter provided", async () => {
     const result = await request
       .get("/media")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .query({ q: "foo" });
 

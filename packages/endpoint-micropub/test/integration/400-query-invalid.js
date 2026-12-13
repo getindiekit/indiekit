@@ -12,7 +12,7 @@ describe("endpoint-micropub GET /micropub?foo=bar", () => {
   it("Returns 400 error query parameter not provided", async () => {
     const result = await request
       .get("/micropub")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .query({ foo: "bar" });
 

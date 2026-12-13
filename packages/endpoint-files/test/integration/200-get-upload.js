@@ -13,7 +13,7 @@ describe("endpoint-files GET /files/:uid/delete", () => {
   it("Returns upload new file page", async () => {
     const response = await request
       .get("/files/upload")
-      .set("cookie", testCookie());
+      .set("cookie", await testCookie());
     const { document } = new JSDOM(response.text).window;
     const $title = document.querySelector("title");
     const $input = document.querySelector("input[name=file][multiple]");

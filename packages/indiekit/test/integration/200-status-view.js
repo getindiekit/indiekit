@@ -13,7 +13,7 @@ describe("indiekit GET /status", () => {
   it("Returns status page", async () => {
     const response = await request
       .get("/status")
-      .auth(testToken(), { type: "bearer" });
+      .auth(await testToken(), { type: "bearer" });
     const { document } = new JSDOM(response.text).window;
     const $title = document.querySelector("title");
 

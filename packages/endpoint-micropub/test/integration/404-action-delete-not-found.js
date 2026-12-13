@@ -16,7 +16,7 @@ describe("endpoint-micropub POST /micropub", () => {
   it("Returns 404 error post not found performing action", async () => {
     const result = await request
       .post("/micropub")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .send({
         action: "delete",

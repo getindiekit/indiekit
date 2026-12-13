@@ -17,7 +17,7 @@ describe("endpoint-syndicate POST /syndicate", () => {
   it("Returns no post records", async () => {
     const result = await request
       .post("/syndicate")
-      .query({ token: testToken() })
+      .query({ token: await testToken() })
       .set("accept", "application/json");
 
     assert.equal(result.status, 200);

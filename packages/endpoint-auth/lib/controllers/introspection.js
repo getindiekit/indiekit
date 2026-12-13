@@ -5,10 +5,12 @@ export const introspectionController = {
    * Access token verification request
    *
    * Redeem verified authorization code for a profile URL.
-   * @type {RequestHandler}
+   * @param {Request} request - Express request
+   * @param {Response} response - Express response
+   * @returns {Promise<Response|void>} Response
    * @see {@link https://indieauth.spec.indieweb.org/#access-token-verification}
    */
-  post(request, response) {
+  async post(request, response) {
     try {
       let token = request.body?.token;
 
@@ -21,7 +23,7 @@ export const introspectionController = {
         return response.json({ active: false });
       }
 
-      let accessToken = verifyToken(token);
+      let accessToken = await verifyToken(token);
       accessToken = {
         active: true,
         ...accessToken,
@@ -37,5 +39,5 @@ export const introspectionController = {
 };
 
 /**
- * @import { RequestHandler } from "express"
+ * @import { Request, Response } from "express"
  */

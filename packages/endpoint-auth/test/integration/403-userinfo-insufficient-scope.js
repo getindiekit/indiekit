@@ -12,7 +12,7 @@ describe("endpoint-auth GET /auth/userinfo", () => {
   it("Returns 403 error if token has no profile scope", async () => {
     const result = await request
       .get("/auth/userinfo")
-      .auth(testToken({ scope: "create" }), { type: "bearer" })
+      .auth(await testToken({ scope: "create" }), { type: "bearer" })
       .set("accept", "application/json");
 
     assert.equal(result.status, 403);

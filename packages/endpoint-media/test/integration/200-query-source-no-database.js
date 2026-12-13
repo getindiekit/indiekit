@@ -12,7 +12,7 @@ describe("endpoint-media GET /media?q=source", () => {
   it("Returns empty list of uploaded files (no database)", async () => {
     const result = await request
       .get("/media")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .query({ q: "source" });
 

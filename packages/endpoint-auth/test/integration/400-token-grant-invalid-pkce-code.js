@@ -27,7 +27,7 @@ describe("endpoint-auth POST /auth/token", () => {
   });
 
   it("Returns 401 error fails PKCE code challenge", async () => {
-    const code = signToken({
+    const code = await signToken({
       access_token: "token",
       client_id: "https://auth-endpoint.example",
       code_challenge: codeChallenge,

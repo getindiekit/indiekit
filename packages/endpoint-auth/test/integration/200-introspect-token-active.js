@@ -12,7 +12,7 @@ describe("endpoint-auth POST /auth/introspect", () => {
   it("Returns active access token", async () => {
     const result = await request
       .post("/auth/introspect")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json");
 
     assert.equal(result.status, 200);
@@ -26,7 +26,7 @@ describe("endpoint-auth POST /auth/introspect", () => {
     const result = await request
       .post("/auth/introspect")
       .type("form")
-      .send({ token: testToken() })
+      .send({ token: await testToken() })
       .set("accept", "application/json");
 
     assert.equal(result.status, 200);
