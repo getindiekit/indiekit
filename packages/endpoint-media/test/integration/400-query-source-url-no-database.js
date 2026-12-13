@@ -12,7 +12,7 @@ describe("endpoint-media GET /media?q=source&url=*", () => {
   it("Returns 400 error source URL not found (no database)", async () => {
     const result = await request
       .get("/media")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .query({ q: "source" })
       .query({ url: "https://website.example/photo.jpg" });

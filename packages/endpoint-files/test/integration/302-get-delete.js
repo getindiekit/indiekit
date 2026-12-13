@@ -16,7 +16,7 @@ describe("endpoint-files GET /files/:uid/delete", () => {
   it("Redirects to file page if no delete permissions", async () => {
     const result = await request
       .get(`/files/123/delete`)
-      .set("cookie", testCookie({ scope: "media" }));
+      .set("cookie", await testCookie({ scope: "media" }));
 
     assert.equal(result.status, 302);
     assert.match(result.text, /Found. Redirecting to \/files\/(.*)/);

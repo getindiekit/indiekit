@@ -16,7 +16,9 @@ const request = supertest.agent(server);
 
 describe("endpoint-share GET /share", () => {
   it("Renders a checkbox for each syndication target", async () => {
-    const response = await request.get("/share").set("cookie", testCookie());
+    const response = await request
+      .get("/share")
+      .set("cookie", await testCookie());
     const { document } = new JSDOM(response.text).window;
     const $$inputs = /** @type {NodeListOf<HTMLInputElement>} */ (
       document.querySelectorAll(

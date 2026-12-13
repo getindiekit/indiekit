@@ -12,7 +12,7 @@ describe("indiekit GET /not-found", () => {
   it("Returns 404", async () => {
     const result = await request
       .get("/not-found")
-      .auth(testToken(), { type: "bearer" });
+      .auth(await testToken(), { type: "bearer" });
 
     assert.equal(result.status, 404);
   });

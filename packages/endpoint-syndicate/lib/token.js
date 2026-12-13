@@ -1,17 +1,17 @@
 import { IndiekitError } from "@indiekit/error";
 import { getSecret } from "@indiekit/util";
-import jwt from "jsonwebtoken";
+import { jwtVerify, SignJWT } from "jose";
 
 /**
  * Find bearer token in request
  * @param {Partial<Pick<Request, "body"|"headers"|"query">>} request - Request
- * @returns {string} Bearer token
+ * @returns {Promise<string>} Bearer token
  */
-export const findBearerToken = (request) => {
+export const findBearerToken = async (request) => {
   const signature = request.headers?.["x-webhook-signature"];
   if (typeof signature === "string" && request.body?.url) {
-    const verifiedToken = verifyToken(signature);
-    const bearerToken = signToken(verifiedToken, request.body.url);
+    const verifiedToken = await verifyToken(signature);
+    const bearerToken = await signToken(verifiedToken, request.body.url);
     return bearerToken;
   }
 
@@ -30,45 +30,46 @@ export const findBearerToken = (request) => {
 };
 
 /**
+ * Get key used to sign or verify tokens
+ * @param {string} name - Name of environment variable holding secret
+ * @returns {Uint8Array} Secret key
+ */
+const getKey = (name) => new TextEncoder().encode(getSecret(name));
+
+/**
  * Generate short-lived bearer token with update scope
- * @param {JwtPayload} verifiedToken - JSON Web Token
+ * @param {JWTPayload} verifiedToken - JSON Web Token
  * @param {string} url - Publication URL
- * @returns {string} Signed JSON Web Token
+ * @returns {Promise<string>} Signed JSON Web Token
  */
 export const signToken = (verifiedToken, url) =>
-  jwt.sign(
-    {
-      me: url,
-      scope: "update",
-    },
-    getSecret("SECRET"),
-    {
-      expiresIn: "10m",
-    },
-  );
+  new SignJWT({
+    me: url,
+    scope: "update",
+  })
+    .setProtectedHeader({ alg: "HS256", typ: "JWT" })
+    .setIssuedAt()
+    .setExpirationTime("10m")
+    .sign(getKey("SECRET"));
 
 /**
  * Verify that token provided by signature was issued by Netlify
  * @param {string} signature - JSON Web Signature
- * @returns {JwtPayload} JSON Web Token payload
- * @throws {JsonWebTokenError} Signature invalid
+ * @returns {Promise<JWTPayload>} JSON Web Token payload
+ * @throws {JOSEError} Signature invalid
  * @see {@link https://docs.netlify.com/site-deploys/notifications/#payload-signature}
  */
-export const verifyToken = (signature) => {
-  const payload = jwt.verify(signature, getSecret("WEBHOOK_SECRET"), {
+export const verifyToken = async (signature) => {
+  const { payload } = await jwtVerify(signature, getKey("WEBHOOK_SECRET"), {
     algorithms: ["HS256"],
-    issuer: ["netlify"],
+    issuer: "netlify",
   });
-
-  // Netlify signs webhooks with an object payload
-  if (typeof payload === "string") {
-    throw new jwt.JsonWebTokenError("Signature payload is not an object");
-  }
 
   return payload;
 };
 
 /**
  * @import { Request } from "express"
- * @import { JsonWebTokenError, JwtPayload } from "jsonwebtoken"
+ * @import { JWTPayload } from "jose"
+ * @import { JOSEError } from "jose/errors"
  */

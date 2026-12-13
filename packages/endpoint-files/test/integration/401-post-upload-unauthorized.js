@@ -20,7 +20,7 @@ describe("endpoint-files POST /files/upload", () => {
   it("Returns 401 error uploading file", async () => {
     const response = await request
       .post("/files/upload")
-      .set("cookie", testCookie({ scope: "profile" }))
+      .set("cookie", await testCookie({ scope: "profile" }))
       .attach("file", getFixture("file-types/photo.jpg", false), "photo.jpg");
     const { document } = new JSDOM(response.text).window;
     const $p = document.querySelector(`notification-banner[type="error"] p`);
@@ -33,7 +33,7 @@ describe("endpoint-files POST /files/upload", () => {
   it("Returns 401 error uploading several files", async () => {
     const response = await request
       .post("/files/upload")
-      .set("cookie", testCookie({ scope: "profile" }))
+      .set("cookie", await testCookie({ scope: "profile" }))
       .attach("file", getFixture("file-types/photo.jpg", false), "photo.jpg")
       .attach("file", getFixture("file-types/photo.jpg", false), "photo2.jpg");
 

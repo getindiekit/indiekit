@@ -14,7 +14,7 @@ const server = await testServer({
   plugins: ["@indiekit/syndicator-mastodon"],
 });
 const request = supertest.agent(server);
-const token = testToken({ scope: "create" });
+const token = await testToken({ scope: "create" });
 
 describe("endpoint-syndicate POST /syndicate", () => {
   before(async () => {

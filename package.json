@@ -79,7 +79,6 @@
     "@types/html-to-text": "^9.0.4",
     "@types/i18n": "^0.13.12",
     "@types/jsdom": "^30.0.0",
-    "@types/jsonwebtoken": "^9.0.10",
     "@types/lodash": "^4.17.28",
     "@types/mime-types": "^3.0.1",
     "@types/mock-req-res": "^1.1.6",

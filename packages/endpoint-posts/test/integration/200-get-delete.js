@@ -17,7 +17,7 @@ describe("endpoint-posts GET /posts/:uid/delete", () => {
   it("Gets delete confirmation page", async () => {
     const response = await request
       .get(`/posts/123/delete`)
-      .set("cookie", testCookie());
+      .set("cookie", await testCookie());
     const { document } = new JSDOM(response.text).window;
     const $title = document.querySelector("title");
 

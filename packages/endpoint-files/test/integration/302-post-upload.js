@@ -17,7 +17,7 @@ describe("endpoint-files POST /files/upload", () => {
   it("Uploads file and redirects to files page", async () => {
     const result = await request
       .post("/files/upload")
-      .set("cookie", testCookie())
+      .set("cookie", await testCookie())
       .attach("file", getFixture("file-types/photo.jpg", false), "photo.jpg");
 
     assert.equal(result.status, 302);
@@ -27,7 +27,7 @@ describe("endpoint-files POST /files/upload", () => {
   it("Uploads several files and redirects to files page", async () => {
     const result = await request
       .post("/files/upload")
-      .set("cookie", testCookie())
+      .set("cookie", await testCookie())
       .attach("file", getFixture("file-types/photo.jpg", false), "photo.jpg")
       .attach("file", getFixture("file-types/photo.jpg", false), "photo2.jpg");
 

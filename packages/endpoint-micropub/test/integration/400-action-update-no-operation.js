@@ -19,7 +19,7 @@ describe("endpoint-micropub POST /micropub", () => {
   before(async () => {
     response = await request
       .post("/micropub")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .send({
         type: ["h-entry"],
         properties: {
@@ -32,7 +32,7 @@ describe("endpoint-micropub POST /micropub", () => {
     const result = await request
       .post("/micropub")
       .accept("application/json")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .send({
         action: "update",
         url: response.header.location,

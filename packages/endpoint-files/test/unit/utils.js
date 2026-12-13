@@ -25,7 +25,7 @@ describe("endpoint-files/lib/utils", () => {
     const result = await getFileProperties(
       "target-uid",
       "https://media-endpoint.example",
-      testToken(),
+      await testToken(),
     );
 
     assert.ok(result);

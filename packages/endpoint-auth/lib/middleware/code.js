@@ -54,7 +54,7 @@ export const codeValidator = async (request, response, next) => {
     // Verify the code before reading anything from it
     let verifiedToken;
     try {
-      verifiedToken = verifyToken(String(code));
+      verifiedToken = await verifyToken(String(code));
     } catch {
       throw IndiekitError.unauthorized(
         response.locals.__("UnauthorizedError.invalidToken"),

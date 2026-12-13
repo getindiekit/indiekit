@@ -19,7 +19,7 @@ describe("endpoint-syndicate POST /syndicate", () => {
   before(async () => {
     await request
       .post("/micropub")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .send("h=entry")
       .send("name=foobar")
@@ -33,7 +33,7 @@ describe("endpoint-syndicate POST /syndicate", () => {
       .post("/syndicate")
       .set("accept", "application/json")
       .query({ source_url: "https://website.example/notes/foobar/" })
-      .query({ token: testToken() });
+      .query({ token: await testToken() });
 
     assert.equal(result.status, 200);
     assert.equal(

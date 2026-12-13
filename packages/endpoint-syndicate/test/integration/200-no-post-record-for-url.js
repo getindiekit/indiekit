@@ -17,7 +17,7 @@ describe("endpoint-syndicate POST /syndicate", () => {
   it("Returns no post record for URL", async () => {
     const result = await request
       .post("/syndicate")
-      .query({ token: testToken() })
+      .query({ token: await testToken() })
       .set("accept", "application/json")
       .query({ source_url: "https://website.example/notes/foobar/" });
 

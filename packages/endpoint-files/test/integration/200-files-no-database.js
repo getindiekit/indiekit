@@ -11,7 +11,9 @@ const request = supertest.agent(server);
 
 describe("endpoint-files GET /files", () => {
   it("Returns no uploaded files (no database)", async () => {
-    const response = await request.get("/files").set("cookie", testCookie());
+    const response = await request
+      .get("/files")
+      .set("cookie", await testCookie());
     const { document } = new JSDOM(response.text).window;
     const $title = document.querySelector("title");
     const $p = document.querySelector(".main__container p");

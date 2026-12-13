@@ -27,7 +27,7 @@ describe("endpoint-auth POST /auth/token", () => {
   // as a different client must fail, whatever authorization request happened
   // most recently on the server.
   it("Rejects a code issued to a different client", async () => {
-    const code = signToken({
+    const code = await signToken({
       client_id: "https://other-client.example",
       me: "https://website.example",
       redirect_uri: "https://other-client.example/redirect",

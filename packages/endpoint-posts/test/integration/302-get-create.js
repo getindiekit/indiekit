@@ -12,7 +12,7 @@ describe("endpoint-posts GET /posts/create", () => {
   it("Redirects to posts page if no create permissions", async () => {
     const result = await request
       .get("/posts/create")
-      .set("cookie", testCookie({ scope: "update" }));
+      .set("cookie", await testCookie({ scope: "update" }));
 
     assert.equal(result.status, 302);
     assert.match(result.text, /Found. Redirecting to \/posts/);

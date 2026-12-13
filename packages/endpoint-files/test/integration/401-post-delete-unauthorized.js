@@ -17,7 +17,7 @@ describe("endpoint-files POST /files/:uid/delete", () => {
   it("Returns 401 error deleting file", async () => {
     const response = await request
       .post(`/files/401/delete`)
-      .set("cookie", testCookie())
+      .set("cookie", await testCookie())
       .send({ url: "https://website.example/401.jpg" });
     const { document } = new JSDOM(response.text).window;
     const $p = document.querySelector(`notification-banner[type="error"] p`);

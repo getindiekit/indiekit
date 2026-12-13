@@ -15,7 +15,7 @@ describe("indiekit (served from a subpath)", () => {
   it("Serves pages from within base path", async () => {
     const response = await request
       .get("/indiekit/status")
-      .auth(testToken(), { type: "bearer" });
+      .auth(await testToken(), { type: "bearer" });
 
     assert.equal(response.status, 200);
   });
@@ -23,7 +23,7 @@ describe("indiekit (served from a subpath)", () => {
   it("Doesn’t serve pages outside base path", async () => {
     const response = await request
       .get("/status")
-      .auth(testToken(), { type: "bearer" });
+      .auth(await testToken(), { type: "bearer" });
 
     assert.equal(response.status, 404);
   });
@@ -31,7 +31,7 @@ describe("indiekit (served from a subpath)", () => {
   it("Resolves asset and page URLs within base path", async () => {
     const response = await request
       .get("/indiekit/status")
-      .auth(testToken(), { type: "bearer" });
+      .auth(await testToken(), { type: "bearer" });
     const { document } = new JSDOM(response.text).window;
 
     const script = document.querySelector("script[src]")?.getAttribute("src");
@@ -75,7 +75,7 @@ describe("indiekit (served from a subpath)", () => {
   it("Fetches stylesheet from within base path", async () => {
     const response = await request
       .get("/indiekit/status")
-      .auth(testToken(), { type: "bearer" });
+      .auth(await testToken(), { type: "bearer" });
     const { document } = new JSDOM(response.text).window;
     const href = document
       .querySelector("link[rel=stylesheet]")

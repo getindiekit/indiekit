@@ -17,12 +17,12 @@ const request = supertest.agent(server);
 /**
  * Query published posts
  * @param {Record<string, number|string|string[]>} parameters - Query parameters
- * @returns {Test} Request
+ * @returns {Promise<Response>} Response
  */
-const query = (parameters) =>
+const query = async (parameters) =>
   request
     .get("/micropub")
-    .auth(testToken(), { type: "bearer" })
+    .auth(await testToken(), { type: "bearer" })
     .set("accept", "application/json")
     .query({ q: "source", ...parameters });
 
@@ -38,7 +38,7 @@ describe("endpoint-micropub GET /micropub?q=source&filter=*&category=*&post-type
     ]) {
       const created = await request
         .post("/micropub")
-        .auth(testToken(), { type: "bearer" })
+        .auth(await testToken(), { type: "bearer" })
         .set("accept", "application/json")
         .send(post);
       assert.ok(created.status < 300, `seed failed: ${created.text}`);
@@ -150,5 +150,5 @@ describe("endpoint-micropub GET /micropub?q=source&filter=*&category=*&post-type
 });
 
 /**
- * @import { Test } from "supertest"
+ * @import { Response } from "supertest"
  */

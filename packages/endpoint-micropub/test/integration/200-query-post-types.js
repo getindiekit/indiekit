@@ -12,7 +12,7 @@ describe("endpoint-micropub GET /micropub?q=post-types", () => {
   it("Returns available post types", async () => {
     const response = await request
       .get("/micropub")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .query({ q: "post-types" });
 

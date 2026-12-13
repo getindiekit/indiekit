@@ -22,7 +22,7 @@ describe("endpoint-auth POST /auth/token", () => {
   });
 
   it("Returns 400 error invalid `redirect_uri`", async () => {
-    const code = signToken({
+    const code = await signToken({
       access_token: "token",
       client_id: "https://auth-endpoint.example",
       me: "https://website.example",

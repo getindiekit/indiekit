@@ -12,7 +12,7 @@ describe("endpoint-micropub POST /micropub", () => {
   it("Returns 501 error deleting post without a database", async () => {
     const result = await request
       .post("/micropub")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .send({
         action: "delete",

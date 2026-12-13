@@ -24,7 +24,7 @@ describe("endpoint-posts GET /posts (after deleting a post)", () => {
   before(async () => {
     const created = await request
       .post("/micropub")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .send({
         type: ["h-entry"],
         properties: {
@@ -33,10 +33,13 @@ describe("endpoint-posts GET /posts (after deleting a post)", () => {
         },
       });
 
-    await request.post("/micropub").auth(testToken(), { type: "bearer" }).send({
-      action: "delete",
-      url: created.header.location,
-    });
+    await request
+      .post("/micropub")
+      .auth(await testToken(), { type: "bearer" })
+      .send({
+        action: "delete",
+        url: created.header.location,
+      });
   });
 
   it("Still lists posts once one of them has been deleted", async () => {

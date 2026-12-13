@@ -13,7 +13,7 @@ describe("endpoint-posts GET /posts/create", () => {
   it("Returns create new post page", async () => {
     const response = await request
       .get("/posts/create")
-      .set("cookie", testCookie())
+      .set("cookie", await testCookie())
       .query({ type: "note" });
     const { document } = new JSDOM(response.text).window;
     const $title = document.querySelector("title");

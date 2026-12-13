@@ -17,7 +17,7 @@ describe("endpoint-media POST /media", () => {
   it("Returns 415 error unsupported media type", async () => {
     const result = await request
       .post("/media")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .attach("file", getFixture("file-types/font.ttf", false), "font.ttf");
 

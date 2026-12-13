@@ -1,5 +1,5 @@
 import { Express } from "express-serve-static-core";
-import { JwtPayload } from "jsonwebtoken";
+import { JWTPayload } from "jose";
 
 declare global {
   namespace Express {
@@ -8,7 +8,7 @@ declare global {
        * Payload of a verified authorization code. Optional values are only
        * included when given in the authorization request.
        */
-      verifiedToken: JwtPayload & {
+      verifiedToken: JWTPayload & {
         client_id: string;
         code_challenge?: string;
         code_challenge_method?: string;

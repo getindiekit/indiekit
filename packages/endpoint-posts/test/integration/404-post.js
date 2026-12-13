@@ -12,7 +12,7 @@ describe("endpoint-posts GET /posts/:uid", () => {
   it("Returns 404 error post not found", async () => {
     const result = await request
       .get("/posts/404")
-      .auth(testToken(), { type: "bearer" });
+      .auth(await testToken(), { type: "bearer" });
 
     assert.equal(result.status, 404);
     assert.equal(

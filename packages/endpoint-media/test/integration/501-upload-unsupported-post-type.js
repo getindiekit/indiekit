@@ -19,7 +19,7 @@ describe("endpoint-media POST /media", () => {
   it("Returns 501 error unsupported post type", async () => {
     const result = await request
       .post("/media")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .attach("file", getFixture("file-types/video.mp4", false), "video.mp4");
 

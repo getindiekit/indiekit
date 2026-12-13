@@ -15,7 +15,9 @@ const request = supertest.agent(server);
 
 describe("endpoint-files GET /files", () => {
   it("Returns list of uploaded files", async () => {
-    const response = await request.get("/files").set("cookie", testCookie());
+    const response = await request
+      .get("/files")
+      .set("cookie", await testCookie());
     const { document } = new JSDOM(response.text).window;
     const $a = document.querySelector(".card__title a");
 
@@ -24,7 +26,9 @@ describe("endpoint-files GET /files", () => {
   });
 
   it("Shows a thumbnail for a photo but not for other media", async () => {
-    const response = await request.get("/files").set("cookie", testCookie());
+    const response = await request
+      .get("/files")
+      .set("cookie", await testCookie());
     const { document } = new JSDOM(response.text).window;
     const $$cards = [...document.querySelectorAll(".card")];
     const result = $$cards.map((card) =>

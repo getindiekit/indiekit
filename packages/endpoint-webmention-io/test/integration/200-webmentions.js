@@ -17,7 +17,7 @@ describe("endpoint-webmention-io GET /webmentions", () => {
   it("Returns list of webmentions", async () => {
     const response = await request
       .get("/webmentions")
-      .set("cookie", testCookie());
+      .set("cookie", await testCookie());
     const { document } = new JSDOM(response.text).window;
     const $p = document.querySelector(".card__body p");
 
@@ -28,7 +28,7 @@ describe("endpoint-webmention-io GET /webmentions", () => {
   it("Omits avatar if author has no photo", async () => {
     const response = await request
       .get("/webmentions")
-      .set("cookie", testCookie());
+      .set("cookie", await testCookie());
     const { document } = new JSDOM(response.text).window;
     const $img = document.querySelectorAll("img.avatar");
 
@@ -38,7 +38,7 @@ describe("endpoint-webmention-io GET /webmentions", () => {
   it("Escapes text from webmention sources", async () => {
     const response = await request
       .get("/webmentions")
-      .set("cookie", testCookie());
+      .set("cookie", await testCookie());
     const { document } = new JSDOM(response.text).window;
     const $mention = document.querySelectorAll(".mention")[1];
     const $name = $mention?.querySelector(".user__name");

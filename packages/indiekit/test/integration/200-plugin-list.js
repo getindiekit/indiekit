@@ -13,7 +13,7 @@ describe("indiekit GET /plugins", () => {
   it("Returns installed plug-ins page", async () => {
     const response = await request
       .get("/plugins")
-      .auth(testToken(), { type: "bearer" });
+      .auth(await testToken(), { type: "bearer" });
     const { document } = new JSDOM(response.text).window;
     const $title = document.querySelector("title");
 

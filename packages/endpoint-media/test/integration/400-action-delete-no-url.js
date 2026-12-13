@@ -13,7 +13,7 @@ describe("endpoint-media POST /media", () => {
     const result = await request
       .post("/media")
       .accept("application/json")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .send({
         action: "delete",
       });

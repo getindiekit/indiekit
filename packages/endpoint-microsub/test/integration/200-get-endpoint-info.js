@@ -15,7 +15,9 @@ const request = supertest.agent(server);
 
 describe("endpoint-microsub GET /microsub", () => {
   it("Returns endpoint information when no action given", async () => {
-    const response = await request.get("/microsub").set("cookie", testCookie());
+    const response = await request
+      .get("/microsub")
+      .set("cookie", await testCookie());
 
     assert.equal(response.status, 200);
     assert.equal(response.body.type, "microsub");

@@ -16,7 +16,7 @@ describe("endpoint-posts POST /posts/:uid/delete", () => {
   it("Deletes file and redirects to posts page", async () => {
     const result = await request
       .post(`/posts/123/delete`)
-      .set("cookie", testCookie())
+      .set("cookie", await testCookie())
       .send({ url: "https://website.example/foobar" });
 
     assert.equal(result.status, 302);

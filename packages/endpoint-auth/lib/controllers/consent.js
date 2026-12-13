@@ -43,10 +43,12 @@ export const consentController = {
 
   /**
    * Submit consent form
-   * @type {RequestHandler}
+   * @param {Request} request - Express request
+   * @param {Response} response - Express response
+   * @returns {Promise<Response|void>} Response
    * @see {@link https://indieauth.spec.indieweb.org/#authorization-response}
    */
-  post(request, response) {
+  async post(request, response) {
     const { application, publication } = request.app.locals;
 
     let scope = request.body?.scope;
@@ -82,7 +84,7 @@ export const consentController = {
     const canonicalMe = getCanonicalUrl(publication.me);
 
     // Create authorization code
-    const code = signToken({
+    const code = await signToken({
       client_id,
       ...(code_challenge && { code_challenge }),
       ...(code_challenge_method && { code_challenge_method }),
@@ -110,5 +112,5 @@ export const consentController = {
 };
 
 /**
- * @import { RequestHandler } from "express"
+ * @import { Request, RequestHandler, Response } from "express"
  */

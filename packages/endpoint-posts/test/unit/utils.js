@@ -313,7 +313,7 @@ describe("endpoint-posts/lib/utils", () => {
     const result = await getPostProperties(
       targetUid,
       micropubEndpoint,
-      testToken(),
+      await testToken(),
     );
 
     assert.ok(result);

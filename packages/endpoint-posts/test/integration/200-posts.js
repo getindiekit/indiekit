@@ -15,7 +15,9 @@ const request = supertest.agent(server);
 
 describe("endpoint-posts GET /posts", () => {
   it("Returns list of published posts", async () => {
-    const response = await request.get("/posts").set("cookie", testCookie());
+    const response = await request
+      .get("/posts")
+      .set("cookie", await testCookie());
     const { document } = new JSDOM(response.text).window;
     const $a = document.querySelector(".card__title a");
 

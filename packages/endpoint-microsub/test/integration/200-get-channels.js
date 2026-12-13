@@ -12,7 +12,7 @@ const server = await testServer({
   plugins: ["@indiekit/endpoint-microsub"],
 });
 const request = supertest.agent(server);
-const cookie = testCookie();
+const cookie = await testCookie();
 
 describe("endpoint-microsub GET /microsub?action=channels", () => {
   before(async () => {

@@ -18,7 +18,7 @@ describe("endpoint-share POST /share", () => {
   it("Keeps chosen syndication targets checked on error", async () => {
     const response = await request
       .post("/share")
-      .set("cookie", testCookie())
+      .set("cookie", await testCookie())
       .send("mp-syndicate-to=https://mastodon.example/@username");
     const { document } = new JSDOM(response.text).window;
     const $input = /** @type {HTMLInputElement} */ (

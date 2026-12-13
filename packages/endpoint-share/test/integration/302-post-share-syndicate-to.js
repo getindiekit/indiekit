@@ -23,7 +23,7 @@ const request = supertest.agent(server);
 describe("endpoint-share POST /share", () => {
   it("Sends each chosen syndication target to the Micropub endpoint", async () => {
     // Read the targets the form offers rather than assuming their uids
-    const form = await request.get("/share").set("cookie", testCookie());
+    const form = await request.get("/share").set("cookie", await testCookie());
     const { document } = new JSDOM(form.text).window;
     const $$inputs = /** @type {NodeListOf<HTMLInputElement>} */ (
       document.querySelectorAll('input[name="mp-syndicate-to"]')
@@ -33,8 +33,8 @@ describe("endpoint-share POST /share", () => {
 
     const result = await request
       .post("/share")
-      .set("cookie", testCookie())
-      .send(`access_token=${testToken()}`)
+      .set("cookie", await testCookie())
+      .send(`access_token=${await testToken()}`)
       .send("name=Foobar")
       .send("bookmark-of=https://example.website")
       .send(`mp-syndicate-to=${encodeURIComponent(inputValues[0])}`)
@@ -54,7 +54,7 @@ describe("endpoint-share POST /share", () => {
 
     const post = await request
       .get("/micropub")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .query({ q: "source" })
       .query({ url });

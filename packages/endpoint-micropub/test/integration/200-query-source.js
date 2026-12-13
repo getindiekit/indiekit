@@ -23,7 +23,7 @@ describe("endpoint-micropub GET /micropub?q=source", () => {
   before(async () => {
     response = await request
       .post("/micropub")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .send("h=entry")
       .send("name=Foobar");
@@ -32,7 +32,7 @@ describe("endpoint-micropub GET /micropub?q=source", () => {
   it("Returns list of published posts", async () => {
     const result = await request
       .get("/micropub")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .query({ q: "source" });
 

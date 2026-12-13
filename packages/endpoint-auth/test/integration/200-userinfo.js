@@ -18,7 +18,7 @@ describe("endpoint-auth GET /auth/userinfo", () => {
   it("Returns profile information, configured values first", async () => {
     const result = await request
       .get("/auth/userinfo")
-      .auth(testToken({ scope: "profile create" }), { type: "bearer" })
+      .auth(await testToken({ scope: "profile create" }), { type: "bearer" })
       .set("accept", "application/json");
 
     assert.equal(result.status, 200);

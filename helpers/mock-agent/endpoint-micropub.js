@@ -3,10 +3,10 @@ import { testToken } from "@indiekit-test/token";
 import { MockAgent } from "@indiekit-test/undici";
 
 /**
- * @returns {InstanceType<typeof MockAgent>} Undici MockAgent
+ * @returns {Promise<InstanceType<typeof MockAgent>>} Undici MockAgent
  * @see {@link https://undici.nodejs.org/#/docs/api/MockAgent}
  */
-export function mockClient() {
+export async function mockClient() {
   const agent = new MockAgent();
   agent.disableNetConnect();
   agent.enableNetConnect(/(?:127\.0\.0\.1:\d{5})/);
@@ -23,7 +23,7 @@ export function mockClient() {
         path: "/",
         method: "POST",
         headers: {
-          authorization: `Bearer ${testToken()}`,
+          authorization: `Bearer ${await testToken()}`,
         },
       })
       .reply(

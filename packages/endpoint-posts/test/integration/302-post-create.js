@@ -17,7 +17,7 @@ describe("endpoint-posts POST /posts/create", () => {
     const result = await request
       .post("/posts/create")
       .type("form")
-      .set("cookie", testCookie())
+      .set("cookie", await testCookie())
       .send({ type: "entry" })
       .send({ content: "Foobar" })
       .send({ published: "2023-08-28T12:30" });

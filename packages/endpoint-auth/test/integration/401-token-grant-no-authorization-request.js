@@ -14,7 +14,7 @@ describe("endpoint-auth POST /auth/token", () => {
   // carry everything needed to validate it. The response should describe the
   // problem, not fail with an unhandled error.
   it("Returns an error, not 500, with no preceding authorization request", async () => {
-    const code = signToken({
+    const code = await signToken({
       client_id: "https://client.example",
       me: "https://website.example",
       redirect_uri: "https://client.example/redirect",

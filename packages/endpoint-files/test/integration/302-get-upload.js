@@ -12,7 +12,7 @@ describe("endpoint-files GET /files/upload", () => {
   it("Redirects to files page if no upload permissions", async () => {
     const result = await request
       .get("/files/upload")
-      .set("cookie", testCookie({ scope: "update" }));
+      .set("cookie", await testCookie({ scope: "update" }));
 
     assert.equal(result.status, 302);
     assert.match(result.text, /Found. Redirecting to \/files/);

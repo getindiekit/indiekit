@@ -14,7 +14,7 @@ describe("endpoint-micropub GET /micropub?q=source", () => {
   it("Returns empty list of published posts (no database)", async () => {
     const result = await request
       .get("/media")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .query({ q: "source" });
 

@@ -19,7 +19,7 @@ describe("endpoint-micropub POST /micropub", () => {
   before(async () => {
     response = await request
       .post("/micropub")
-      .auth(testToken({ scope: "create" }), { type: "bearer" })
+      .auth(await testToken({ scope: "create" }), { type: "bearer" })
       .send({
         type: ["h-entry"],
         properties: {
@@ -31,7 +31,7 @@ describe("endpoint-micropub POST /micropub", () => {
   it("Returns 403 error update non-draft post with draft scope", async () => {
     const result = await request
       .post("/micropub")
-      .auth(testToken({ scope: "draft" }), { type: "bearer" })
+      .auth(await testToken({ scope: "draft" }), { type: "bearer" })
       .set("accept", "application/json")
       .send({
         action: "update",

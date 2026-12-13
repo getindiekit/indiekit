@@ -24,7 +24,7 @@ export const userinfoController =
           throw new Error("No token");
         }
 
-        accessToken = verifyToken(token);
+        accessToken = await verifyToken(token);
       } catch {
         throw IndiekitError.unauthorized(
           response.locals.__("UnauthorizedError.invalidToken"),

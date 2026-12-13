@@ -19,7 +19,7 @@ describe("endpoint-media POST /media", () => {
   it("Uploads file", async () => {
     const result = await request
       .post("/media")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .attach("file", getFixture("file-types/photo.jpg", false), "photo.jpg");
 

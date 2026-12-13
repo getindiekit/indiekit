@@ -6,5 +6,5 @@ import { setGlobalDispatcher } from "@indiekit-test/undici";
  */
 export const mockAgent = async (name, options = {}) => {
   const { mockClient } = await import(`./${name}.js`);
-  setGlobalDispatcher(mockClient(options));
+  setGlobalDispatcher(await mockClient(options));
 };

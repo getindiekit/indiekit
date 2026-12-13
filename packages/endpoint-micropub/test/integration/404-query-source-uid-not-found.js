@@ -18,7 +18,7 @@ describe("endpoint-micropub GET /micropub?q=source&uid=*", () => {
   before(async () => {
     await request
       .post("/micropub")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .send("h=entry")
       .send("name=Foobar");

@@ -13,7 +13,7 @@ describe("endpoint-posts POST /posts/create", () => {
   it("Returns 422 error invalid form submission", async () => {
     const response = await request
       .post("/posts/create")
-      .set("cookie", testCookie())
+      .set("cookie", await testCookie())
       .send({ type: "entry" })
       .send({ postType: "note" })
       .send({ geo: "foobar" });

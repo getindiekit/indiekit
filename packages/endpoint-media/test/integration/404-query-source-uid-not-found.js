@@ -12,7 +12,7 @@ describe("endpoint-media GET /media?q=source&uid=*", () => {
   it("Returns 404 error uid not found", async () => {
     const result = await request
       .get("/media")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .query({ q: "source" })
       .query({ uid: "unknown-uid" });

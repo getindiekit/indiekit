@@ -22,7 +22,7 @@ describe("endpoint-auth POST /auth", () => {
   });
 
   it("Returns profile when `grant_type` omitted", async () => {
-    const code = signToken({
+    const code = await signToken({
       access_token: "token",
       client_id: "https://auth-endpoint.example",
       me: "https://website.example",

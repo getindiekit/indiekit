@@ -20,7 +20,7 @@ describe("endpoint-files POST /posts/create", () => {
     const response = await request
       .post("/posts/create")
       .type("form")
-      .set("cookie", testCookie())
+      .set("cookie", await testCookie())
       .send({ type: "entry" })
       .send({ content: "Foobar" })
       .send({ published: "2023-08-28T12:30" });

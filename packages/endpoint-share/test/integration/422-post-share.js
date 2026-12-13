@@ -11,7 +11,9 @@ const request = supertest.agent(server);
 
 describe("endpoint-share POST /share", () => {
   it("Returns 422 error invalid form submission", async () => {
-    const response = await request.post("/share").set("cookie", testCookie());
+    const response = await request
+      .post("/share")
+      .set("cookie", await testCookie());
     const { document } = new JSDOM(response.text).window;
     const $title = document.querySelector("title");
     const $nameError = document.querySelector(

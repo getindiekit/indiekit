@@ -17,7 +17,7 @@ describe("endpoint-media GET /media?q=source", () => {
   before(async () => {
     await request
       .post("/media")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .attach("file", getFixture("file-types/photo.jpg", false), "photo.jpg");
   });
@@ -25,7 +25,7 @@ describe("endpoint-media GET /media?q=source", () => {
   it("Returns list of uploaded files", async () => {
     const result = await request
       .get("/media")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .query({ q: "source" });
 

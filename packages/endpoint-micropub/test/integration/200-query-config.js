@@ -12,7 +12,7 @@ describe("endpoint-micropub GET /micropub?q=config", () => {
   it("Returns config", async () => {
     const response = await request
       .get("/micropub")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .query({ q: "config" });
 

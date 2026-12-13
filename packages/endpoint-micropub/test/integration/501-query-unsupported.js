@@ -12,7 +12,7 @@ describe("endpoint-micropub GET /micropub?q=foo", () => {
   it("Returns 501 error unsupported parameter provided", async () => {
     const result = await request
       .get("/micropub")
-      .auth(testToken(), { type: "bearer" })
+      .auth(await testToken(), { type: "bearer" })
       .set("accept", "application/json")
       .query({ q: "foo" });
 

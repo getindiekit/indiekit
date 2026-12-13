@@ -17,7 +17,7 @@ describe("endpoint-posts GET /posts/:uid", () => {
   it("Returns published post", async () => {
     const response = await request
       .get(`/posts/123`)
-      .set("cookie", testCookie());
+      .set("cookie", await testCookie());
     const { document } = new JSDOM(response.text).window;
     const $title = document.querySelector("title");
 
