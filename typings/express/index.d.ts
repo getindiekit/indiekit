@@ -1,4 +1,3 @@
-import { Express } from "express-serve-static-core";
 import { JWTPayload } from "jose";
 
 declare global {
