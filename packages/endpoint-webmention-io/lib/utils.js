@@ -70,6 +70,26 @@ export const getAuthorName = (jf2) => {
 };
 
 /**
+ * Characters to escape in text used in HTML
+ * @type {Record<string, string>}
+ */
+const htmlEscapes = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;",
+};
+
+/**
+ * Escape text for use in HTML
+ * @param {string} text - Text
+ * @returns {string} Escaped text
+ */
+export const escapeHtml = (text) =>
+  text.replaceAll(/[&<>"']/g, (character) => htmlEscapes[character]);
+
+/**
  * Normalise paragraphs
  * @example `One<br><br>Two` => <p>One</p><p>Two</p>
  * @param {string} html - HTML

@@ -2,6 +2,7 @@ import { strict as assert } from "node:assert";
 import { describe, it } from "node:test";
 
 import {
+  escapeHtml,
   getMentionType,
   getMentionTitle,
   getAuthorName,
@@ -66,6 +67,14 @@ describe("endpoint-webmention-io/lib/utils", () => {
     await t.test("from author URL if it isn’t a URL", () => {
       assert.equal(getAuthorName({ author: { url: "paul" } }), "paul");
     });
+  });
+
+  it("Escapes text for use in HTML", () => {
+    assert.equal(
+      escapeHtml(`<img src="x" onerror='alert(1)'> & more`),
+      "&lt;img src=&quot;x&quot; onerror=&#39;alert(1)&#39;&gt; &amp; more",
+    );
+    assert.equal(escapeHtml("Plain text"), "Plain text");
   });
 
   it("Normalises paragraphs", async (t) => {

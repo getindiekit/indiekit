@@ -35,5 +35,32 @@ describe("endpoint-webmention-io GET /webmentions", () => {
     assert.equal($img.length, 0);
   });
 
+  it("Escapes text from webmention sources", async () => {
+    const response = await request
+      .get("/webmentions")
+      .set("cookie", testCookie());
+    const { document } = new JSDOM(response.text).window;
+    const $mention = document.querySelectorAll(".mention")[1];
+    const $name = $mention?.querySelector(".user__name");
+    const $title = $mention?.querySelector(".card__title");
+    const $text = $mention?.querySelector(".card__body p");
+    const $target = $mention?.querySelector(".user__meta a");
+
+    assert.ok($mention, "mention not found");
+    assert.ok(!$mention.querySelector("script"), "script element found");
+    assert.ok(!$mention.querySelector("[onerror]"), "onerror attribute found");
+    assert.ok(!$mention.querySelector("[onmouseover]"), "onmouseover found");
+    assert.equal($name?.textContent, '<script>alert("author")</script>');
+    assert.equal(
+      $title?.textContent.trim(),
+      `<img src="x" onerror="alert('title')">`,
+    );
+    assert.equal($text?.textContent, `<img src="x" onerror="alert('text')">`);
+    assert.match(
+      $target?.getAttribute("href") ?? "",
+      /^https:\/\/getindiekit\.com\/"onmouseover="alert/,
+    );
+  });
+
   after(() => server.close());
 });

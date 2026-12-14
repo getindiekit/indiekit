@@ -6,11 +6,11 @@
     {{ mention({
       user: {
         avatar: item.user.avatar,
-        meta: __("webmention-io.mention." + item["wm-property"], item["wm-target"]) | urlize,
-        name: item.user.name
+        meta: __("webmention-io.mention." + item["wm-property"], item.targetHtml) | urlize,
+        name: item.user.name | escape
       },
       mention: {
-        title: item.title,
+        title: item.title | escape,
         icon: item.icon,
         description: item.description if item.description.html,
         permalink: item.url,

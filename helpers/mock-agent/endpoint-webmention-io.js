@@ -49,6 +49,27 @@ export function mockClient() {
           "wm-property": "like-of",
           "wm-private": false,
         },
+        {
+          type: "entry",
+          author: {
+            type: "card",
+            name: '<script>alert("author")</script>',
+          },
+          url: "https://attacker.example/replies/1/",
+          published: "2024-12-26T19:00:00+00:00",
+          "wm-received": "2024-12-26T19:00:00+00:00",
+          "wm-id": 2,
+          "wm-source": "https://attacker.example/replies/1/",
+          "wm-target": 'https://getindiekit.com/"onmouseover="alert(1)',
+          "wm-protocol": "webmention",
+          name: '<img src="x" onerror="alert(\'title\')">',
+          content: {
+            text: '<img src="x" onerror="alert(\'text\')">',
+          },
+          "in-reply-to": "https://getindiekit.com",
+          "wm-property": "in-reply-to",
+          "wm-private": false,
+        },
       ],
     })
     .persist();

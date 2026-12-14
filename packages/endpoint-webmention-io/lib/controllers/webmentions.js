@@ -1,6 +1,7 @@
 import { IndiekitError } from "@indiekit/error";
 
 import {
+  escapeHtml,
   getAuthorName,
   getMentionTitle,
   getMentionType,
@@ -60,13 +61,15 @@ export const webmentionsController = (options) => {
           if (item.content?.html) {
             html = sanitiseHtml(item.content.html);
           } else if (item.content?.text) {
-            html = `<p>${item.content.text}</p>`;
+            html = `<p>${escapeHtml(item.content.text)}</p>`;
           }
 
           return {
             ...item,
             id: item["wm-id"],
             icon: getMentionType(item["wm-property"]),
+            // Escaped, as `urlize` doesn’t escape text or link attributes
+            targetHtml: escapeHtml(item["wm-target"]),
             locale: application.locale,
             title: getMentionTitle(item),
             description: { html },
