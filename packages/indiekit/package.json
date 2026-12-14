@@ -57,7 +57,6 @@
     "@indiekit/util": "^1.0.0-beta.30",
     "@keyv/mongo": "^6.2.0",
     "commander": "^15.1.0",
-    "compression": "^1.8.2",
     "cookie-session": "^2.1.1",
     "cosmiconfig": "^10.0.1",
     "debug": "^4.4.3",
@@ -65,6 +64,7 @@
     "express": "^5.3.0",
     "express-fileupload": "^1.6.0",
     "express-rate-limit": "^8.7.6",
+    "http-compression": "^1.2.0",
     "i18n": "^0.15.4",
     "keyv": "^6.2.0",
     "lodash": "^4.18.1"

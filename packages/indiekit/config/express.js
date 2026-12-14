@@ -1,11 +1,11 @@
 import { templates } from "@indiekit/frontend";
-import compression from "compression";
 import cookieSession from "cookie-session";
 import makeDebug from "debug";
 import express from "express";
 import fileUpload from "express-fileupload";
 
 import { basePath } from "../lib/middleware/base-path.js";
+import { compression } from "../lib/middleware/compression.js";
 import * as error from "../lib/middleware/error.js";
 import { forceHttps } from "../lib/middleware/force-https.js";
 import { internationalisation } from "../lib/middleware/internationalisation.js";
@@ -38,9 +38,6 @@ export const expressConfig = (Indiekit) => {
   app.use(express.urlencoded({ extended: true }));
   app.use(fileUpload());
 
-  // Compression
-  app.use(compression());
-
   // Session
   app.use(
     cookieSession({
@@ -49,6 +46,12 @@ export const expressConfig = (Indiekit) => {
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days,
     }),
   );
+
+  // Compression
+  // Must come after `cookie-session` as `http-compression` sends headers using
+  // the `writeHead` it found when added, skipping any `on-headers` hooks added
+  // later, such as the one `cookie-session` uses to set its cookie
+  app.use(compression);
 
   // Force HTTPS
   app.use(forceHttps);
