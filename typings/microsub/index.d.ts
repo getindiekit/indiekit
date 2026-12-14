@@ -54,15 +54,6 @@ type MicrosubPost = Jf2Properties & {
 };
 
 /**
- * Response to `GET ?action=channels`
- * @see {@link https://indieweb.org/Microsub-spec#Channels_2}
- */
-interface MicrosubChannelsResponse {
-  /** Channels, with `notifications` first */
-  channels: MicrosubChannel[];
-}
-
-/**
  * Response to `GET ?action=timeline`
  * @see {@link https://indieweb.org/Microsub-spec#Retrieve_Entries_in_a_Channel}
  */
