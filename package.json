@@ -45,7 +45,7 @@
     "test": "NODE_ENV=test SECRET=${SECRET:-test} PASSWORD_SECRET=${PASSWORD_SECRET:-test} node --env-file-if-exists=.env --test --test-reporter=spec",
     "test:coverage": "NODE_ENV=test SECRET=${SECRET:-test} PASSWORD_SECRET=${PASSWORD_SECRET:-test} node --env-file-if-exists=.env --test --experimental-test-coverage",
     "test:lcov": "NODE_ENV=test SECRET=${SECRET:-test} PASSWORD_SECRET=${PASSWORD_SECRET:-test} node --env-file-if-exists=.env --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info",
-    "typecheck": "tsc -p jsconfig.dev.json && tsc -p jsconfig.client.json && tsc -p jsconfig.server.json && tsc -p jsconfig.serviceworker.json"
+    "typecheck": "tsc -b jsconfig.json"
   },
   "workspaces": [
     "helpers/*",
