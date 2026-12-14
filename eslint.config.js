@@ -28,7 +28,7 @@ export default [
   },
   {
     files: ["**/{packages,helpers}/**/*.js"],
-    languageOptions: { globals: { ...globals.node }, ecmaVersion: "latest" },
+    languageOptions: { globals: { ...globals.node } },
     rules: {
       "import-x/no-named-as-default": 0,
       "import-x/order": [
@@ -59,8 +59,7 @@ export default [
       "unicorn/name-replacements": [
         "error",
         {
-          allowList: { application: true, repo: true, utils: true },
-          replacements: { application: false },
+          replacements: { application: false, repo: false, utils: false },
         },
       ],
       "unicorn/no-asterisk-prefix-in-documentation-comments": "off",
