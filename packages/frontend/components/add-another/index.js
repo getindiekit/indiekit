@@ -144,7 +144,7 @@ export const AddAnotherComponent = class extends HTMLElement {
   createItem() {
     const $$items = this.querySelectorAll(".add-another__list-item");
     const $item = /** @type {HTMLLIElement} */ ($$items[0].cloneNode(true));
-    const uid = Date.now().toString();
+    const uid = String(Date.now());
 
     const $$fields = $item.querySelectorAll(".field--error");
     for (const $field of $$fields) {

@@ -1,4 +1,3 @@
-/* eslint-disable unicorn/no-useless-undefined */
 import { strict as assert } from "node:assert";
 import { before, after, describe, it } from "node:test";
 
