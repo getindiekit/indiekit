@@ -189,7 +189,7 @@ describe("syndicator-bluesky/lib/utils", async () => {
     ]);
   });
 
-  it("Gets hashtags without characters Bluesky doesn\u{2019}t recognise", () => {
+  it("Gets hashtags without characters Bluesky doesn’t recognise", () => {
     assert.deepEqual(createHashtags(["cheese sandwiches", "web-design"]), [
       "#cheesesandwiches",
       "#webdesign",
