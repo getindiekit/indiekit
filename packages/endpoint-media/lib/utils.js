@@ -36,8 +36,8 @@ export const renderPath = async (path, properties, application) => {
   tokens.D60 = newbase60.DateToSxg(dateObject);
 
   // Add count of media type for the day
-  const postsCollection = application?.collections?.get("posts");
-  const count = await mediaTypeCount.get(postsCollection, properties);
+  const mediaCollection = application?.collections?.get("media");
+  const count = await mediaTypeCount.get(mediaCollection, properties);
   tokens.n = String((count ?? 0) + 1);
 
   // Add file extension token
