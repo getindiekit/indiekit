@@ -219,13 +219,13 @@ export class Bluesky {
 
     // Compress image to meet maximum file size limit
     if (encoding?.startsWith("image/")) {
-      const buffer = Buffer.from(await blob.arrayBuffer());
-      const image = await getPostImage(buffer, encoding);
+      const { buffer, mimeType } = await getPostImage(
+        Buffer.from(await blob.arrayBuffer()),
+        encoding,
+      );
 
-      blob = new Blob([new Uint8Array(image.buffer)], {
-        type: image.mimeType,
-      });
-      encoding = image.mimeType;
+      blob = new Blob([new Uint8Array(buffer)], { type: mimeType });
+      encoding = mimeType;
     }
 
     const response = await client.com.atproto.repo.uploadBlob(blob, {
