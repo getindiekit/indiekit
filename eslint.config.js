@@ -1,34 +1,22 @@
-import importPlugin from "eslint-plugin-import-x";
 import js from "@eslint/js";
+import { defineConfig, globalIgnores } from "eslint/config";
 import prettier from "eslint-config-prettier";
-import jsdoc from "eslint-plugin-jsdoc";
+import { flatConfigs as importConfigs } from "eslint-plugin-import-x";
+import { configs as jsdocConfigs } from "eslint-plugin-jsdoc";
 import unicorn from "eslint-plugin-unicorn";
-import * as webComponents from "eslint-plugin-wc";
+import { configs as webComponentsConfigs } from "eslint-plugin-wc";
 import globals from "globals";
 
-export default [
-  {
-    ...importPlugin.flatConfigs.recommended,
-    settings: {
-      "import-x/resolver-next": [importPlugin.createNodeResolver()],
-    },
-  },
+export default defineConfig([
+  importConfigs.recommended,
   js.configs.recommended,
-  jsdoc.configs["flat/recommended-typescript-flavor"],
+  jsdocConfigs["flat/recommended-typescript-flavor"],
   unicorn.configs["recommended"],
-  webComponents.configs["flat/recommended"],
+  webComponentsConfigs["flat/recommended"],
+  globalIgnores(["**/.cache/", "_site", "packages/frontend/dist/"]),
   {
-    ignores: [
-      "**/.cache/",
-      "_site",
-      "docs/.vitepress/",
-      "eslint.config.js",
-      "packages/frontend/dist/",
-    ],
-  },
-  {
-    files: ["**/{packages,helpers}/**/*.js"],
     languageOptions: { globals: { ...globals.node } },
+    linterOptions: { reportUnusedDisableDirectives: "error" },
     rules: {
       "import-x/order": [
         "error",
@@ -37,9 +25,9 @@ export default [
           "newlines-between": "always",
         },
       ],
-      "jsdoc/require-hyphen-before-param-description": "warn",
+      "jsdoc/require-hyphen-before-param-description": "error",
       "jsdoc/ts-ban-ts-comment": [
-        "warn",
+        "error",
         { "ts-expect-error": { descriptionFormat: "^: .+$" } },
       ],
       "unicorn/name-replacements": [
@@ -52,6 +40,10 @@ export default [
     },
   },
   {
+    files: ["docs/**/*.js"],
+    rules: { "import-x/no-unresolved": "off" },
+  },
+  {
     files: ["**/frontend/**/*.js"],
     languageOptions: { globals: { ...globals.browser } },
   },
@@ -61,7 +53,7 @@ export default [
   },
   {
     files: ["**/test/**/*.js"],
-    rules: { "unicorn/no-process-exit": 0 },
+    rules: { "unicorn/no-process-exit": "off" },
   },
   {
     files: ["**/{packages,helpers}/**/*.js"],
@@ -80,4 +72,4 @@ export default [
     },
   },
   prettier,
-];
+]);
