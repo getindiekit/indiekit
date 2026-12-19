@@ -22,14 +22,14 @@ export const jsonFeed = (application, feedUrl, posts) => ({
       summary,
       content,
       category,
-      audio,
-      photo,
-      video,
+      audio = [],
+      photo = [],
+      video = [],
     } = properties;
 
     const external_url = properties["bookmark-of"] || properties["in-reply-to"];
 
-    const attachments = [...(audio || []), ...(photo || []), ...(video || [])];
+    const attachments = [...audio, ...photo, ...video];
 
     return {
       id: url,
