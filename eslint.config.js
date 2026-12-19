@@ -42,7 +42,6 @@ export default [
         "warn",
         { "ts-expect-error": { descriptionFormat: "^: .+$" } },
       ],
-      "unicorn/no-unreadable-new-expression": "off",
       "unicorn/prefer-continue": "off",
       "unicorn/name-replacements": [
         "error",
