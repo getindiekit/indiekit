@@ -234,8 +234,6 @@ declare global {
     routesPublic?: import("express").Router;
     /** Routes mounted at `/.well-known` */
     routesWellKnown?: import("express").Router;
-    /** Routes that need the Indiekit instance, mounted without authentication */
-    _routes?(Indiekit: IndiekitInstance): import("express").Router;
     navigationItems?: IndiekitNavigationItem | IndiekitNavigationItem[];
     shortcutItems?: IndiekitShortcutItem | IndiekitShortcutItem[];
     validationSchemas?: import("express-validator").Schema;
