@@ -66,11 +66,7 @@ export const getMediaType = async (file) => {
   const { mime } = await getFileType(file);
   const type = mime.split("/", 1)[0];
 
-  if (type === "image") {
-    return "photo";
-  }
-
-  return type;
+  return type === "image" ? "photo" : type;
 };
 
 /**

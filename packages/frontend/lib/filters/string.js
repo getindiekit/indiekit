@@ -7,11 +7,7 @@ import { markdownParser } from "../markdown-it.js";
  * @returns {string} Markdown string
  */
 export const linkTo = (string, href) => {
-  if (href) {
-    return `[${string}](${href})`;
-  }
-
-  return string;
+  return href ? `[${string}](${href})` : string;
 };
 
 /**
@@ -21,9 +17,7 @@ export const linkTo = (string, href) => {
  * @returns {string} HTML
  */
 export const markdown = (string, value) => {
-  if (value === "inline") {
-    return markdownParser().renderInline(string);
-  }
-
-  return markdownParser().render(string);
+  return value === "inline"
+    ? markdownParser().renderInline(string)
+    : markdownParser().render(string);
 };

@@ -103,11 +103,7 @@ export const supplant = (string, object) => {
   const replacer = function (match, p1) {
     const r = object[p1];
 
-    if (typeof r === "string" || typeof r === "number") {
-      return String(r);
-    }
-
-    return match;
+    return typeof r === "string" || typeof r === "number" ? String(r) : match;
   };
 
   return string.replaceAll(/{([^{}]*)}/g, replacer);

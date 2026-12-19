@@ -37,11 +37,7 @@ export const formEncodedToJf2 = async (body, canFetchReferences) => {
     }
   }
 
-  if (canFetchReferences) {
-    return fetchReferences(jf2);
-  }
-
-  return jf2;
+  return canFetchReferences ? fetchReferences(jf2) : jf2;
 };
 
 /**
@@ -55,11 +51,7 @@ export const mf2ToJf2 = async (body, canFetchReferences) => {
     items: [body],
   });
 
-  if (canFetchReferences) {
-    return mf2tojf2referenced(mf2);
-  }
-
-  return mf2tojf2(mf2);
+  return canFetchReferences ? mf2tojf2referenced(mf2) : mf2tojf2(mf2);
 };
 
 /**

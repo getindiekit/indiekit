@@ -21,21 +21,19 @@ const fallbackPattern = /(this\.src=)(['"]|&#39;|&quot;)(\/[^'"&]*)\2/g;
  * @returns {string} HTML with prefixed URLs
  */
 export const prefixHtmlUrls = (html, basePath) => {
-  if (!basePath || typeof html !== "string") {
-    return html;
-  }
-
-  return html
-    .replaceAll(
-      attributePattern,
-      (match, attribute, quote, url) =>
-        `${attribute}${quote}${withBasePath(url, basePath)}${quote}`,
-    )
-    .replaceAll(
-      fallbackPattern,
-      (match, prefix, quote, url) =>
-        `${prefix}${quote}${withBasePath(url, basePath)}${quote}`,
-    );
+  return basePath && typeof html === "string"
+    ? html
+        .replaceAll(
+          attributePattern,
+          (match, attribute, quote, url) =>
+            `${attribute}${quote}${withBasePath(url, basePath)}${quote}`,
+        )
+        .replaceAll(
+          fallbackPattern,
+          (match, prefix, quote, url) =>
+            `${prefix}${quote}${withBasePath(url, basePath)}${quote}`,
+        )
+    : html;
 };
 
 /**

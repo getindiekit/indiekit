@@ -104,11 +104,9 @@ export async function getChannels(application, userId) {
     (channel) => channel.uid !== "notifications",
   );
 
-  if (notificationsChannel) {
-    return [notificationsChannel, ...otherChannels];
-  }
-
-  return channelsWithCounts;
+  return notificationsChannel
+    ? [notificationsChannel, ...otherChannels]
+    : channelsWithCounts;
 }
 
 /**

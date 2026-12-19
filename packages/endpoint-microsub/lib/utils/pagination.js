@@ -20,8 +20,7 @@ export const MAX_LIMIT = 100;
  */
 export function parseLimit(limit) {
   const parsed = Math.trunc(Number(limit));
-  if (Number.isNaN(parsed) || parsed < 1) {
-    return DEFAULT_LIMIT;
-  }
-  return Math.min(parsed, MAX_LIMIT);
+  return Number.isNaN(parsed) || parsed < 1
+    ? DEFAULT_LIMIT
+    : Math.min(parsed, MAX_LIMIT);
 }
