@@ -43,7 +43,6 @@ export default [
         { "ts-expect-error": { descriptionFormat: "^: .+$" } },
       ],
       "unicorn/comment-content": "off",
-      "unicorn/consistent-optional-chaining": "off",
       "unicorn/no-incorrect-template-string-interpolation": "off",
       "unicorn/no-unreadable-new-expression": "off",
       "unicorn/no-unsafe-buffer-conversion": "off",

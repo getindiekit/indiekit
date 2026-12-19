@@ -33,7 +33,7 @@ export const imageUrl = (string, application, kwargs) => {
 
   // Resize dimensions
   let resize;
-  if (kwargs?.width && kwargs?.height) {
+  if (kwargs?.width && kwargs.height) {
     resize = `s_${kwargs.width}x${kwargs.height}`;
   } else if (kwargs?.width) {
     resize = `w_${kwargs.width}`;
