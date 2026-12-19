@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.32](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.31...v1.0.0-beta.32) (2026-12-19)
+
+**Note:** Version bump only for package @indiekit/store-github
+
 # [1.0.0-beta.30](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.29...v1.0.0-beta.30) (2026-10-11)
 
 ### Features
@@ -10,141 +14,78 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * add fromCaught method to IndiekitError ([cbf3654](https://github.com/getindiekit/indiekit/commit/cbf36543c81c87bcb2c06c2202041c61c2fff206))
 * **store-github:** require token ([22c8903](https://github.com/getindiekit/indiekit/commit/22c8903881123b041cb7a0edb2d1c651c91551ba))
 
-
 # [1.0.0-beta.29](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.28...v1.0.0-beta.29) (2026-08-16)
 
 **Note:** Version bump only for package @indiekit/store-github
-
-
-
-
 
 # [1.0.0-beta.28](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.27...v1.0.0-beta.28) (2026-07-04)
 
 **Note:** Version bump only for package @indiekit/store-github
 
-
-
-
-
 # [1.0.0-beta.27](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.26...v1.0.0-beta.27) (2026-03-07)
 
 **Note:** Version bump only for package @indiekit/store-github
-
-
-
-
 
 # [1.0.0-beta.25](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.24...v1.0.0-beta.25) (2025-12-24)
 
 **Note:** Version bump only for package @indiekit/store-github
 
-
-
-
-
 # [1.0.0-beta.21](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.20...v1.0.0-beta.21) (2025-04-13)
 
 **Note:** Version bump only for package @indiekit/store-github
-
-
-
-
 
 # [1.0.0-beta.20](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.19...v1.0.0-beta.20) (2025-03-29)
 
 **Note:** Version bump only for package @indiekit/store-github
 
-
-
-
-
 # [1.0.0-beta.19](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.18...v1.0.0-beta.19) (2024-10-08)
-
 
 ### Bug Fixes
 
 * **store-github:** add debug dependency. fixes [#763](https://github.com/getindiekit/indiekit/issues/763) ([bd2a3f7](https://github.com/getindiekit/indiekit/commit/bd2a3f70e4dc7a2a39cb34fa9781c1703788352b))
 * **store-github:** join file and instance paths to normalise client url ([a9ff68e](https://github.com/getindiekit/indiekit/commit/a9ff68ecb8beb1a0f1f213f8ca85ba404b6d365c))
 
-
 ### Features
 
 * **store-github:** check if file exists before creating ([f89b8f1](https://github.com/getindiekit/indiekit/commit/f89b8f1142dacb070e2c34c4941b1142600acf4c))
 
-
-
-
-
 # [1.0.0-beta.18](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.17...v1.0.0-beta.18) (2024-08-25)
-
 
 ### Features
 
 * **store-github:** improve error messages for CRUD operations ([bbb9990](https://github.com/getindiekit/indiekit/commit/bbb9990907ee74651a648438ff389a3e5c761cb7))
 
-
-
-
-
 # [1.0.0-beta.15](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.14...v1.0.0-beta.15) (2024-04-19)
 
 **Note:** Version bump only for package @indiekit/store-github
-
-
-
-
 
 # [1.0.0-beta.14](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.13...v1.0.0-beta.14) (2024-04-16)
 
 **Note:** Version bump only for package @indiekit/store-github
 
-
-
-
-
 # [1.0.0-beta.12](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.11...v1.0.0-beta.12) (2024-04-09)
 
 **Note:** Version bump only for package @indiekit/store-github
-
-
-
-
 
 # [1.0.0-beta.10](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.9...v1.0.0-beta.10) (2024-04-08)
 
 **Note:** Version bump only for package @indiekit/store-github
 
-
-
-
-
 # [1.0.0-beta.8](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.7...v1.0.0-beta.8) (2024-03-03)
-
 
 ### Features
 
 * remove need for plugins to provide id value ([a866ec0](https://github.com/getindiekit/indiekit/commit/a866ec053db79d368cfa9cee197521723e39a59b))
 * remove need for plugins to provide meta value ([833893e](https://github.com/getindiekit/indiekit/commit/833893e0fd45747abbd44695182d889de190830c))
 
-
-
-
-
 # [1.0.0-beta.6](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.5...v1.0.0-beta.6) (2023-11-06)
-
 
 ### Features
 
 * require node.js v20 ([4785170](https://github.com/getindiekit/indiekit/commit/47851702ebbc1372c468cedfecbc05e1111605ff))
 * **store-github:** return url for createFile and updateFile ([48e5f00](https://github.com/getindiekit/indiekit/commit/48e5f00f689f1c66d872f6d523762e3a6ab6f556))
 
-
-
-
-
 # [1.0.0-beta.5](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.4...v1.0.0-beta.5) (2023-08-04)
-
 
 ### Features
 
@@ -152,28 +93,15 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **store-github:** provide environment variables ([1c4c65a](https://github.com/getindiekit/indiekit/commit/1c4c65a9e33b149e6fcb06e2ff4eeb69103cf536))
 * **store-github:** use object for optional params ([aca7869](https://github.com/getindiekit/indiekit/commit/aca78699a8752f7be492b63d261ab7a0aa771820))
 
-
-
-
-
 # [1.0.0-beta.4](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.3...v1.0.0-beta.4) (2023-07-02)
-
 
 ### Features
 
 * enable async configuration ([f2aa036](https://github.com/getindiekit/indiekit/commit/f2aa03689085da4757e7cd279b82c921ab6058ee))
 
-
-
-
-
 # [1.0.0-beta.3](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.2...v1.0.0-beta.3) (2023-05-19)
 
 **Note:** Version bump only for package @indiekit/store-github
-
-
-
-
 
 # [1.0.0-beta.1](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.0...v1.0.0-beta.1) (2022-12-28)
 

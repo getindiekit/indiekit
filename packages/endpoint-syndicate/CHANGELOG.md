@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.32](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.31...v1.0.0-beta.32) (2026-12-19)
+
+**Note:** Version bump only for package @indiekit/endpoint-syndicate
+
 # [1.0.0-beta.30](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.29...v1.0.0-beta.30) (2026-10-11)
 
 ### Bug Fixes
@@ -17,145 +21,81 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-syndicate:** log full error when syndicating to targets ([fcbb89b](https://github.com/getindiekit/indiekit/commit/fcbb89bc332195df187a1435f5a7775fb6c5916c))
 * **endpoint-syndicate:** syndicate every post awaiting syndication ([f8c7376](https://github.com/getindiekit/indiekit/commit/f8c73766c219cd688eaf20da52d29300097976b6))
 
-
 # [1.0.0-beta.29](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.28...v1.0.0-beta.29) (2026-08-16)
 
 **Note:** Version bump only for package @indiekit/endpoint-syndicate
-
-
-
-
 
 # [1.0.0-beta.28](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.27...v1.0.0-beta.28) (2026-07-04)
 
 **Note:** Version bump only for package @indiekit/endpoint-syndicate
 
-
-
-
-
 # [1.0.0-beta.27](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.26...v1.0.0-beta.27) (2026-03-07)
 
 **Note:** Version bump only for package @indiekit/endpoint-syndicate
-
-
-
-
 
 # [1.0.0-beta.25](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.24...v1.0.0-beta.25) (2025-12-24)
 
 **Note:** Version bump only for package @indiekit/endpoint-syndicate
 
-
-
-
-
 # [1.0.0-beta.21](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.20...v1.0.0-beta.21) (2025-04-13)
-
 
 ### Bug Fixes
 
 * **endpoint-syndicate:** don’t add syndicated url if no value returned from syndicator ([8621bb1](https://github.com/getindiekit/indiekit/commit/8621bb1576b90d2774ece23e8d740e469b3baa5f))
 
-
-
-
-
 # [1.0.0-beta.20](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.19...v1.0.0-beta.20) (2025-03-29)
-
 
 ### Bug Fixes
 
 * **endpoint-syndication:** request.body can return undefined with express 5 ([3ee6ac6](https://github.com/getindiekit/indiekit/commit/3ee6ac699a4b7419622aad282889fbfad761154f))
 * request.body can return undefined with express 5 ([c11e926](https://github.com/getindiekit/indiekit/commit/c11e92654e0fe34321329fc379c1df258267351f))
 
-
 ### Features
 
 * addCollection API method ([d92026c](https://github.com/getindiekit/indiekit/commit/d92026cda47bc20e46a4de7368617a7ca792fb9f))
-
-
-
-
 
 # [1.0.0-beta.15](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.14...v1.0.0-beta.15) (2024-04-19)
 
 **Note:** Version bump only for package @indiekit/endpoint-syndicate
 
-
-
-
-
 # [1.0.0-beta.12](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.11...v1.0.0-beta.12) (2024-04-09)
 
 **Note:** Version bump only for package @indiekit/endpoint-syndicate
-
-
-
-
 
 # [1.0.0-beta.10](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.9...v1.0.0-beta.10) (2024-04-08)
 
 **Note:** Version bump only for package @indiekit/endpoint-syndicate
 
-
-
-
-
 # [1.0.0-beta.8](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.7...v1.0.0-beta.8) (2024-03-03)
-
 
 ### Features
 
 * remove need for plugins to provide id value ([a866ec0](https://github.com/getindiekit/indiekit/commit/a866ec053db79d368cfa9cee197521723e39a59b))
 * remove need for plugins to provide meta value ([833893e](https://github.com/getindiekit/indiekit/commit/833893e0fd45747abbd44695182d889de190830c))
 
-
-
-
-
 # [1.0.0-beta.6](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.5...v1.0.0-beta.6) (2023-11-06)
-
 
 ### Bug Fixes
 
 * **endpoint-syndicate:** correctly syndicate to targets ([bc1939a](https://github.com/getindiekit/indiekit/commit/bc1939a98abb1c972a8f19bae011af67852dc3b8))
 
-
 ### Features
 
 * require node.js v20 ([4785170](https://github.com/getindiekit/indiekit/commit/47851702ebbc1372c468cedfecbc05e1111605ff))
-
-
-
-
 
 # [1.0.0-beta.5](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.4...v1.0.0-beta.5) (2023-08-04)
 
 **Note:** Version bump only for package @indiekit/endpoint-syndicate
 
-
-
-
-
 # [1.0.0-beta.4](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.3...v1.0.0-beta.4) (2023-07-02)
 
 **Note:** Version bump only for package @indiekit/endpoint-syndicate
-
-
-
-
 
 # [1.0.0-beta.3](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.2...v1.0.0-beta.3) (2023-05-19)
 
 **Note:** Version bump only for package @indiekit/endpoint-syndicate
 
-
-
-
-
 # [1.0.0-beta.2](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.1...v1.0.0-beta.2) (2023-01-12)
-
 
 ### Bug Fixes
 
@@ -163,14 +103,9 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-syndicate:** prevent repeated syndication ([0e185d4](https://github.com/getindiekit/indiekit/commit/0e185d40604938b16a2613f92d3dd03edf01807b))
 * update syndication endpoint params. fixes [#567](https://github.com/getindiekit/indiekit/issues/567) ([f7fc748](https://github.com/getindiekit/indiekit/commit/f7fc748f09f5f6e8135828f238f25b8ab2e07ac5))
 
-
 ### Features
 
 * **endpoint-syndicate:** support multiple methods of supplying a token ([f0aab70](https://github.com/getindiekit/indiekit/commit/f0aab701b70d51ac758c37d6349eec1e7724a520))
-
-
-
-
 
 # [1.0.0-beta.1](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.0...v1.0.0-beta.1) (2022-12-28)
 

@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.32](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.31...v1.0.0-beta.32) (2026-12-19)
+
+### Bug Fixes
+
+* **endpoint-files:** use length filter instead of length method ([f6cf95f](https://github.com/getindiekit/indiekit/commit/f6cf95f87b299826265f1e80824e7d35942e3016))
+
 # [1.0.0-beta.30](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.29...v1.0.0-beta.30) (2026-10-11)
 
 ### Bug Fixes
@@ -15,110 +21,64 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 * **endpoint-files:** upload several files at once ([0c10dc7](https://github.com/getindiekit/indiekit/commit/0c10dc73e56e5f99e01bbc5040982ee54c72a301)), closes [#952](https://github.com/getindiekit/indiekit/issues/952)
 
-
 # [1.0.0-beta.28](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.27...v1.0.0-beta.28) (2026-07-04)
 
 **Note:** Version bump only for package @indiekit/endpoint-files
-
-
-
-
 
 # [1.0.0-beta.27](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.26...v1.0.0-beta.27) (2026-03-07)
 
 **Note:** Version bump only for package @indiekit/endpoint-files
 
-
-
-
-
 # [1.0.0-beta.25](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.24...v1.0.0-beta.25) (2025-12-24)
-
 
 ### Features
 
 * add Brazilian Portuguese localisation from Bruno Pulis ([bd86503](https://github.com/getindiekit/indiekit/commit/bd86503da1970b7276b277c077cb2e2161f4e5c8))
 
-
-
-
-
 # [1.0.0-beta.21](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.20...v1.0.0-beta.21) (2025-04-13)
-
 
 ### Features
 
 * add Italian localisation ([8204b7d](https://github.com/getindiekit/indiekit/commit/8204b7dca75ed747d0851fa9c283057c51da5186))
 
-
-
-
-
 # [1.0.0-beta.20](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.19...v1.0.0-beta.20) (2025-03-29)
-
 
 ### Features
 
 * **endpoint-files:** hide widget if no media endpoint ([576f4ed](https://github.com/getindiekit/indiekit/commit/576f4ed363be976a2692475d7550200e62e55956))
 
-
-
-
-
 # [1.0.0-beta.15](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.14...v1.0.0-beta.15) (2024-04-19)
-
 
 ### Features
 
 * add Hindi localisation from Sesa Malinda ([3fb8e5c](https://github.com/getindiekit/indiekit/commit/3fb8e5c619ae73a4820e3a61b320472e70e403d7))
 
-
-
-
-
 # [1.0.0-beta.14](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.13...v1.0.0-beta.14) (2024-04-16)
-
 
 ### Features
 
 * **endpoint-files:** add back link to file upload page ([acb0721](https://github.com/getindiekit/indiekit/commit/acb0721a35b7fdc8f88de14764d9ff4c3d87599c))
 * **endpoint-files:** shortcut icon ([8140b27](https://github.com/getindiekit/indiekit/commit/8140b27dd5033f5edfb69829e496f0ad71a10340))
 
-
-
-
-
 # [1.0.0-beta.12](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.11...v1.0.0-beta.12) (2024-04-09)
 
 **Note:** Version bump only for package @indiekit/endpoint-files
 
-
-
-
-
 # [1.0.0-beta.10](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.9...v1.0.0-beta.10) (2024-04-08)
-
 
 ### Bug Fixes
 
 * **endpoint-files:** update localisations ([db0ba5b](https://github.com/getindiekit/indiekit/commit/db0ba5bf222110c7a131e5c1781ab412bac44adc))
 
-
 ### Features
 
 * **endpoint-files:** add web app shortcut ([80fe919](https://github.com/getindiekit/indiekit/commit/80fe919309d322513b98d2a72ae6f45a7c63a651))
 
-
-
-
-
 # [1.0.0-beta.8](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.7...v1.0.0-beta.8) (2024-03-03)
-
 
 ### Bug Fixes
 
 * show localised date in cards ([f03f608](https://github.com/getindiekit/indiekit/commit/f03f60850731cd36990ac4705222a827e81a5522))
-
 
 ### Features
 
@@ -127,12 +87,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * remove need for plugins to provide id value ([a866ec0](https://github.com/getindiekit/indiekit/commit/a866ec053db79d368cfa9cee197521723e39a59b))
 * remove need for plugins to provide meta value ([833893e](https://github.com/getindiekit/indiekit/commit/833893e0fd45747abbd44695182d889de190830c))
 
-
-
-
-
 # [1.0.0-beta.6](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.5...v1.0.0-beta.6) (2023-11-06)
-
 
 ### Features
 
@@ -141,24 +96,14 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-files:** query media using uid ([02dbe5f](https://github.com/getindiekit/indiekit/commit/02dbe5f07a0c9cf1596915aa4348b6d922bfd979))
 * require node.js v20 ([4785170](https://github.com/getindiekit/indiekit/commit/47851702ebbc1372c468cedfecbc05e1111605ff))
 
-
-
-
-
 # [1.0.0-beta.5](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.4...v1.0.0-beta.5) (2023-08-04)
-
 
 ### Features
 
 * **endpoint-files:** remove back link ([f55eaaa](https://github.com/getindiekit/indiekit/commit/f55eaaaf71fd21846c121545d5de27decb6b11d3))
 * update french localisation strings ([b649a77](https://github.com/getindiekit/indiekit/commit/b649a77809af34072776af3b89fa4a0d1190e098))
 
-
-
-
-
 # [1.0.0-beta.4](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.3...v1.0.0-beta.4) (2023-07-02)
-
 
 ### Features
 
@@ -166,31 +111,17 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-media:** use media-type property ([3a6a008](https://github.com/getindiekit/indiekit/commit/3a6a008e57245892a3f3d16d65b514c47aae3d84))
 * show stack in frontend error messages ([28f6d3f](https://github.com/getindiekit/indiekit/commit/28f6d3fc976cd15413ed079015da4e2ddb9b6365))
 
-
-
-
-
 # [1.0.0-beta.3](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.2...v1.0.0-beta.3) (2023-05-19)
-
 
 ### Features
 
 * add simplified chinese ([70cbb8b](https://github.com/getindiekit/indiekit/commit/70cbb8b773e59f4fa8c8eed47486a5ebaf2dbcf9))
 
-
-
-
-
 # [1.0.0-beta.2](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.1...v1.0.0-beta.2) (2023-01-12)
-
 
 ### Bug Fixes
 
 * **endpoint-files:** absolute hrefs for action links ([19e32a1](https://github.com/getindiekit/indiekit/commit/19e32a11fa5ac8ef1c05b25ded43638aad539e12))
-
-
-
-
 
 # [1.0.0-beta.1](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.0...v1.0.0-beta.1) (2022-12-28)
 

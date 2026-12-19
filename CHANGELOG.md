@@ -3,6 +3,63 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.32](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.31...v1.0.0-beta.32) (2026-12-19)
+
+### Bug Fixes
+
+* **endpoint-files:** use length filter instead of length method ([f6cf95f](https://github.com/getindiekit/indiekit/commit/f6cf95f87b299826265f1e80824e7d35942e3016))
+* **endpoint-image:** mount with routesPublic method ([cd81abe](https://github.com/getindiekit/indiekit/commit/cd81abe1d92a3dc7862947224cb78726799b4747))
+* **endpoint-media:** count media paths from the media collection ([2fbd117](https://github.com/getindiekit/indiekit/commit/2fbd117c0091cc09e684b4bdb565f672b9b7db04))
+* **endpoint-media:** don’t pass undefined string to location header ([c1ed1ef](https://github.com/getindiekit/indiekit/commit/c1ed1ef9485dda60701f4bf33c4181d88e74e61d))
+* **endpoint-media:** pass slugSeparator to slugify using separator option ([20bba1b](https://github.com/getindiekit/indiekit/commit/20bba1b7c0168f6a2ad9477872fb7c17857fd34b))
+* **endpoint-media:** return 400 for unsupported action and several uploaded files ([2cda8eb](https://github.com/getindiekit/indiekit/commit/2cda8eb8421b680494add9d0d68f0c7d4ea68d2b))
+* **endpoint-micropub:** don’t pass undefined string to location header ([06ddaa0](https://github.com/getindiekit/indiekit/commit/06ddaa039abb783a6168cdb36212e7951b8a8e82))
+* **endpoint-micropub:** return 400 for unsupported action ([8c36187](https://github.com/getindiekit/indiekit/commit/8c36187e5c45b4488d0486e65d7a093183c3dc7f))
+* **endpoint-micropub:** throw undeleting a post that isn’t deleted ([fb507d2](https://github.com/getindiekit/indiekit/commit/fb507d2b88aeb451f849780363d797516b22f691))
+* **endpoint-posts:** add fieldset class to post search ([553e948](https://github.com/getindiekit/indiekit/commit/553e948b6cc4d5c72ad7486da72bbedb176e216f))
+* **endpoint-posts:** only show publication channels if configured ([e6d2604](https://github.com/getindiekit/indiekit/commit/e6d2604b62693d163f40bcb7fd1080da9c6b9ef6))
+* **endpoint-posts:** use length filter instead of length method ([7dc312a](https://github.com/getindiekit/indiekit/commit/7dc312a271fdc36705376b94868922221f430eba))
+* **endpoint-share:** use length filter instead of length method ([69412e5](https://github.com/getindiekit/indiekit/commit/69412e591148a869302cbcdbd7aa17737494fd77))
+* **endpoint-webmention-io:** escape text from webmention sources ([f5eb568](https://github.com/getindiekit/indiekit/commit/f5eb56882a251ade61fe9ae69d9d7c76d2d2fee6))
+* **endpoint-webmention-io:** use length filter instead of length method ([f89d8c7](https://github.com/getindiekit/indiekit/commit/f89d8c7a38c42c9d2c07d239360ac25ddb8aa44c))
+* **frontend:** details component styles ([e6dbcf9](https://github.com/getindiekit/indiekit/commit/e6dbcf92c82d7dd60dfec01e77f53ff851eb6730))
+* **frontend:** scope editor link handler to its own component ([df07770](https://github.com/getindiekit/indiekit/commit/df077705f4110de9995ed130c4b58839c63bc3e9)), closes [#1041](https://github.com/getindiekit/indiekit/issues/1041)
+* **frontend:** show field error style ([c345f61](https://github.com/getindiekit/indiekit/commit/c345f61527a7f191fc445677475b069f4a75898f))
+* **frontend:** use length filter instead of length method ([ef95c20](https://github.com/getindiekit/indiekit/commit/ef95c20d87087d7adeb278929f8a387500033cab))
+* **indiekit:** don’t replace default configuration with undefined values ([f7567c4](https://github.com/getindiekit/indiekit/commit/f7567c4a53d5ad4f3b57f77eb44a0b0792792318))
+* **indiekit:** fall back to English for an untranslated key ([0c42baf](https://github.com/getindiekit/indiekit/commit/0c42baff02fed0700f11c05eb1dc94f6a99276d0))
+* **indiekit:** leave out endpoints that aren’t configured ([696dcb3](https://github.com/getindiekit/indiekit/commit/696dcb3795f8c29adee1aa13aaf3ce6af2db4544))
+* **indiekit:** send the token to introspect in the request body ([871d174](https://github.com/getindiekit/indiekit/commit/871d1746a5a793b958c4a082f8029c5761ca3876))
+* **indiekit:** use application.port when --port isn't given ([4c1cf84](https://github.com/getindiekit/indiekit/commit/4c1cf84d261e38b6af4f7d6a9bb3f5452b3f7609))
+* **post-type-jam:** show artist ([345ea1c](https://github.com/getindiekit/indiekit/commit/345ea1c859aee479ed54e86f978f08bb948c0375))
+* **store-ftp:** return boolean for deleteFile ([5e008f3](https://github.com/getindiekit/indiekit/commit/5e008f3ee7502e2497557dbae1cabd54bbf391c9))
+* **syndicator-mastodon:** favourite and reblog statuses on other servers ([4c0329a](https://github.com/getindiekit/indiekit/commit/4c0329a28c2bf68d1bf7976b11f389df6fa9420e)), closes [#843](https://github.com/getindiekit/indiekit/issues/843)
+* **tests:** satisfy strict types in session and auth tests ([c8740e4](https://github.com/getindiekit/indiekit/commit/c8740e486eb8fa2f0f89811b65c9ff50dacf5dd2))
+* **util:** handle space-separated datetimes ([509208d](https://github.com/getindiekit/indiekit/commit/509208d7fabfc0c376f68439b5643ceb561ea091))
+* **util:** support client time zone when rendering date tokens ([16f69ff](https://github.com/getindiekit/indiekit/commit/16f69ff3aec2c05d2c95d80d5a9453dc68d0984c)), closes [#1025](https://github.com/getindiekit/indiekit/issues/1025)
+
+### Features
+
+* **endpoint-micropub:** count the posts matching a source query ([a19b36f](https://github.com/getindiekit/indiekit/commit/a19b36fd2b76b7a7305d62fcddf25d1ed5b86ded))
+* **endpoint-micropub:** filter the list of posts by post type ([f95a1ba](https://github.com/getindiekit/indiekit/commit/f95a1ba0b8872e8ed11a06e4768a03285fee078b))
+* **endpoint-micropub:** match any of several post types ([1213c04](https://github.com/getindiekit/indiekit/commit/1213c046467c6f373b7d638397c6fbfa21794623))
+* **endpoint-posts:** add localisations for search filter ([5b1188f](https://github.com/getindiekit/indiekit/commit/5b1188f014e28ea8e8c0f7df4323bb95e2953a7d))
+* **endpoint-posts:** filter posts by several post types ([16a536d](https://github.com/getindiekit/indiekit/commit/16a536dee3af40bcc95c41bb657d73743d5104f9))
+* **endpoint-posts:** filter posts with post type links ([2d2ed19](https://github.com/getindiekit/indiekit/commit/2d2ed19359c6c5b4ff8c76ef0773b3ffe946cd0b))
+* **endpoint-posts:** filter the list of posts by post type and text ([b718a66](https://github.com/getindiekit/indiekit/commit/b718a66b2a749e05521c6b0296110fbce318eb75)), closes [#843](https://github.com/getindiekit/indiekit/issues/843)
+* **endpoint-posts:** head the list of posts with what it shows ([974a07b](https://github.com/getindiekit/indiekit/commit/974a07b378037b70fd912a156e779add7c488540))
+* **endpoint-posts:** say which search found nothing ([162c67d](https://github.com/getindiekit/indiekit/commit/162c67d69dd85824f9f590b5a59c701978ff85ed))
+* **error:** add cleanStack method to remove Node.js internal frames from a stack trace ([77fe72a](https://github.com/getindiekit/indiekit/commit/77fe72a26d431beb8c9794b68a45895541813721))
+* **frontend:** align inline checkboxes in columns ([fc9b27b](https://github.com/getindiekit/indiekit/commit/fc9b27bd8aa0388075ac32a20e7b7c34ef2964e5))
+* **frontend:** derive primary colour variants in CSS ([8295275](https://github.com/getindiekit/indiekit/commit/82952759be6593e1712a9a9b54356b6ba3d70c65))
+* **frontend:** lay checkboxes out inline ([7bf57e6](https://github.com/getindiekit/indiekit/commit/7bf57e6cc0e3e443b0d11cf4889ca70790c77f8b))
+* **frontend:** serve prebuilt scripts and styles ([ea62a4c](https://github.com/getindiekit/indiekit/commit/ea62a4c740237b10b1c9081b7d7d34cdf84a9c3d))
+* **frontend:** use attachInternals to manage component error state ([1b0a2ff](https://github.com/getindiekit/indiekit/commit/1b0a2ffa44210184ea964a31b5e57edc15f0e11e))
+* **indiekit:** allow serving from a subpath ([9b45947](https://github.com/getindiekit/indiekit/commit/9b45947bcecabee9ac15fa49c97bbdfccd189b0f)), closes [#1037](https://github.com/getindiekit/indiekit/issues/1037)
+* **indiekit:** check time zone setting at startup ([aa1c9c1](https://github.com/getindiekit/indiekit/commit/aa1c9c166c7e34e2bb6c0cf7a74e862f2ca447a4))
+* **indiekit:** remove private internal routing method ([14250a4](https://github.com/getindiekit/indiekit/commit/14250a463ee12b8c5a174c8a23bfbb68809e2b00))
+* **util:** add getSecret method ([d96c697](https://github.com/getindiekit/indiekit/commit/d96c6971de32309c91ea04dd30643bfd0c6d84d2))
+
 # [1.0.0-beta.31](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.30...v1.0.0-beta.31) (2026-10-11)
 
 ### Bug Fixes
@@ -11,7 +68,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-auth:** refuse incomplete or plain PKCE parameters ([eebff21](https://github.com/getindiekit/indiekit/commit/eebff21cbb2efa27966d3922fadb637a08f7d3a6))
 * **endpoint-share:** use correctly resolved share endpoint URL ([c32ce0b](https://github.com/getindiekit/indiekit/commit/c32ce0b4514c170d7b4e348f24a174c63c514a47))
 * **frontend:** focus the editor through CodeMirror so mobile keeps its toolbar icons ([4096813](https://github.com/getindiekit/indiekit/commit/409681399a2951a8403c0a4b7995dacebf82f2c5))
-
 
 # [1.0.0-beta.30](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.29...v1.0.0-beta.30) (2026-10-11)
 
@@ -114,7 +170,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **util:** provide clearer debug message when connecting to mongodb ([8b8a351](https://github.com/getindiekit/indiekit/commit/8b8a3512d3464569963912629c851fa5a14f3562))
 * **util:** remove getObjectId helper ([5827617](https://github.com/getindiekit/indiekit/commit/58276178849bda7b0936bc5afb78adaf6bff5c28))
 
-
 # [1.0.0-beta.29](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.28...v1.0.0-beta.29) (2026-08-16)
 
 ### Bug Fixes
@@ -138,9 +193,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **util:** add getDateTokenValues method ([50a5ad9](https://github.com/getindiekit/indiekit/commit/50a5ad9b7534bd14c4b46d8b219fcba906e7f14a))
 * **util:** add getMongodbClient method ([cac3822](https://github.com/getindiekit/indiekit/commit/cac3822296121eefc2d4611dbcf6ab8ef3ea33ed))
 
-
 # [1.0.0-beta.28](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.27...v1.0.0-beta.28) (2026-07-04)
-
 
 ### Features
 
@@ -148,12 +201,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **store-bitbucket:** update icon ([8845bd9](https://github.com/getindiekit/indiekit/commit/8845bd91d1595ff14892ff82871c82803262f277))
 * **frontend:** improve markdown link handling ([4bbc622](https://github.com/getindiekit/indiekit/commit/4bbc622776328424e1a8616876c9c7fee5de1128))
 
-
-
-
-
 # [1.0.0-beta.27](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.26...v1.0.0-beta.27) (2026-03-07)
-
 
 ### Bug Fixes
 
@@ -162,28 +210,17 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** dark theme form component styles ([86ec381](https://github.com/getindiekit/indiekit/commit/86ec3819fb9f6b29f677d4981811a9575accb364))
 * **frontend:** update input widths ([09d8236](https://github.com/getindiekit/indiekit/commit/09d82368adbb17f5c0e070711984ca7b946a0a43))
 
-
 ### Features
 
 * **endpoint-image:** add option to specify remote domains for image resizing ([dfd53c0](https://github.com/getindiekit/indiekit/commit/dfd53c038d7e7065cc42af07fcb3b7809ad5dc86))
 
-
-
-
-
 # [1.0.0-beta.26](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.25...v1.0.0-beta.26) (2026-01-02)
-
 
 ### Features
 
 * **store-s3:** add ACL option ([630a508](https://github.com/getindiekit/indiekit/commit/630a50868e4e9de1909e2a8fb77b856297e6740d))
 
-
-
-
-
 # [1.0.0-beta.25](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.24...v1.0.0-beta.25) (2025-12-24)
-
 
 ### Bug Fixes
 
@@ -192,7 +229,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **indiekit:** use correct locale for error validation strings. fixes [#796](https://github.com/getindiekit/indiekit/issues/796) ([7c399af](https://github.com/getindiekit/indiekit/commit/7c399af2a356a4b479db41eeaff1d05181dc81a9))
 * **store-gitlab:** error responses ([ee005ae](https://github.com/getindiekit/indiekit/commit/ee005aee8ff545acb21734bee5257f6f83ef5b49))
 * **syndicator-bluesky:** handle empty content in post. fixes [#790](https://github.com/getindiekit/indiekit/issues/790) ([299d62e](https://github.com/getindiekit/indiekit/commit/299d62ecd5fee9482e44868bf9dc45e678f109e7))
-
 
 ### Features
 
@@ -211,46 +247,26 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **syndicator-bluesky:** compress images prior to uploading ([432a448](https://github.com/getindiekit/indiekit/commit/432a448a8a4fea5783be26d2ac5c2adb7b349330))
 * **syndicator-mastodon:** validate url setup prompt ([a718025](https://github.com/getindiekit/indiekit/commit/a718025891a126a17ec772853637404dbd152300))
 
-
-
-
-
 # [1.0.0-beta.24](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.23...v1.0.0-beta.24) (2025-07-11)
-
 
 ### Bug Fixes
 
 * **frontend:** compiled nested css gets corrupted by lightningcss ([9ab7982](https://github.com/getindiekit/indiekit/commit/9ab79823607183219b66dbec03c3b646b523b1ef))
 
-
-
-
-
 # [1.0.0-beta.23](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.22...v1.0.0-beta.23) (2025-07-06)
-
 
 ### Bug Fixes
 
 * **endpoint-micropub:** normalise channel property earlier. fixes [#793](https://github.com/getindiekit/indiekit/issues/793) ([01626fb](https://github.com/getindiekit/indiekit/commit/01626fbad04671b074221d8b8e90199f00013985))
 * **syndicator-bluesky:** handle no handle ([7c43997](https://github.com/getindiekit/indiekit/commit/7c4399774b78a938658e8f179db58e3562bb6b13))
 
-
-
-
-
 # [1.0.0-beta.22](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.21...v1.0.0-beta.22) (2025-04-14)
-
 
 ### Bug Fixes
 
 * **syndicator-bluesky:** use correct post url format ([9831b49](https://github.com/getindiekit/indiekit/commit/9831b49e16e710fe8e27ecb3d12d5ad15a13ddfb))
 
-
-
-
-
 # [1.0.0-beta.21](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.20...v1.0.0-beta.21) (2025-04-13)
-
 
 ### Bug Fixes
 
@@ -262,19 +278,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **syndicator-internet-archive:** append errors to existing info objection ([5b9fd9a](https://github.com/getindiekit/indiekit/commit/5b9fd9a237e1c9568ef610d796eb5f0d78d25665))
 * **util:** sanitise nested values ([e70b9a7](https://github.com/getindiekit/indiekit/commit/e70b9a7ed448656e038b16db98fae5fb5d1a9a89))
 
-
 ### Features
 
 * add Italian localisation ([8204b7d](https://github.com/getindiekit/indiekit/commit/8204b7dca75ed747d0851fa9c283057c51da5186))
 * **syndicator-bluesky:** bluesky syndicator ([ec0c5e6](https://github.com/getindiekit/indiekit/commit/ec0c5e6f539d06fff93ba4c24bf3cc71f1019e83))
 * **syndicator-mastodon:** default url option to mastodon.social ([e97469c](https://github.com/getindiekit/indiekit/commit/e97469c089be37097faee97cb179f99f79ccbed7))
 
-
-
-
-
 # [1.0.0-beta.20](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.19...v1.0.0-beta.20) (2025-03-29)
-
 
 ### Bug Fixes
 
@@ -299,7 +309,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **post-type-note:** remove unused property ([88491e0](https://github.com/getindiekit/indiekit/commit/88491e01b3fa305c15696ec5b361037a1c713510))
 * request.body can return undefined with express 5 ([c11e926](https://github.com/getindiekit/indiekit/commit/c11e92654e0fe34321329fc379c1df258267351f))
 * **util:** date-fns tz function doesn’t accept ‘Z’ time zone designator ([231c5fa](https://github.com/getindiekit/indiekit/commit/231c5fa4dc88a5d8d0d11f79a7faae8919dfb5ee))
-
 
 ### Features
 
@@ -329,12 +338,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **util:** remove getTimeZoneDesignator and getTimeZoneOffset helpers ([742898d](https://github.com/getindiekit/indiekit/commit/742898db2b461c13396026571fcc0cf04f061798))
 * **util:** sha1 hash ([e146fe2](https://github.com/getindiekit/indiekit/commit/e146fe2e5d65c0c9fea9855720b701fb109a5462))
 
-
-
-
-
 # [1.0.0-beta.19](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.18...v1.0.0-beta.19) (2024-10-08)
-
 
 ### Bug Fixes
 
@@ -353,7 +357,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **store-s3:** check if file exists before creating ([e1468c4](https://github.com/getindiekit/indiekit/commit/e1468c42955c033aca00213fe8b600f3c58e110c))
 * **store-s3:** copy file before deleting when moving ([c6dcb25](https://github.com/getindiekit/indiekit/commit/c6dcb25cc8fcbff495df12418e80a3d6dd6d91a6))
 
-
 ### Features
 
 * **endpoint-media:** replace existing if uploading media with the same url ([fc24e1c](https://github.com/getindiekit/indiekit/commit/fc24e1cebd416268b478a72a98abc97d56dc4aef))
@@ -364,12 +367,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **store-github:** check if file exists before creating ([f89b8f1](https://github.com/getindiekit/indiekit/commit/f89b8f1142dacb070e2c34c4941b1142600acf4c))
 * **util:** md5 ([b09a8c4](https://github.com/getindiekit/indiekit/commit/b09a8c444b92d974cde3a9b3b98e2d80b3f8465b))
 
-
-
-
-
 # [1.0.0-beta.18](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.17...v1.0.0-beta.18) (2024-08-25)
-
 
 ### Bug Fixes
 
@@ -379,7 +377,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-micropub:** ignore empty name property in PTD. fixes [#756](https://github.com/getindiekit/indiekit/issues/756) ([6bbb284](https://github.com/getindiekit/indiekit/commit/6bbb28414b533a9e640950f34c62420c44089844))
 * **frontend:** allow detail summary to wrap. fixes [#753](https://github.com/getindiekit/indiekit/issues/753) ([c8cdb89](https://github.com/getindiekit/indiekit/commit/c8cdb899a57290ea2659ffbe4a1c8db1b95c3593))
 
-
 ### Features
 
 * **endpoint-auth:** accept client metadata ([212684d](https://github.com/getindiekit/indiekit/commit/212684da3925855ea10b6b5266ebefb06cd84cdf))
@@ -388,12 +385,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **indiekit:** client metadata endpoint ([7a36846](https://github.com/getindiekit/indiekit/commit/7a3684666ed7df2fedaa2f4927b5d6882f96d0e5))
 * **store-github:** improve error messages for CRUD operations ([bbb9990](https://github.com/getindiekit/indiekit/commit/bbb9990907ee74651a648438ff389a3e5c761cb7))
 
-
-
-
-
 # [1.0.0-beta.17](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.16...v1.0.0-beta.17) (2024-05-11)
-
 
 ### Bug Fixes
 
@@ -401,28 +393,17 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** date input focus background colour ([7722750](https://github.com/getindiekit/indiekit/commit/7722750e9319c91f3279ebc5e5a5fa62f19b65d6))
 * **frontend:** unset token header styles ([0617dc4](https://github.com/getindiekit/indiekit/commit/0617dc4255b297bdc2b337c3b89d30f3b7c9d28d))
 
-
 ### Features
 
 * **frontend:** remove global letter spacing ([5f695c7](https://github.com/getindiekit/indiekit/commit/5f695c78ad94910782f59f8ffb9b6af48e47ca95))
 
-
-
-
-
 # [1.0.0-beta.16](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.15...v1.0.0-beta.16) (2024-04-19)
-
 
 ### Bug Fixes
 
 * pass timeZone to date format filter ([3202fe9](https://github.com/getindiekit/indiekit/commit/3202fe9a53f2ada93c8266ce5303738f8a1fff6a))
 
-
-
-
-
 # [1.0.0-beta.15](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.14...v1.0.0-beta.15) (2024-04-19)
-
 
 ### Bug Fixes
 
@@ -434,7 +415,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** replace hard-coded media endpoint with value provided in attribute ([f4f72f2](https://github.com/getindiekit/indiekit/commit/f4f72f285a3f98ca83a28e33a5b25ffdd4951451))
 * **preset-jekyll:** remove incorrect use of excerpt property ([c1e3c5f](https://github.com/getindiekit/indiekit/commit/c1e3c5f2b848cf5e7d7ca1d0cbd9eb0c81dfbe62))
 
-
 ### Features
 
 * add Hindi localisation from Sesa Malinda ([3fb8e5c](https://github.com/getindiekit/indiekit/commit/3fb8e5c619ae73a4820e3a61b320472e70e403d7))
@@ -444,12 +424,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **post-type-photo:** increase rows for photo description ([a1023cc](https://github.com/getindiekit/indiekit/commit/a1023ccabca4b637c9003c9dd0de1d17d029e06f))
 * **util:** enable date formatter to accept upstream timeZone option ([16af3b9](https://github.com/getindiekit/indiekit/commit/16af3b90aca779a5b21aed7f76e961e9c4d6f412))
 
-
-
-
-
 # [1.0.0-beta.14](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.13...v1.0.0-beta.14) (2024-04-16)
-
 
 ### Bug Fixes
 
@@ -463,7 +438,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **post-type-audio:** contain audio within figure ([18162c5](https://github.com/getindiekit/indiekit/commit/18162c57d9bfc15626bf5d45d59e479c947e94ed))
 * **post-type-photo:** contain photo within figure ([34a506f](https://github.com/getindiekit/indiekit/commit/34a506fe0bc8c03f4cc32a8d982e3013705451c5))
 * **post-type-video:** contain video within figure ([aa0d6ae](https://github.com/getindiekit/indiekit/commit/aa0d6ae77d4242cd974a64b284f616c6c4de2298))
-
 
 ### Features
 
@@ -494,18 +468,12 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **indiekit:** update web app manifest ([da11b4f](https://github.com/getindiekit/indiekit/commit/da11b4fad126ceb793476e5ebefc5d0b3538f559))
 * **indiekit:** use service worker ([fac293a](https://github.com/getindiekit/indiekit/commit/fac293adb0450b2b62107355b7f75e9715ea08f1))
 
-
-
-
-
 # [1.0.0-beta.13](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.12...v1.0.0-beta.13) (2024-04-10)
-
 
 ### Bug Fixes
 
 * **endpoint-posts:** resolve item photo ([605a8d0](https://github.com/getindiekit/indiekit/commit/605a8d06cbd72c6eb13ccd5a68286405947a796d))
 * **frontend:** check for hint in tag input before insertion ([d55e936](https://github.com/getindiekit/indiekit/commit/d55e93629575c00ac9e0b2675b24d01a2bd59700))
-
 
 ### Features
 
@@ -513,12 +481,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **post-type-photo:** loosen photo field validation ([8dab984](https://github.com/getindiekit/indiekit/commit/8dab9849e61d1e4b56d859db9dd360010b7c44e9))
 * **post-type-video:** loosen video field validation ([8283485](https://github.com/getindiekit/indiekit/commit/8283485b705e7247663252d260bdb59e89f61299))
 
-
-
-
-
 # [1.0.0-beta.12](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.11...v1.0.0-beta.12) (2024-04-09)
-
 
 ### Bug Fixes
 
@@ -527,29 +490,18 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** resolve fetched error message in file upload component ([dc6174a](https://github.com/getindiekit/indiekit/commit/dc6174a385000148371c01640e17b0b59c9a678b))
 * **indiekit:** correctly resolve media store fallback ([dcd42ee](https://github.com/getindiekit/indiekit/commit/dcd42ee0e4e746c17dc6fad2c3fe180c8191984a))
 
-
 ### Features
 
 * **error:** handle non-json response from fetch request ([1a4d0ad](https://github.com/getindiekit/indiekit/commit/1a4d0ad6ee938563d084b5d93c3b0982e5d8014f))
 * **frontend:** replace widont filter with text-wrap balance ([60d4dec](https://github.com/getindiekit/indiekit/commit/60d4deca1e69cda2fe0fc415d2b2fab7c70258e9))
 
-
-
-
-
 # [1.0.0-beta.11](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.10...v1.0.0-beta.11) (2024-04-09)
-
 
 ### Bug Fixes
 
 * **frontend:** resolve path to css imported from node_modules ([b369ced](https://github.com/getindiekit/indiekit/commit/b369ced90db49325c378b632b5f3993914d1ca19))
 
-
-
-
-
 # [1.0.0-beta.10](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.9...v1.0.0-beta.10) (2024-04-08)
-
 
 ### Bug Fixes
 
@@ -573,7 +525,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **indiekit:** update swedish localisation strings ([6cff940](https://github.com/getindiekit/indiekit/commit/6cff9403d00bbcc7239014745bc60f4e8989eb87))
 * **syndicator-internet-archive:** photo path ([3db6d7f](https://github.com/getindiekit/indiekit/commit/3db6d7f071890e67896a68179ec8522eac75fd76))
 * **syndicator-mastodon:** photo path ([0198f5f](https://github.com/getindiekit/indiekit/commit/0198f5faf6277651deb2d51e64442a6329b9004e))
-
 
 ### Features
 
@@ -631,28 +582,17 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **syndicator-internet-archive:** return configuration errors ([685f85f](https://github.com/getindiekit/indiekit/commit/685f85f299cb7ba4cede729da818f6f44815672f))
 * **syndicator-mastodon:** return configuration errors ([6ec8287](https://github.com/getindiekit/indiekit/commit/6ec82874b543e6c3eee2c6dea1d88100fc62dfde))
 
-
-
-
-
 # [1.0.0-beta.9](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.8...v1.0.0-beta.9) (2024-03-10)
-
 
 ### Bug Fixes
 
 * **frontend:** use em-based sizing for checkboxes and radios ([b987197](https://github.com/getindiekit/indiekit/commit/b98719788bebd1cf6f34685769a240e2251e7318))
 
-
 ### Features
 
 * **preset-eleventy:** eleventy preset ([8229d2a](https://github.com/getindiekit/indiekit/commit/8229d2a61b675b3095768482e2a5197fd2b57a07))
 
-
-
-
-
 # [1.0.0-beta.8](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.7...v1.0.0-beta.8) (2024-03-03)
-
 
 ### Bug Fixes
 
@@ -705,7 +645,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * provide add another list in caller ([5f8f33e](https://github.com/getindiekit/indiekit/commit/5f8f33ed1b62e5817aa02a29de1d052d5b2b1fc5))
 * show localised date in cards ([f03f608](https://github.com/getindiekit/indiekit/commit/f03f60850731cd36990ac4705222a827e81a5522))
 * **util:** validate that media item is url ([194c291](https://github.com/getindiekit/indiekit/commit/194c2914f927f6f0c5b8aad70ecfc28ad19255ee))
-
 
 ### Features
 
@@ -771,24 +710,14 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **util:** santise ([2c91f5d](https://github.com/getindiekit/indiekit/commit/2c91f5d54cff3ae3d751c03bbaa18c5bd24a766c))
 * **util:** validation schemes ([833a3b7](https://github.com/getindiekit/indiekit/commit/833a3b727e331bb5f73f6673501d99fae5712876))
 
-
-
-
-
 # [1.0.0-beta.7](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.6...v1.0.0-beta.7) (2023-11-07)
-
 
 ### Bug Fixes
 
 * **endpoint-posts:** show content text when editing post ([7605b86](https://github.com/getindiekit/indiekit/commit/7605b869f9cd695e53792b0cab1f3bd8f9ef20ca))
 * **frontend:** secondary button color ([2cbefc7](https://github.com/getindiekit/indiekit/commit/2cbefc733b0e984166ffd5849479728007d609bb))
 
-
-
-
-
 # [1.0.0-beta.6](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.5...v1.0.0-beta.6) (2023-11-06)
-
 
 ### Bug Fixes
 
@@ -806,7 +735,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** small icon in small button ([a193a27](https://github.com/getindiekit/indiekit/commit/a193a275b39e9fa2f6707720cf4d201c81a65a88))
 * **store-gitlab:** correct uid when projectId credentials ([a06f235](https://github.com/getindiekit/indiekit/commit/a06f2356d1f70224ec9e4e6b41ac30763f17ab33))
 * **util:** add mongodb as a dependency. fixes [#658](https://github.com/getindiekit/indiekit/issues/658) ([e8fd8ce](https://github.com/getindiekit/indiekit/commit/e8fd8ce87bc059b86f030db75a59f63989b60e48))
-
 
 ### Features
 
@@ -866,12 +794,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **util:** get offset minutes from time zone name ([66a5cc4](https://github.com/getindiekit/indiekit/commit/66a5cc4a22ff9bc4f6195817ed20ca0c009f8d31))
 * **util:** remove isUrl util ([59dd42e](https://github.com/getindiekit/indiekit/commit/59dd42e3db529318b3a7cd7bbdbb2c4e105a8cc4))
 
-
-
-
-
 # [1.0.0-beta.5](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.4...v1.0.0-beta.5) (2023-08-04)
-
 
 ### Bug Fixes
 
@@ -897,7 +820,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** warning text spacing ([919e2a3](https://github.com/getindiekit/indiekit/commit/919e2a3624d9eab3cf63a0475428f32abf48b98e))
 * **indiekit:** always return a status code to template ([786f128](https://github.com/getindiekit/indiekit/commit/786f128a22981c3644a5ed9b360cc9d5ca407fab))
 * **store-gitea:** set content-type header ([f658fc7](https://github.com/getindiekit/indiekit/commit/f658fc7239dd525f29cf79adf04a3eef51a86130))
-
 
 ### Features
 
@@ -967,12 +889,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **util:** slugify ([52c56c5](https://github.com/getindiekit/indiekit/commit/52c56c588b3ba1413b5387bef7acfac21bf42262))
 * **util:** supplant ([d3bf184](https://github.com/getindiekit/indiekit/commit/d3bf1849485107aad81fca6f166f12e0da6eba38))
 
-
-
-
-
 # [1.0.0-beta.4](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.3...v1.0.0-beta.4) (2023-07-02)
-
 
 ### Bug Fixes
 
@@ -1004,7 +921,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **preset-hugo:** add empty line between front matter and content ([26eb118](https://github.com/getindiekit/indiekit/commit/26eb1189953fdf17a4a56a7d813b89bd3f7b306f))
 * **preset-jekyll:** add empty line between front matter and content ([45352e2](https://github.com/getindiekit/indiekit/commit/45352e22e52b97e9afbf6f54e9a0b2e26c01a0e6))
 
-
 ### Features
 
 * enable async configuration ([f2aa036](https://github.com/getindiekit/indiekit/commit/f2aa03689085da4757e7cd279b82c921ab6058ee))
@@ -1026,12 +942,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **syndicator-mastodon:** check for user option ([874b2d7](https://github.com/getindiekit/indiekit/commit/874b2d7cfdde4691522a934a483925bd7dc1107f))
 * **syndicator-twitter:** check for user option ([721217a](https://github.com/getindiekit/indiekit/commit/721217addb12bb14981c66f1ee8df3188a50caca))
 
-
-
-
-
 # [1.0.0-beta.3](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.2...v1.0.0-beta.3) (2023-05-19)
-
 
 ### Bug Fixes
 
@@ -1047,7 +958,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **indiekit:** decode url before testing if valid ([f9f4202](https://github.com/getindiekit/indiekit/commit/f9f4202d4dd7822a4a365158b04dd0e515eac829))
 * **indiekit:** use fallback post type icon on status page ([5434ac2](https://github.com/getindiekit/indiekit/commit/5434ac2af7970bc28d1b6a7d836f2dcbf2f6eb89))
 
-
 ### Features
 
 * add simplified chinese ([70cbb8b](https://github.com/getindiekit/indiekit/commit/70cbb8b773e59f4fa8c8eed47486a5ebaf2dbcf9))
@@ -1056,12 +966,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-micropub:** update database before content store ([c6a5fbb](https://github.com/getindiekit/indiekit/commit/c6a5fbb84ff8a5dc45e71d9fe813dea9a970d188))
 * **frontend:** return undefined for unknown icon name ([bda5ff1](https://github.com/getindiekit/indiekit/commit/bda5ff19982682a1c5da5ea6b9b53abea7196af5))
 
-
-
-
-
 # [1.0.0-beta.2](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.1...v1.0.0-beta.2) (2023-01-12)
-
 
 ### Bug Fixes
 
@@ -1078,7 +983,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **indiekit:** use string not boolean to indicate current navigation item ([8777bd0](https://github.com/getindiekit/indiekit/commit/8777bd04b7af6062e8e2a2455cb013ab1988af29))
 * update syndication endpoint params. fixes [#567](https://github.com/getindiekit/indiekit/issues/567) ([f7fc748](https://github.com/getindiekit/indiekit/commit/f7fc748f09f5f6e8135828f238f25b8ab2e07ac5))
 
-
 ### Features
 
 * **endpoint-micropub:** allow async postTemplate method. fixes [#562](https://github.com/getindiekit/indiekit/issues/562) ([8e19a05](https://github.com/getindiekit/indiekit/commit/8e19a05d60139c5d67e6af9b385c84abf1ca921b))
@@ -1089,10 +993,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** option to disable auto focus on notification banner ([797fb8b](https://github.com/getindiekit/indiekit/commit/797fb8b7c5b01996b346b15f831f25ba32923939))
 * **frontend:** token input component macro ([68e7de6](https://github.com/getindiekit/indiekit/commit/68e7de657d314e74f9489184dfc506bfb8a9c3c6))
 * **syndicator-mastodon:** character limit option. fixes [#572](https://github.com/getindiekit/indiekit/issues/572) ([8c026cd](https://github.com/getindiekit/indiekit/commit/8c026cd2d514eafb648c1f1fcc6992524de61a8b))
-
-
-
-
 
 # [1.0.0-beta.1](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.0...v1.0.0-beta.1) (2022-12-28)
 

@@ -3,13 +3,27 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.32](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.31...v1.0.0-beta.32) (2026-12-19)
+
+### Bug Fixes
+
+* **indiekit:** don’t replace default configuration with undefined values ([f7567c4](https://github.com/getindiekit/indiekit/commit/f7567c4a53d5ad4f3b57f77eb44a0b0792792318))
+* **indiekit:** fall back to English for an untranslated key ([0c42baf](https://github.com/getindiekit/indiekit/commit/0c42baff02fed0700f11c05eb1dc94f6a99276d0))
+* **indiekit:** leave out endpoints that aren’t configured ([696dcb3](https://github.com/getindiekit/indiekit/commit/696dcb3795f8c29adee1aa13aaf3ce6af2db4544))
+* **indiekit:** send the token to introspect in the request body ([871d174](https://github.com/getindiekit/indiekit/commit/871d1746a5a793b958c4a082f8029c5761ca3876))
+* **indiekit:** use application.port when --port isn't given ([4c1cf84](https://github.com/getindiekit/indiekit/commit/4c1cf84d261e38b6af4f7d6a9bb3f5452b3f7609))
+* **tests:** satisfy strict types in session and auth tests ([c8740e4](https://github.com/getindiekit/indiekit/commit/c8740e486eb8fa2f0f89811b65c9ff50dacf5dd2))
+
+### Features
+
+* **frontend:** derive primary colour variants in CSS ([8295275](https://github.com/getindiekit/indiekit/commit/82952759be6593e1712a9a9b54356b6ba3d70c65))
+* **indiekit:** allow serving from a subpath ([9b45947](https://github.com/getindiekit/indiekit/commit/9b45947bcecabee9ac15fa49c97bbdfccd189b0f)), closes [#1037](https://github.com/getindiekit/indiekit/issues/1037)
+* **indiekit:** check time zone setting at startup ([aa1c9c1](https://github.com/getindiekit/indiekit/commit/aa1c9c166c7e34e2bb6c0cf7a74e862f2ca447a4))
+* **indiekit:** remove private internal routing method ([14250a4](https://github.com/getindiekit/indiekit/commit/14250a463ee12b8c5a174c8a23bfbb68809e2b00))
+
 # [1.0.0-beta.31](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.30...v1.0.0-beta.31) (2026-10-11)
 
 **Note:** Version bump only for package @indiekit/indiekit
-
-
-
-
 
 # [1.0.0-beta.30](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.29...v1.0.0-beta.30) (2026-10-11)
 
@@ -35,83 +49,52 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **indiekit:** make homepage guidance simpler and remove mention of Micropub ([526ed5d](https://github.com/getindiekit/indiekit/commit/526ed5d9397f1b0957657094b41cd41706e6153c))
 * **indiekit:** show more configured endpoints in homepage guidance ([5637cf4](https://github.com/getindiekit/indiekit/commit/5637cf472be50c45ce35db206056b3676b3b4ec0))
 
-
 # [1.0.0-beta.29](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.28...v1.0.0-beta.29) (2026-08-16)
 
 ### Features
 
 * **indiekit:** use getMongodbClient utility method ([2d9f4f2](https://github.com/getindiekit/indiekit/commit/2d9f4f273d6116eb751baad4c8a9088ea6911ebc))
 
-
 # [1.0.0-beta.28](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.27...v1.0.0-beta.28) (2026-07-04)
 
 **Note:** Version bump only for package @indiekit/indiekit
-
-
-
-
 
 # [1.0.0-beta.27](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.26...v1.0.0-beta.27) (2026-03-07)
 
 **Note:** Version bump only for package @indiekit/indiekit
 
-
-
-
-
 # [1.0.0-beta.25](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.24...v1.0.0-beta.25) (2025-12-24)
-
 
 ### Bug Fixes
 
 * **indiekit:** only return configured post types. fixes [#795](https://github.com/getindiekit/indiekit/issues/795) ([3e58b87](https://github.com/getindiekit/indiekit/commit/3e58b8784e6f5ac7512a35b63204a9d4a521cbf0))
 * **indiekit:** use correct locale for error validation strings. fixes [#796](https://github.com/getindiekit/indiekit/issues/796) ([7c399af](https://github.com/getindiekit/indiekit/commit/7c399af2a356a4b479db41eeaff1d05181dc81a9))
 
-
 ### Features
 
 * add Brazilian Portuguese localisation from Bruno Pulis ([bd86503](https://github.com/getindiekit/indiekit/commit/bd86503da1970b7276b277c077cb2e2161f4e5c8))
 * **indiekit:** redirect to new password form if no password secret set ([0d24f03](https://github.com/getindiekit/indiekit/commit/0d24f03a7831e6d2bc1ce3c6ef7d7d16e8f6cd50))
 
-
-
-
-
 # [1.0.0-beta.24](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.23...v1.0.0-beta.24) (2025-07-11)
 
 **Note:** Version bump only for package @indiekit/indiekit
-
-
-
-
 
 # [1.0.0-beta.23](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.22...v1.0.0-beta.23) (2025-07-06)
 
 **Note:** Version bump only for package @indiekit/indiekit
 
-
-
-
-
 # [1.0.0-beta.21](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.20...v1.0.0-beta.21) (2025-04-13)
-
 
 ### Bug Fixes
 
 * **indiekit:** correct conditional check for configured channels on status page ([54fc3f1](https://github.com/getindiekit/indiekit/commit/54fc3f106dd79fab36737d4febcb446eb0c1ba9e))
 * **indiekit:** correct conditional check for configured syndication targets on status page ([944d2da](https://github.com/getindiekit/indiekit/commit/944d2da9f41c4a42c2f27a9f680b96912d06aa82))
 
-
 ### Features
 
 * add Italian localisation ([8204b7d](https://github.com/getindiekit/indiekit/commit/8204b7dca75ed747d0851fa9c283057c51da5186))
 
-
-
-
-
 # [1.0.0-beta.20](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.19...v1.0.0-beta.20) (2025-03-29)
-
 
 ### Bug Fixes
 
@@ -120,7 +103,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **indiekit:** show plugin description on list cards ([9ecf68a](https://github.com/getindiekit/indiekit/commit/9ecf68a5673dd59f7d11d3f8772f19e8c54e2538))
 * **indiekit:** show plugin information on status cards ([be413d8](https://github.com/getindiekit/indiekit/commit/be413d887a0b62c08e6b8494b5adcbed375d8381))
 
-
 ### Features
 
 * addCollection API method ([d92026c](https://github.com/getindiekit/indiekit/commit/d92026cda47bc20e46a4de7368617a7ca792fb9f))
@@ -128,20 +110,11 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **indiekit:** remove configurable session middleware ([d92c4d3](https://github.com/getindiekit/indiekit/commit/d92c4d3e61be83f2a1f300576c584e99d694cd5d))
 * **indiekit:** set session secret using environment variable ([8ca0c34](https://github.com/getindiekit/indiekit/commit/8ca0c340dac2c5ac1dfd74045f8d3c467ad36324))
 
-
-
-
-
 # [1.0.0-beta.19](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.18...v1.0.0-beta.19) (2024-10-08)
 
 **Note:** Version bump only for package @indiekit/indiekit
 
-
-
-
-
 # [1.0.0-beta.18](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.17...v1.0.0-beta.18) (2024-08-25)
-
 
 ### Features
 
@@ -149,44 +122,25 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **indiekit:** add debug logs to troubleshoot the connection to MongoDB ([20bc5a3](https://github.com/getindiekit/indiekit/commit/20bc5a377d86056c96754261c56b72e82532a89e))
 * **indiekit:** client metadata endpoint ([7a36846](https://github.com/getindiekit/indiekit/commit/7a3684666ed7df2fedaa2f4927b5d6882f96d0e5))
 
-
-
-
-
 # [1.0.0-beta.17](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.16...v1.0.0-beta.17) (2024-05-11)
 
 **Note:** Version bump only for package @indiekit/indiekit
-
-
-
-
 
 # [1.0.0-beta.16](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.15...v1.0.0-beta.16) (2024-04-19)
 
 **Note:** Version bump only for package @indiekit/indiekit
 
-
-
-
-
 # [1.0.0-beta.15](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.14...v1.0.0-beta.15) (2024-04-19)
-
 
 ### Features
 
 * add Hindi localisation from Sesa Malinda ([3fb8e5c](https://github.com/getindiekit/indiekit/commit/3fb8e5c619ae73a4820e3a61b320472e70e403d7))
 
-
-
-
-
 # [1.0.0-beta.14](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.13...v1.0.0-beta.14) (2024-04-16)
-
 
 ### Bug Fixes
 
 * **indiekit:** remove database requirement check from shortcuts ([e6b2099](https://github.com/getindiekit/indiekit/commit/e6b209999dc714b913858c4fc674f95c6690cc76))
-
 
 ### Features
 
@@ -197,45 +151,26 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **indiekit:** update web app manifest ([da11b4f](https://github.com/getindiekit/indiekit/commit/da11b4fad126ceb793476e5ebefc5d0b3538f559))
 * **indiekit:** use service worker ([fac293a](https://github.com/getindiekit/indiekit/commit/fac293adb0450b2b62107355b7f75e9715ea08f1))
 
-
-
-
-
 # [1.0.0-beta.13](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.12...v1.0.0-beta.13) (2024-04-10)
 
 **Note:** Version bump only for package @indiekit/indiekit
 
-
-
-
-
 # [1.0.0-beta.12](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.11...v1.0.0-beta.12) (2024-04-09)
-
 
 ### Bug Fixes
 
 * **indiekit:** correctly resolve media store fallback ([dcd42ee](https://github.com/getindiekit/indiekit/commit/dcd42ee0e4e746c17dc6fad2c3fe180c8191984a))
 
-
-
-
-
 # [1.0.0-beta.11](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.10...v1.0.0-beta.11) (2024-04-09)
 
 **Note:** Version bump only for package @indiekit/indiekit
 
-
-
-
-
 # [1.0.0-beta.10](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.9...v1.0.0-beta.10) (2024-04-08)
-
 
 ### Bug Fixes
 
 * **indiekit:** add conditional for error cause message ([97cd803](https://github.com/getindiekit/indiekit/commit/97cd803e6ad26a42fbddf83bc045c1e6fbe40db3))
 * **indiekit:** update swedish localisation strings ([6cff940](https://github.com/getindiekit/indiekit/commit/6cff9403d00bbcc7239014745bc60f4e8989eb87))
-
 
 ### Features
 
@@ -251,20 +186,11 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **indiekit:** set 7 day cache on web manifest ([320fd0a](https://github.com/getindiekit/indiekit/commit/320fd0aae420480988ff7d40b85786e7ad28b7d5))
 * **indiekit:** use compression on responses ([7884249](https://github.com/getindiekit/indiekit/commit/788424971141a2a0f80d4e262347b7c1c364ccb0))
 
-
-
-
-
 # [1.0.0-beta.9](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.8...v1.0.0-beta.9) (2024-03-10)
 
 **Note:** Version bump only for package @indiekit/indiekit
 
-
-
-
-
 # [1.0.0-beta.8](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.7...v1.0.0-beta.8) (2024-03-03)
-
 
 ### Bug Fixes
 
@@ -273,7 +199,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **indiekit:** check for database before querying for posts ([f957218](https://github.com/getindiekit/indiekit/commit/f957218cc8dcd3445c7553382d5eeebcf2b39792))
 * **indiekit:** get localised plug-in strings from response.locals ([8858ba4](https://github.com/getindiekit/indiekit/commit/8858ba4fe719126055c07c980eecbfc640e98473))
 * **indiekit:** log don’t throw request cache errors ([16877da](https://github.com/getindiekit/indiekit/commit/16877da08b784ec33bf9a584177b152249a67b1f))
-
 
 ### Features
 
@@ -294,20 +219,11 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * remove need for plugins to provide id value ([a866ec0](https://github.com/getindiekit/indiekit/commit/a866ec053db79d368cfa9cee197521723e39a59b))
 * remove need for plugins to provide meta value ([833893e](https://github.com/getindiekit/indiekit/commit/833893e0fd45747abbd44695182d889de190830c))
 
-
-
-
-
 # [1.0.0-beta.7](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.6...v1.0.0-beta.7) (2023-11-07)
 
 **Note:** Version bump only for package @indiekit/indiekit
 
-
-
-
-
 # [1.0.0-beta.6](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.5...v1.0.0-beta.6) (2023-11-06)
-
 
 ### Features
 
@@ -316,17 +232,11 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **indiekit:** web app manifest ([cd57f2c](https://github.com/getindiekit/indiekit/commit/cd57f2c5ac736ee99191d152543ac393ffd04d13))
 * require node.js v20 ([4785170](https://github.com/getindiekit/indiekit/commit/47851702ebbc1372c468cedfecbc05e1111605ff))
 
-
-
-
-
 # [1.0.0-beta.5](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.4...v1.0.0-beta.5) (2023-08-04)
-
 
 ### Bug Fixes
 
 * **indiekit:** always return a status code to template ([786f128](https://github.com/getindiekit/indiekit/commit/786f128a22981c3644a5ed9b360cc9d5ca407fab))
-
 
 ### Features
 
@@ -336,12 +246,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **indiekit:** restore express proxy trust ([ef89611](https://github.com/getindiekit/indiekit/commit/ef89611a37f3094aeddf4c0ee99aed29a1535581))
 * update french localisation strings ([b649a77](https://github.com/getindiekit/indiekit/commit/b649a77809af34072776af3b89fa4a0d1190e098))
 
-
-
-
-
 # [1.0.0-beta.4](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.3...v1.0.0-beta.4) (2023-07-02)
-
 
 ### Bug Fixes
 
@@ -353,7 +258,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **indiekit:** use string for cookieSession secret ([d628aa1](https://github.com/getindiekit/indiekit/commit/d628aa1a487259fcad277e43ceb84a4af5d4cb17))
 * minimum cosmiconfig version ([9bce515](https://github.com/getindiekit/indiekit/commit/9bce515a0b59fbc937500b1f44cc2c12785aceb2))
 
-
 ### Features
 
 * enable async configuration ([f2aa036](https://github.com/getindiekit/indiekit/commit/f2aa03689085da4757e7cd279b82c921ab6058ee))
@@ -362,38 +266,23 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * move timeZone option to application ([a72ff74](https://github.com/getindiekit/indiekit/commit/a72ff74a0e32bf56b1cd697cb3989dee3be99b17))
 * show stack in frontend error messages ([28f6d3f](https://github.com/getindiekit/indiekit/commit/28f6d3fc976cd15413ed079015da4e2ddb9b6365))
 
-
-
-
-
 # [1.0.0-beta.3](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.2...v1.0.0-beta.3) (2023-05-19)
-
 
 ### Bug Fixes
 
 * **indiekit:** decode url before testing if valid ([f9f4202](https://github.com/getindiekit/indiekit/commit/f9f4202d4dd7822a4a365158b04dd0e515eac829))
 * **indiekit:** use fallback post type icon on status page ([5434ac2](https://github.com/getindiekit/indiekit/commit/5434ac2af7970bc28d1b6a7d836f2dcbf2f6eb89))
 
-
 ### Features
 
 * add simplified chinese ([70cbb8b](https://github.com/getindiekit/indiekit/commit/70cbb8b773e59f4fa8c8eed47486a5ebaf2dbcf9))
 
-
-
-
-
 # [1.0.0-beta.2](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.1...v1.0.0-beta.2) (2023-01-12)
-
 
 ### Bug Fixes
 
 * **indiekit:** enable debugging when debug flag set ([ab00b34](https://github.com/getindiekit/indiekit/commit/ab00b34a96ceda8147e8c5878cdb9205df372222))
 * **indiekit:** use string not boolean to indicate current navigation item ([8777bd0](https://github.com/getindiekit/indiekit/commit/8777bd04b7af6062e8e2a2455cb013ab1988af29))
-
-
-
-
 
 # [1.0.0-beta.1](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.0...v1.0.0-beta.1) (2022-12-28)
 

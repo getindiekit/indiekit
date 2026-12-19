@@ -1,6 +1,6 @@
 {
   "name": "@indiekit/util",
-  "version": "1.0.0-beta.30",
+  "version": "1.0.0-beta.32",
   "description": "Common utilities for Indiekit",
   "author": {
     "name": "Paul Robert Lloyd",
@@ -26,7 +26,7 @@
   },
   "dependencies": {
     "@date-fns/tz": "^1.5.0",
-    "@indiekit/error": "^1.0.0-beta.30",
+    "@indiekit/error": "^1.0.0-beta.32",
     "@sindresorhus/slugify": "^4.0.1",
     "date-fns": "^4.4.0",
     "debug": "^4.4.3",

@@ -3,13 +3,23 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.32](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.31...v1.0.0-beta.32) (2026-12-19)
+
+### Bug Fixes
+
+* **indiekit:** send the token to introspect in the request body ([871d174](https://github.com/getindiekit/indiekit/commit/871d1746a5a793b958c4a082f8029c5761ca3876))
+* **tests:** satisfy strict types in session and auth tests ([c8740e4](https://github.com/getindiekit/indiekit/commit/c8740e486eb8fa2f0f89811b65c9ff50dacf5dd2))
+
+### Features
+
+* **indiekit:** allow serving from a subpath ([9b45947](https://github.com/getindiekit/indiekit/commit/9b45947bcecabee9ac15fa49c97bbdfccd189b0f)), closes [#1037](https://github.com/getindiekit/indiekit/issues/1037)
+
 # [1.0.0-beta.31](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.30...v1.0.0-beta.31) (2026-10-11)
 
 ### Bug Fixes
 
 * **endpoint-auth:** refuse a repeated URL parameter or a client_id with dot segments ([409a2fd](https://github.com/getindiekit/indiekit/commit/409a2fddbd601a35c344d0b046ad738376ac3bb1))
 * **endpoint-auth:** refuse incomplete or plain PKCE parameters ([eebff21](https://github.com/getindiekit/indiekit/commit/eebff21cbb2efa27966d3922fadb637a08f7d3a6))
-
 
 # [1.0.0-beta.30](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.29...v1.0.0-beta.30) (2026-10-11)
 
@@ -27,7 +37,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-auth:** support profile scope and add userinfo endpoint ([7a27fa6](https://github.com/getindiekit/indiekit/commit/7a27fa641effe83a69e6d858bea4066bddb1c717)), closes [#885](https://github.com/getindiekit/indiekit/issues/885)
 * **endpoint-auth:** use url filter for endpoint urls ([07f959e](https://github.com/getindiekit/indiekit/commit/07f959e575846d686b7f1e113d81e5f06ca798a3))
 
-
 # [1.0.0-beta.29](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.28...v1.0.0-beta.29) (2026-08-16)
 
 ### Bug Fixes
@@ -39,55 +48,31 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 * **endpoint-auth:** validate cross-host redirect_uri against client_id ([838af42](https://github.com/getindiekit/indiekit/commit/838af42afa2f73e1cca0282040fe6ac8b21c9acd))
 
-
 # [1.0.0-beta.28](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.27...v1.0.0-beta.28) (2026-07-04)
 
 **Note:** Version bump only for package @indiekit/endpoint-auth
-
-
-
-
 
 # [1.0.0-beta.27](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.26...v1.0.0-beta.27) (2026-03-07)
 
 **Note:** Version bump only for package @indiekit/endpoint-auth
 
-
-
-
-
 # [1.0.0-beta.25](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.24...v1.0.0-beta.25) (2025-12-24)
-
 
 ### Features
 
 * add Brazilian Portuguese localisation from Bruno Pulis ([bd86503](https://github.com/getindiekit/indiekit/commit/bd86503da1970b7276b277c077cb2e2161f4e5c8))
 
-
-
-
-
 # [1.0.0-beta.23](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.22...v1.0.0-beta.23) (2025-07-06)
 
 **Note:** Version bump only for package @indiekit/endpoint-auth
 
-
-
-
-
 # [1.0.0-beta.21](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.20...v1.0.0-beta.21) (2025-04-13)
-
 
 ### Features
 
 * add Italian localisation ([8204b7d](https://github.com/getindiekit/indiekit/commit/8204b7dca75ed747d0851fa9c283057c51da5186))
 
-
-
-
-
 # [1.0.0-beta.20](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.19...v1.0.0-beta.20) (2025-03-29)
-
 
 ### Bug Fixes
 
@@ -96,20 +81,11 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-auth:** respect user configured endpoints ([6a1d969](https://github.com/getindiekit/indiekit/commit/6a1d969be3f4bddca7f8f4103ab848ad437407ce))
 * request.body can return undefined with express 5 ([c11e926](https://github.com/getindiekit/indiekit/commit/c11e92654e0fe34321329fc379c1df258267351f))
 
-
-
-
-
 # [1.0.0-beta.19](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.18...v1.0.0-beta.19) (2024-10-08)
 
 **Note:** Version bump only for package @indiekit/endpoint-auth
 
-
-
-
-
 # [1.0.0-beta.18](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.17...v1.0.0-beta.18) (2024-08-25)
-
 
 ### Bug Fixes
 
@@ -117,81 +93,49 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-auth:** remove console debugging ([14ef31f](https://github.com/getindiekit/indiekit/commit/14ef31f9bd0c9ea68d5fa27a0aaa99ba935c0305))
 * **endpoint-auth:** validate client_id against local client.id ([4721836](https://github.com/getindiekit/indiekit/commit/47218360c744def2b4217bf372a8683f7f089d74))
 
-
 ### Features
 
 * **endpoint-auth:** accept client metadata ([212684d](https://github.com/getindiekit/indiekit/commit/212684da3925855ea10b6b5266ebefb06cd84cdf))
 
-
-
-
-
 # [1.0.0-beta.17](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.16...v1.0.0-beta.17) (2024-05-11)
-
 
 ### Bug Fixes
 
 * **endpoint-auth:** authorization flow ([2f1da8e](https://github.com/getindiekit/indiekit/commit/2f1da8e5c29bde39e5a16380fe2a37b3710d151d))
 
-
-
-
-
 # [1.0.0-beta.16](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.15...v1.0.0-beta.16) (2024-04-19)
 
 **Note:** Version bump only for package @indiekit/endpoint-auth
 
-
-
-
-
 # [1.0.0-beta.15](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.14...v1.0.0-beta.15) (2024-04-19)
-
 
 ### Bug Fixes
 
 * **endpoint-auth:** show password validation without tripping up on scope ([9f4810c](https://github.com/getindiekit/indiekit/commit/9f4810cb651edc131f2c474d380efde0196ab7ae))
 
-
 ### Features
 
 * add Hindi localisation from Sesa Malinda ([3fb8e5c](https://github.com/getindiekit/indiekit/commit/3fb8e5c619ae73a4820e3a61b320472e70e403d7))
-
-
-
-
 
 # [1.0.0-beta.12](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.11...v1.0.0-beta.12) (2024-04-09)
 
 **Note:** Version bump only for package @indiekit/endpoint-auth
 
-
-
-
-
 # [1.0.0-beta.10](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.9...v1.0.0-beta.10) (2024-04-08)
-
 
 ### Bug Fixes
 
 * **endpoint-auth:** support older token verification endpoint. fixes [#716](https://github.com/getindiekit/indiekit/issues/716) ([5ed629d](https://github.com/getindiekit/indiekit/commit/5ed629d7459c5266dadbf5e918d5d528f9b0d8ac))
 
-
 ### Features
 
 * **endpoint-auth:** show requested scopes and indicate which are supported ([91537d6](https://github.com/getindiekit/indiekit/commit/91537d6302f0f8e2851a231bc51e01dc957b8f36))
 
-
-
-
-
 # [1.0.0-beta.8](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.7...v1.0.0-beta.8) (2024-03-03)
-
 
 ### Bug Fixes
 
 * **endpoint-auth:** only show error if message ([176fc47](https://github.com/getindiekit/indiekit/commit/176fc47cf42e575a157ed7c6c61e3d7780e782e9))
-
 
 ### Features
 
@@ -199,12 +143,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * remove need for plugins to provide id value ([a866ec0](https://github.com/getindiekit/indiekit/commit/a866ec053db79d368cfa9cee197521723e39a59b))
 * remove need for plugins to provide meta value ([833893e](https://github.com/getindiekit/indiekit/commit/833893e0fd45747abbd44695182d889de190830c))
 
-
-
-
-
 # [1.0.0-beta.6](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.5...v1.0.0-beta.6) (2023-11-06)
-
 
 ### Features
 
@@ -212,12 +151,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-indieauth:** use proposed indieauth icon ([d26748b](https://github.com/getindiekit/indiekit/commit/d26748b16fecd73a01370b937c761abe272123a1))
 * require node.js v20 ([4785170](https://github.com/getindiekit/indiekit/commit/47851702ebbc1372c468cedfecbc05e1111605ff))
 
-
-
-
-
 # [1.0.0-beta.5](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.4...v1.0.0-beta.5) (2023-08-04)
-
 
 ### Bug Fixes
 
@@ -226,48 +160,31 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-auth:** client logo not appearing ([58faea4](https://github.com/getindiekit/indiekit/commit/58faea4a43b76c6c9683651112e7369b2224a0b5))
 * **endpoint-auth:** improve client information discovery. fixes [#626](https://github.com/getindiekit/indiekit/issues/626) ([5ee9c1a](https://github.com/getindiekit/indiekit/commit/5ee9c1a3265b80d095b6d345d5647644b221bd23))
 
-
 ### Features
 
 * **endpoint-auth:** shorter redirect hint on consent form ([512ed92](https://github.com/getindiekit/indiekit/commit/512ed92b9e087bce9b81525b5db2eabfd436c996))
 * update french localisation strings ([b649a77](https://github.com/getindiekit/indiekit/commit/b649a77809af34072776af3b89fa4a0d1190e098))
 
-
-
-
-
 # [1.0.0-beta.4](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.3...v1.0.0-beta.4) (2023-07-02)
-
 
 ### Bug Fixes
 
 * **endpoint-auth:** remove param on toString ([dd7983a](https://github.com/getindiekit/indiekit/commit/dd7983a33b42beb074140706c43a752b0249b23d))
-
 
 ### Features
 
 * **endpoint-auth:** introspection endpoint ([68056b1](https://github.com/getindiekit/indiekit/commit/68056b1fc6220f2f206a02a9670ee576dcad1ac0))
 * show stack in frontend error messages ([28f6d3f](https://github.com/getindiekit/indiekit/commit/28f6d3fc976cd15413ed079015da4e2ddb9b6365))
 
-
-
-
-
 # [1.0.0-beta.3](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.2...v1.0.0-beta.3) (2023-05-19)
-
 
 ### Bug Fixes
 
 * **endpoint-auth:** decode url before testing if valid ([e0cebb1](https://github.com/getindiekit/indiekit/commit/e0cebb108866c5cfe75000359675d147fd28fca7))
 
-
 ### Features
 
 * add simplified chinese ([70cbb8b](https://github.com/getindiekit/indiekit/commit/70cbb8b773e59f4fa8c8eed47486a5ebaf2dbcf9))
-
-
-
-
 
 # [1.0.0-beta.1](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.0...v1.0.0-beta.1) (2022-12-28)
 

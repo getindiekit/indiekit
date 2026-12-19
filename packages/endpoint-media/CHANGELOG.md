@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.32](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.31...v1.0.0-beta.32) (2026-12-19)
+
+### Bug Fixes
+
+* **endpoint-media:** count media paths from the media collection ([2fbd117](https://github.com/getindiekit/indiekit/commit/2fbd117c0091cc09e684b4bdb565f672b9b7db04))
+* **endpoint-media:** don’t pass undefined string to location header ([c1ed1ef](https://github.com/getindiekit/indiekit/commit/c1ed1ef9485dda60701f4bf33c4181d88e74e61d))
+* **endpoint-media:** pass slugSeparator to slugify using separator option ([20bba1b](https://github.com/getindiekit/indiekit/commit/20bba1b7c0168f6a2ad9477872fb7c17857fd34b))
+* **endpoint-media:** return 400 for unsupported action and several uploaded files ([2cda8eb](https://github.com/getindiekit/indiekit/commit/2cda8eb8421b680494add9d0d68f0c7d4ea68d2b))
+
 # [1.0.0-beta.30](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.29...v1.0.0-beta.30) (2026-10-11)
 
 ### Bug Fixes
@@ -15,7 +24,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-micropub,endpoint-media:** store a UUIDv7 uid on create ([e1f3ae7](https://github.com/getindiekit/indiekit/commit/e1f3ae703c09501dffb71e7d74255c5824cb6fb0))
 * **indiekit:** declare a collection's indexes with addCollection ([df0b8f8](https://github.com/getindiekit/indiekit/commit/df0b8f8650908b055002d0d0a1de16a8c1ea30e6))
 
-
 # [1.0.0-beta.29](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.28...v1.0.0-beta.29) (2026-08-16)
 
 ### Bug Fixes
@@ -26,49 +34,27 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 * **endpoint-media:** use getDateTokenValues utility method ([75b566f](https://github.com/getindiekit/indiekit/commit/75b566fdbe086f8941089518caa7e24ec93205da))
 
-
 # [1.0.0-beta.28](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.27...v1.0.0-beta.28) (2026-07-04)
 
 **Note:** Version bump only for package @indiekit/endpoint-media
-
-
-
-
 
 # [1.0.0-beta.27](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.26...v1.0.0-beta.27) (2026-03-07)
 
 **Note:** Version bump only for package @indiekit/endpoint-media
 
-
-
-
-
 # [1.0.0-beta.25](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.24...v1.0.0-beta.25) (2025-12-24)
 
 **Note:** Version bump only for package @indiekit/endpoint-media
-
-
-
-
 
 # [1.0.0-beta.23](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.22...v1.0.0-beta.23) (2025-07-06)
 
 **Note:** Version bump only for package @indiekit/endpoint-media
 
-
-
-
-
 # [1.0.0-beta.21](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.20...v1.0.0-beta.21) (2025-04-13)
 
 **Note:** Version bump only for package @indiekit/endpoint-media
 
-
-
-
-
 # [1.0.0-beta.20](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.19...v1.0.0-beta.20) (2025-03-29)
-
 
 ### Bug Fixes
 
@@ -76,80 +62,46 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-media:** respect user configured endpoint ([eed9053](https://github.com/getindiekit/indiekit/commit/eed9053b54ddf0cfcf4a4a5dbda66310be99dd0f))
 * **endpoint-media:** throw not implemented error if media path not configured ([52da779](https://github.com/getindiekit/indiekit/commit/52da779b7d779a3218de6ae1be0825fd4cbc9c82))
 
-
 ### Features
 
 * addCollection API method ([d92026c](https://github.com/getindiekit/indiekit/commit/d92026cda47bc20e46a4de7368617a7ca792fb9f))
 
-
-
-
-
 # [1.0.0-beta.19](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.18...v1.0.0-beta.19) (2024-10-08)
-
 
 ### Bug Fixes
 
 * **endpoint-media:** add debug dependency ([3d702e2](https://github.com/getindiekit/indiekit/commit/3d702e2f7c6763271f544808206a90ef926028dd))
 * **endpoint-media:** resize image while keeping original orientation ([0d51c95](https://github.com/getindiekit/indiekit/commit/0d51c95db8dd07c78630d04fa612ffa62a9b922a))
 
-
 ### Features
 
 * **endpoint-media:** replace existing if uploading media with the same url ([fc24e1c](https://github.com/getindiekit/indiekit/commit/fc24e1cebd416268b478a72a98abc97d56dc4aef))
-
-
-
-
 
 # [1.0.0-beta.18](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.17...v1.0.0-beta.18) (2024-08-25)
 
 **Note:** Version bump only for package @indiekit/endpoint-media
 
-
-
-
-
 # [1.0.0-beta.16](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.15...v1.0.0-beta.16) (2024-04-19)
-
 
 ### Bug Fixes
 
 * pass timeZone to date format filter ([3202fe9](https://github.com/getindiekit/indiekit/commit/3202fe9a53f2ada93c8266ce5303738f8a1fff6a))
 
-
-
-
-
 # [1.0.0-beta.15](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.14...v1.0.0-beta.15) (2024-04-19)
 
 **Note:** Version bump only for package @indiekit/endpoint-media
 
-
-
-
-
 # [1.0.0-beta.14](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.13...v1.0.0-beta.14) (2024-04-16)
-
 
 ### Bug Fixes
 
 * **endpoint-media:** correctly remove original file extension ([f17ba2e](https://github.com/getindiekit/indiekit/commit/f17ba2e16dc2a1ff6d74e6604f7c55acf7feac0e))
 
-
-
-
-
 # [1.0.0-beta.12](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.11...v1.0.0-beta.12) (2024-04-09)
 
 **Note:** Version bump only for package @indiekit/endpoint-media
 
-
-
-
-
 # [1.0.0-beta.10](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.9...v1.0.0-beta.10) (2024-04-08)
-
 
 ### Features
 
@@ -161,12 +113,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-media:** slugify filename to make url safe ([d2beef9](https://github.com/getindiekit/indiekit/commit/d2beef96980033468fbe953760a31aa0a3551b87))
 * **endpoint-media:** use publication’s media store ([98f083a](https://github.com/getindiekit/indiekit/commit/98f083a590cdb52cea194eee4884c9b8cdef82a1))
 
-
-
-
-
 # [1.0.0-beta.8](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.7...v1.0.0-beta.8) (2024-03-03)
-
 
 ### Features
 
@@ -175,12 +122,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * remove need for plugins to provide id value ([a866ec0](https://github.com/getindiekit/indiekit/commit/a866ec053db79d368cfa9cee197521723e39a59b))
 * remove need for plugins to provide meta value ([833893e](https://github.com/getindiekit/indiekit/commit/833893e0fd45747abbd44695182d889de190830c))
 
-
-
-
-
 # [1.0.0-beta.6](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.5...v1.0.0-beta.6) (2023-11-06)
-
 
 ### Features
 
@@ -188,12 +130,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-media:** use proposed micropub icon ([50c3c22](https://github.com/getindiekit/indiekit/commit/50c3c22b02ac86fa7befb68e7dfefb1973fdf3bd))
 * require node.js v20 ([4785170](https://github.com/getindiekit/indiekit/commit/47851702ebbc1372c468cedfecbc05e1111605ff))
 
-
-
-
-
 # [1.0.0-beta.5](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.4...v1.0.0-beta.5) (2023-08-04)
-
 
 ### Bug Fixes
 
@@ -201,24 +138,17 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-media:** don’t use slug separating characters in file basename ([e69b0a5](https://github.com/getindiekit/indiekit/commit/e69b0a5a79fefde7460a3ea87497248962ac746c))
 * **endpoint-media:** remove unused dependency ([2cf3cb2](https://github.com/getindiekit/indiekit/commit/2cf3cb20af333ea7755c78334bcdd9b19a0cb9b7))
 
-
 ### Features
 
 * **endpoint-media:** pass commit message as option ([74215c0](https://github.com/getindiekit/indiekit/commit/74215c074000f8f21c60fe7e3811dc774e00eff9))
 
-
-
-
-
 # [1.0.0-beta.4](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.3...v1.0.0-beta.4) (2023-07-02)
-
 
 ### Bug Fixes
 
 * **endpoint-media:** correctly parse limit/offset query ([c21981e](https://github.com/getindiekit/indiekit/commit/c21981e4a4dc297be9671db71c5de277a6804d2a))
 * **endpoint-media:** only add data to configured database ([ad554f8](https://github.com/getindiekit/indiekit/commit/ad554f8a2753f21821d9de200d6872b604dc8ec5))
 * **endpoint-media:** respond once to source query ([7ca788e](https://github.com/getindiekit/indiekit/commit/7ca788ec77e1df617a49480c00f36a1c24a1b5cc))
-
 
 ### Features
 
@@ -227,25 +157,15 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-media:** use media-type property ([3a6a008](https://github.com/getindiekit/indiekit/commit/3a6a008e57245892a3f3d16d65b514c47aae3d84))
 * move timeZone option to application ([a72ff74](https://github.com/getindiekit/indiekit/commit/a72ff74a0e32bf56b1cd697cb3989dee3be99b17))
 
-
-
-
-
 # [1.0.0-beta.3](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.2...v1.0.0-beta.3) (2023-05-19)
-
 
 ### Bug Fixes
 
 * **endpoint-media:** don’t require database to query config. fixes [#600](https://github.com/getindiekit/indiekit/issues/600) ([edbfc15](https://github.com/getindiekit/indiekit/commit/edbfc15528ecfae6af9e489f21c31c96ea968340))
 
-
 ### Features
 
 * **endpoint-media:** update database before content store ([38d39a5](https://github.com/getindiekit/indiekit/commit/38d39a5bf678a2f30ba701a989b36f327e1712e5))
-
-
-
-
 
 # [1.0.0-beta.1](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.0...v1.0.0-beta.1) (2022-12-28)
 

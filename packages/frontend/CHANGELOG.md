@@ -3,12 +3,32 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.32](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.31...v1.0.0-beta.32) (2026-12-19)
+
+### Bug Fixes
+
+* **frontend:** details component styles ([e6dbcf9](https://github.com/getindiekit/indiekit/commit/e6dbcf92c82d7dd60dfec01e77f53ff851eb6730))
+* **frontend:** scope editor link handler to its own component ([df07770](https://github.com/getindiekit/indiekit/commit/df077705f4110de9995ed130c4b58839c63bc3e9)), closes [#1041](https://github.com/getindiekit/indiekit/issues/1041)
+* **frontend:** show field error style ([c345f61](https://github.com/getindiekit/indiekit/commit/c345f61527a7f191fc445677475b069f4a75898f))
+* **frontend:** use length filter instead of length method ([ef95c20](https://github.com/getindiekit/indiekit/commit/ef95c20d87087d7adeb278929f8a387500033cab))
+
+### Features
+
+* **endpoint-posts:** filter posts by several post types ([16a536d](https://github.com/getindiekit/indiekit/commit/16a536dee3af40bcc95c41bb657d73743d5104f9))
+* **endpoint-posts:** filter posts with post type links ([2d2ed19](https://github.com/getindiekit/indiekit/commit/2d2ed19359c6c5b4ff8c76ef0773b3ffe946cd0b))
+* **endpoint-posts:** head the list of posts with what it shows ([974a07b](https://github.com/getindiekit/indiekit/commit/974a07b378037b70fd912a156e779add7c488540))
+* **frontend:** align inline checkboxes in columns ([fc9b27b](https://github.com/getindiekit/indiekit/commit/fc9b27bd8aa0388075ac32a20e7b7c34ef2964e5))
+* **frontend:** derive primary colour variants in CSS ([8295275](https://github.com/getindiekit/indiekit/commit/82952759be6593e1712a9a9b54356b6ba3d70c65))
+* **frontend:** lay checkboxes out inline ([7bf57e6](https://github.com/getindiekit/indiekit/commit/7bf57e6cc0e3e443b0d11cf4889ca70790c77f8b))
+* **frontend:** serve prebuilt scripts and styles ([ea62a4c](https://github.com/getindiekit/indiekit/commit/ea62a4c740237b10b1c9081b7d7d34cdf84a9c3d))
+* **frontend:** use attachInternals to manage component error state ([1b0a2ff](https://github.com/getindiekit/indiekit/commit/1b0a2ffa44210184ea964a31b5e57edc15f0e11e))
+* **indiekit:** allow serving from a subpath ([9b45947](https://github.com/getindiekit/indiekit/commit/9b45947bcecabee9ac15fa49c97bbdfccd189b0f)), closes [#1037](https://github.com/getindiekit/indiekit/issues/1037)
+
 # [1.0.0-beta.31](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.30...v1.0.0-beta.31) (2026-10-11)
 
 ### Bug Fixes
 
 * **frontend:** focus the editor through CodeMirror so mobile keeps its toolbar icons ([4096813](https://github.com/getindiekit/indiekit/commit/409681399a2951a8403c0a4b7995dacebf82f2c5))
-
 
 # [1.0.0-beta.30](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.29...v1.0.0-beta.30) (2026-10-11)
 
@@ -31,80 +51,48 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** replace markdown-it-prism with microlighter ([2d21f8c](https://github.com/getindiekit/indiekit/commit/2d21f8cf4443a39b147ef8d8043d1cfc498035fe))
 * **frontend:** use url filter for absolute urls in default layout ([0f8640e](https://github.com/getindiekit/indiekit/commit/0f8640ecfc83d0aaea1a2c5645b4d7ef794ce19d))
 
-
 # [1.0.0-beta.29](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.28...v1.0.0-beta.29) (2026-08-16)
 
 **Note:** Version bump only for package @indiekit/frontend
 
-
-
-
-
 # [1.0.0-beta.28](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.27...v1.0.0-beta.28) (2026-07-04)
-
 
 ### Features
 
 * **frontend:** improve markdown link handling ([4bbc622](https://github.com/getindiekit/indiekit/commit/4bbc622776328424e1a8616876c9c7fee5de1128))
 
-
-
-
-
 # [1.0.0-beta.27](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.26...v1.0.0-beta.27) (2026-03-07)
-
 
 ### Bug Fixes
 
 * **frontend:** dark theme form component styles ([86ec381](https://github.com/getindiekit/indiekit/commit/86ec3819fb9f6b29f677d4981811a9575accb364))
 * **frontend:** update input widths ([09d8236](https://github.com/getindiekit/indiekit/commit/09d82368adbb17f5c0e070711984ca7b946a0a43))
 
-
-
-
-
 # [1.0.0-beta.25](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.24...v1.0.0-beta.25) (2025-12-24)
-
 
 ### Features
 
 * add Brazilian Portuguese localisation from Bruno Pulis ([bd86503](https://github.com/getindiekit/indiekit/commit/bd86503da1970b7276b277c077cb2e2161f4e5c8))
 * **frontend:** use built-in nunjucks operators ([ac4d808](https://github.com/getindiekit/indiekit/commit/ac4d808506b0c0a7308c36e8c0be24f88418bf92))
 
-
-
-
-
 # [1.0.0-beta.24](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.23...v1.0.0-beta.24) (2025-07-11)
-
 
 ### Bug Fixes
 
 * **frontend:** compiled nested css gets corrupted by lightningcss ([9ab7982](https://github.com/getindiekit/indiekit/commit/9ab79823607183219b66dbec03c3b646b523b1ef))
 
-
-
-
-
 # [1.0.0-beta.21](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.20...v1.0.0-beta.21) (2025-04-13)
-
 
 ### Bug Fixes
 
 * **frontend:** default display of summary disclosure icon ([f986bfe](https://github.com/getindiekit/indiekit/commit/f986bfebc9ea896280e673fe9bdf52143d59cd14))
 * **frontend:** z-index of header vs codemirror fullscreen editor ([345de0b](https://github.com/getindiekit/indiekit/commit/345de0b10492fa73e0cbb3aa06d28548c387bd26))
 
-
 ### Features
 
 * add Italian localisation ([8204b7d](https://github.com/getindiekit/indiekit/commit/8204b7dca75ed747d0851fa9c283057c51da5186))
 
-
-
-
-
 # [1.0.0-beta.20](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.19...v1.0.0-beta.20) (2025-03-29)
-
 
 ### Bug Fixes
 
@@ -113,7 +101,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** only use monospace for time inside a footer ([d0bd5dc](https://github.com/getindiekit/indiekit/commit/d0bd5dca64f9bcf43fc99fcf13aae16ed1d6be2e))
 * **frontend:** reduce space above card footer ([83707d6](https://github.com/getindiekit/indiekit/commit/83707d6e7b294135073e06fa66dcdca2df71eeb3))
 * **frontend:** show optional text on checkboxes fieldset ([7b41927](https://github.com/getindiekit/indiekit/commit/7b41927fc6ffaf25ea1849ed9eab9fbce22cf64d))
-
 
 ### Features
 
@@ -128,56 +115,32 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** user component ([68a4e2f](https://github.com/getindiekit/indiekit/commit/68a4e2fe5abe6d2e8f35bedf7f9f768fc30a870c))
 * **util:** formatLocalToZonedDate helper ([361fe13](https://github.com/getindiekit/indiekit/commit/361fe135160db66c233a2a29b0b84e97aec2c7b8))
 
-
-
-
-
 # [1.0.0-beta.19](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.18...v1.0.0-beta.19) (2024-10-08)
 
 **Note:** Version bump only for package @indiekit/frontend
 
-
-
-
-
 # [1.0.0-beta.18](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.17...v1.0.0-beta.18) (2024-08-25)
-
 
 ### Bug Fixes
 
 * **frontend:** allow detail summary to wrap. fixes [#753](https://github.com/getindiekit/indiekit/issues/753) ([c8cdb89](https://github.com/getindiekit/indiekit/commit/c8cdb899a57290ea2659ffbe4a1c8db1b95c3593))
 
-
-
-
-
 # [1.0.0-beta.17](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.16...v1.0.0-beta.17) (2024-05-11)
-
 
 ### Bug Fixes
 
 * **frontend:** date input focus background colour ([7722750](https://github.com/getindiekit/indiekit/commit/7722750e9319c91f3279ebc5e5a5fa62f19b65d6))
 * **frontend:** unset token header styles ([0617dc4](https://github.com/getindiekit/indiekit/commit/0617dc4255b297bdc2b337c3b89d30f3b7c9d28d))
 
-
 ### Features
 
 * **frontend:** remove global letter spacing ([5f695c7](https://github.com/getindiekit/indiekit/commit/5f695c78ad94910782f59f8ffb9b6af48e47ca95))
-
-
-
-
 
 # [1.0.0-beta.16](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.15...v1.0.0-beta.16) (2024-04-19)
 
 **Note:** Version bump only for package @indiekit/frontend
 
-
-
-
-
 # [1.0.0-beta.15](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.14...v1.0.0-beta.15) (2024-04-19)
-
 
 ### Bug Fixes
 
@@ -185,18 +148,12 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** move error message before tag input ([4e7dd1d](https://github.com/getindiekit/indiekit/commit/4e7dd1db6844df64872edefafff901bb4ad62bed))
 * **frontend:** replace hard-coded media endpoint with value provided in attribute ([f4f72f2](https://github.com/getindiekit/indiekit/commit/f4f72f285a3f98ca83a28e33a5b25ffdd4951451))
 
-
 ### Features
 
 * add Hindi localisation from Sesa Malinda ([3fb8e5c](https://github.com/getindiekit/indiekit/commit/3fb8e5c619ae73a4820e3a61b320472e70e403d7))
 * pass timeZone to date format filter ([4a7a08b](https://github.com/getindiekit/indiekit/commit/4a7a08bb61e4afd871d201d991b5a3684b528df9))
 
-
-
-
-
 # [1.0.0-beta.14](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.13...v1.0.0-beta.14) (2024-04-16)
-
 
 ### Bug Fixes
 
@@ -205,7 +162,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** style misspelt words in markdown editor ([e4fb607](https://github.com/getindiekit/indiekit/commit/e4fb607fe7a253945ac7672131caee1feac0d8f0))
 * **frontend:** svg icons with titles should be focusable ([cc5fde9](https://github.com/getindiekit/indiekit/commit/cc5fde9f4187deb2dda18b5155df8d59e17ae034))
 * **frontend:** use explicit image dimensions ([5800028](https://github.com/getindiekit/indiekit/commit/5800028e953bf4d551687b5d19fcd8ae768e87b1))
-
 
 ### Features
 
@@ -225,23 +181,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** use theme color based on color scheme ([c66b7a3](https://github.com/getindiekit/indiekit/commit/c66b7a39cf0a5ee854717a1403958d8ae2c88a8a))
 * **indiekit:** use service worker ([fac293a](https://github.com/getindiekit/indiekit/commit/fac293adb0450b2b62107355b7f75e9715ea08f1))
 
-
-
-
-
 # [1.0.0-beta.13](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.12...v1.0.0-beta.13) (2024-04-10)
-
 
 ### Bug Fixes
 
 * **frontend:** check for hint in tag input before insertion ([d55e936](https://github.com/getindiekit/indiekit/commit/d55e93629575c00ac9e0b2675b24d01a2bd59700))
 
-
-
-
-
 # [1.0.0-beta.12](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.11...v1.0.0-beta.12) (2024-04-09)
-
 
 ### Bug Fixes
 
@@ -249,28 +195,17 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** header background colour in dark mode ([508343c](https://github.com/getindiekit/indiekit/commit/508343cefb09fdf9918d789177aeb1602673e5a2))
 * **frontend:** resolve fetched error message in file upload component ([dc6174a](https://github.com/getindiekit/indiekit/commit/dc6174a385000148371c01640e17b0b59c9a678b))
 
-
 ### Features
 
 * **frontend:** replace widont filter with text-wrap balance ([60d4dec](https://github.com/getindiekit/indiekit/commit/60d4deca1e69cda2fe0fc415d2b2fab7c70258e9))
 
-
-
-
-
 # [1.0.0-beta.11](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.10...v1.0.0-beta.11) (2024-04-09)
-
 
 ### Bug Fixes
 
 * **frontend:** resolve path to css imported from node_modules ([b369ced](https://github.com/getindiekit/indiekit/commit/b369ced90db49325c378b632b5f3993914d1ca19))
 
-
-
-
-
 # [1.0.0-beta.10](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.9...v1.0.0-beta.10) (2024-04-08)
-
 
 ### Bug Fixes
 
@@ -282,7 +217,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** prevent re-cloning of find button in geo input ([7168c47](https://github.com/getindiekit/indiekit/commit/7168c4760853371e503a2f1afe5c24fac2ddd292))
 * **frontend:** remove unused data attribute ([4183980](https://github.com/getindiekit/indiekit/commit/41839806713b3e423332a7ec50801f19ea1484c2))
 * **frontend:** use browser exports in bundle ([d9aa206](https://github.com/getindiekit/indiekit/commit/d9aa2062b29e4be01ec270e6e4e1ed87610b93f9))
-
 
 ### Features
 
@@ -301,23 +235,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** update borders on block pagination ([e39c6e7](https://github.com/getindiekit/indiekit/commit/e39c6e7337171d5cce8886c1533b70791bc2fbbd))
 * **frontend:** use application css and js paths ([d235828](https://github.com/getindiekit/indiekit/commit/d2358287afd8b6e8bafce8bef1adc3130c4ca605))
 
-
-
-
-
 # [1.0.0-beta.9](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.8...v1.0.0-beta.9) (2024-03-10)
-
 
 ### Bug Fixes
 
 * **frontend:** use em-based sizing for checkboxes and radios ([b987197](https://github.com/getindiekit/indiekit/commit/b98719788bebd1cf6f34685769a240e2251e7318))
 
-
-
-
-
 # [1.0.0-beta.8](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.7...v1.0.0-beta.8) (2024-03-03)
-
 
 ### Bug Fixes
 
@@ -348,7 +272,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * provide add another list in caller ([5f8f33e](https://github.com/getindiekit/indiekit/commit/5f8f33ed1b62e5817aa02a29de1d052d5b2b1fc5))
 * show localised date in cards ([f03f608](https://github.com/getindiekit/indiekit/commit/f03f60850731cd36990ac4705222a827e81a5522))
 
-
 ### Features
 
 * add swedish localisation from [@carlrafting](https://github.com/carlrafting) ([37f2124](https://github.com/getindiekit/indiekit/commit/37f2124dabbf6272ebb94a90f17c7758a9962a37))
@@ -368,23 +291,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** update app icon ([b73cf33](https://github.com/getindiekit/indiekit/commit/b73cf33b86b2fbed9116c6b86fe4312a02076487))
 * **frontend:** use normal font style for citations ([048635c](https://github.com/getindiekit/indiekit/commit/048635cfad4f3ee56c58edf57b6ccfe2a358ffde))
 
-
-
-
-
 # [1.0.0-beta.7](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.6...v1.0.0-beta.7) (2023-11-07)
-
 
 ### Bug Fixes
 
 * **frontend:** secondary button color ([2cbefc7](https://github.com/getindiekit/indiekit/commit/2cbefc733b0e984166ffd5849479728007d609bb))
 
-
-
-
-
 # [1.0.0-beta.6](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.5...v1.0.0-beta.6) (2023-11-06)
-
 
 ### Bug Fixes
 
@@ -395,7 +308,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** remove background from file input ([fa8d337](https://github.com/getindiekit/indiekit/commit/fa8d3374aa93ee1214a3e982eb1919176891daa4))
 * **frontend:** remove spacing around summary keys ([d6d8f53](https://github.com/getindiekit/indiekit/commit/d6d8f534804f22a2848bfdb72fa5128760d9b842))
 * **frontend:** small icon in small button ([a193a27](https://github.com/getindiekit/indiekit/commit/a193a275b39e9fa2f6707720cf4d201c81a65a88))
-
 
 ### Features
 
@@ -422,12 +334,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * require node.js v20 ([4785170](https://github.com/getindiekit/indiekit/commit/47851702ebbc1372c468cedfecbc05e1111605ff))
 * use url input type with placeholder ([e958fa3](https://github.com/getindiekit/indiekit/commit/e958fa3a067ac6a1d61130102075d671f7f0c646))
 
-
-
-
-
 # [1.0.0-beta.5](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.4...v1.0.0-beta.5) (2023-08-04)
-
 
 ### Bug Fixes
 
@@ -436,7 +343,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** token input focus trap. fixes [#578](https://github.com/getindiekit/indiekit/issues/578) ([0b03990](https://github.com/getindiekit/indiekit/commit/0b0399004e3f6bbe7a2b94318a9c231730568a53))
 * **frontend:** warning button hover colour ([0d0f367](https://github.com/getindiekit/indiekit/commit/0d0f367a289091f71c685df2ca173c38e68129c4))
 * **frontend:** warning text spacing ([919e2a3](https://github.com/getindiekit/indiekit/commit/919e2a3624d9eab3cf63a0475428f32abf48b98e))
-
 
 ### Features
 
@@ -453,12 +359,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** update samp text style ([b13f80f](https://github.com/getindiekit/indiekit/commit/b13f80f534d8acaa9da03474e00dec8e20f397fc))
 * update french localisation strings ([b649a77](https://github.com/getindiekit/indiekit/commit/b649a77809af34072776af3b89fa4a0d1190e098))
 
-
-
-
-
 # [1.0.0-beta.4](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.3...v1.0.0-beta.4) (2023-07-02)
-
 
 ### Bug Fixes
 
@@ -468,7 +369,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** correct value for classes global ([9ef433f](https://github.com/getindiekit/indiekit/commit/9ef433f93d635137256006760605d57898ff7eb9))
 * **frontend:** options in details component ([fe7e797](https://github.com/getindiekit/indiekit/commit/fe7e7970b2f0477c86455372b83f357f2fc9629a))
 
-
 ### Features
 
 * **frontend:** details in notification component ([9a42bad](https://github.com/getindiekit/indiekit/commit/9a42bad6c18a1388d3fdf714da10f01dc8ce6a30))
@@ -476,12 +376,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** remove pages global ([2f3f645](https://github.com/getindiekit/indiekit/commit/2f3f645a6eca9ce7b4b8789042baaf5ee15364e8))
 * **frontend:** remove results summary from pagination component ([2245d8e](https://github.com/getindiekit/indiekit/commit/2245d8e0daf342ca469b049699eeb8cb353fcf41))
 
-
-
-
-
 # [1.0.0-beta.3](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.2...v1.0.0-beta.3) (2023-05-19)
-
 
 ### Bug Fixes
 
@@ -491,25 +386,18 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** increase text contrast of preview placeholder ([5a51dc1](https://github.com/getindiekit/indiekit/commit/5a51dc194acba728e69158b7a2c7a4ecb747d8e7))
 * **frontend:** prevent indented textarea content. fixes [#560](https://github.com/getindiekit/indiekit/issues/560) ([b4cbd4b](https://github.com/getindiekit/indiekit/commit/b4cbd4bcbd4ea38035c2694b3e504f1a5b37c9b2))
 
-
 ### Features
 
 * add simplified chinese ([70cbb8b](https://github.com/getindiekit/indiekit/commit/70cbb8b773e59f4fa8c8eed47486a5ebaf2dbcf9))
 * **frontend:** return undefined for unknown icon name ([bda5ff1](https://github.com/getindiekit/indiekit/commit/bda5ff19982682a1c5da5ea6b9b53abea7196af5))
 
-
-
-
-
 # [1.0.0-beta.2](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.1...v1.0.0-beta.2) (2023-01-12)
-
 
 ### Bug Fixes
 
 * **frontend:** don’t return attributes with falsy values ([37e15d5](https://github.com/getindiekit/indiekit/commit/37e15d59a825c1ad9c27d5db408891ca0fcb7e9a))
 * **frontend:** flow relative values not widely supported ([9b7c7dc](https://github.com/getindiekit/indiekit/commit/9b7c7dc034f6902632b022ddee403725d8f081ad))
 * **frontend:** prevent img overflowing container ([71f2856](https://github.com/getindiekit/indiekit/commit/71f285670912ba84271df31388774939a0026609))
-
 
 ### Features
 
@@ -518,10 +406,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **frontend:** linkTo filter ([b7c3f18](https://github.com/getindiekit/indiekit/commit/b7c3f18624b7fcf1625f1d690c3a3e6cb1735a56))
 * **frontend:** option to disable auto focus on notification banner ([797fb8b](https://github.com/getindiekit/indiekit/commit/797fb8b7c5b01996b346b15f831f25ba32923939))
 * **frontend:** token input component macro ([68e7de6](https://github.com/getindiekit/indiekit/commit/68e7de657d314e74f9489184dfc506bfb8a9c3c6))
-
-
-
-
 
 # [1.0.0-beta.1](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.0...v1.0.0-beta.1) (2022-12-28)
 

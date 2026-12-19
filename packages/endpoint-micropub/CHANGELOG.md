@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.32](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.31...v1.0.0-beta.32) (2026-12-19)
+
+### Bug Fixes
+
+* **endpoint-micropub:** don’t pass undefined string to location header ([06ddaa0](https://github.com/getindiekit/indiekit/commit/06ddaa039abb783a6168cdb36212e7951b8a8e82))
+* **endpoint-micropub:** return 400 for unsupported action ([8c36187](https://github.com/getindiekit/indiekit/commit/8c36187e5c45b4488d0486e65d7a093183c3dc7f))
+* **endpoint-micropub:** throw undeleting a post that isn’t deleted ([fb507d2](https://github.com/getindiekit/indiekit/commit/fb507d2b88aeb451f849780363d797516b22f691))
+
+### Features
+
+* **endpoint-micropub:** count the posts matching a source query ([a19b36f](https://github.com/getindiekit/indiekit/commit/a19b36fd2b76b7a7305d62fcddf25d1ed5b86ded))
+* **endpoint-micropub:** filter the list of posts by post type ([f95a1ba](https://github.com/getindiekit/indiekit/commit/f95a1ba0b8872e8ed11a06e4768a03285fee078b))
+* **endpoint-micropub:** match any of several post types ([1213c04](https://github.com/getindiekit/indiekit/commit/1213c046467c6f373b7d638397c6fbfa21794623))
+
 # [1.0.0-beta.30](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.29...v1.0.0-beta.30) (2026-10-11)
 
 ### Bug Fixes
@@ -28,7 +42,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-micropub:** filter the list of posts by text and category ([b792c1a](https://github.com/getindiekit/indiekit/commit/b792c1a03713ae639468ea309f4486ea05852dc5))
 * **indiekit:** declare a collection's indexes with addCollection ([df0b8f8](https://github.com/getindiekit/indiekit/commit/df0b8f8650908b055002d0d0a1de16a8c1ea30e6))
 
-
 # [1.0.0-beta.29](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.28...v1.0.0-beta.29) (2026-08-16)
 
 ### Bug Fixes
@@ -39,61 +52,36 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 * **endpoint-micropub:** use getDateTokenValues utility method ([c2db523](https://github.com/getindiekit/indiekit/commit/c2db523b39bf47e605a9010153c7fb88713d196b))
 
-
 # [1.0.0-beta.28](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.27...v1.0.0-beta.28) (2026-07-04)
 
 **Note:** Version bump only for package @indiekit/endpoint-micropub
-
-
-
-
 
 # [1.0.0-beta.27](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.26...v1.0.0-beta.27) (2026-03-07)
 
 **Note:** Version bump only for package @indiekit/endpoint-micropub
 
-
-
-
-
 # [1.0.0-beta.25](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.24...v1.0.0-beta.25) (2025-12-24)
-
 
 ### Bug Fixes
 
 * **endpoint-micropub:** don’t update post if no properties have changed. fixes [#747](https://github.com/getindiekit/indiekit/issues/747) ([9f726fb](https://github.com/getindiekit/indiekit/commit/9f726fb80d25e4c28822839e88be31e24a424073))
 
-
-
-
-
 # [1.0.0-beta.23](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.22...v1.0.0-beta.23) (2025-07-06)
-
 
 ### Bug Fixes
 
 * **endpoint-micropub:** normalise channel property earlier. fixes [#793](https://github.com/getindiekit/indiekit/issues/793) ([01626fb](https://github.com/getindiekit/indiekit/commit/01626fbad04671b074221d8b8e90199f00013985))
 
-
-
-
-
 # [1.0.0-beta.21](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.20...v1.0.0-beta.21) (2025-04-13)
 
 **Note:** Version bump only for package @indiekit/endpoint-micropub
 
-
-
-
-
 # [1.0.0-beta.20](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.19...v1.0.0-beta.20) (2025-03-29)
-
 
 ### Bug Fixes
 
 * **endpoint-micropub:** respect user configured endpoint ([f877637](https://github.com/getindiekit/indiekit/commit/f877637e61c1379c952683fbc150994e026d2a43))
 * **endpoint-micropub:** throw not implemented error if post path not configured ([d5e7394](https://github.com/getindiekit/indiekit/commit/d5e7394d8ba2875d625ee798b77e13b8e582bcf0))
-
 
 ### Features
 
@@ -101,83 +89,49 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-micropub:** channels ([eaeee31](https://github.com/getindiekit/indiekit/commit/eaeee313c0c6985d770c412c4bf9e929bb263e06))
 * **endpoint-micropub:** use excerpt method from util package ([81ecdcb](https://github.com/getindiekit/indiekit/commit/81ecdcba592c7a63aeff5a7d74a31cd43b30fac6))
 
-
-
-
-
 # [1.0.0-beta.19](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.18...v1.0.0-beta.19) (2024-10-08)
-
 
 ### Bug Fixes
 
 * **endpoint-micropub:** add debug dependency ([ca92293](https://github.com/getindiekit/indiekit/commit/ca92293c7533707b6a89989bd152caad4223e13b))
 * **endpoint-micropub:** remove deprecated checkKeys option ([330e023](https://github.com/getindiekit/indiekit/commit/330e023783c45fe6e3d944e8f8e994bb7859ab41))
 
-
 ### Features
 
 * **endpoint-micropub:** replace existing if creating a post with the same url ([b3b0baa](https://github.com/getindiekit/indiekit/commit/b3b0baa7b3ea5cddabb264c10fec625e85c394b6))
 * **endpoint-micropub:** use md5 hash of published date as final option for a slug ([2ea5a8c](https://github.com/getindiekit/indiekit/commit/2ea5a8c7af9f0706da6fc043b921470119fdd711))
 
-
-
-
-
 # [1.0.0-beta.18](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.17...v1.0.0-beta.18) (2024-08-25)
-
 
 ### Bug Fixes
 
 * **endpoint-micropub:** ignore empty name property in PTD. fixes [#756](https://github.com/getindiekit/indiekit/issues/756) ([6bbb284](https://github.com/getindiekit/indiekit/commit/6bbb28414b533a9e640950f34c62420c44089844))
 
-
-
-
-
 # [1.0.0-beta.16](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.15...v1.0.0-beta.16) (2024-04-19)
-
 
 ### Bug Fixes
 
 * pass timeZone to date format filter ([3202fe9](https://github.com/getindiekit/indiekit/commit/3202fe9a53f2ada93c8266ce5303738f8a1fff6a))
 
-
-
-
-
 # [1.0.0-beta.15](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.14...v1.0.0-beta.15) (2024-04-19)
 
 **Note:** Version bump only for package @indiekit/endpoint-micropub
-
-
-
-
 
 # [1.0.0-beta.14](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.13...v1.0.0-beta.14) (2024-04-16)
 
 **Note:** Version bump only for package @indiekit/endpoint-micropub
 
-
-
-
-
 # [1.0.0-beta.12](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.11...v1.0.0-beta.12) (2024-04-09)
 
 **Note:** Version bump only for package @indiekit/endpoint-micropub
 
-
-
-
-
 # [1.0.0-beta.10](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.9...v1.0.0-beta.10) (2024-04-08)
-
 
 ### Bug Fixes
 
 * **endpoint-micropub:** missing renderPath param ([5a195c9](https://github.com/getindiekit/indiekit/commit/5a195c9220d9db3fdac40e6fabc2e622924768cc))
 * **endpoint-micropub:** prevent slug property from being deleted ([fc3bcfc](https://github.com/getindiekit/indiekit/commit/fc3bcfc740e861785fe3503c12de2edd1df918fe))
 * **endpoint-micropub:** update ptd algorithm. fixes [#711](https://github.com/getindiekit/indiekit/issues/711) ([a3d6c35](https://github.com/getindiekit/indiekit/commit/a3d6c35906e15f55e264814442e07e1b30117d22))
-
 
 ### Features
 
@@ -187,12 +141,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-micropub:** remove uuid token ([6c6590e](https://github.com/getindiekit/indiekit/commit/6c6590ed168d21f70ad264ff7e7dfffb09c573cf))
 * **endpoint-micropub:** revert decoupling slug post property from slug token ([8970fe3](https://github.com/getindiekit/indiekit/commit/8970fe3dc3acd7181faf887b08dbd18ae05826ae))
 
-
-
-
-
 # [1.0.0-beta.8](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.7...v1.0.0-beta.8) (2024-03-03)
-
 
 ### Bug Fixes
 
@@ -202,7 +151,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-micropub:** fetch references for form-encoded requests ([a3ad0fa](https://github.com/getindiekit/indiekit/commit/a3ad0faaa176946065955a7f056340d4f514b77a))
 * **endpoint-micropub:** files list in package.json ([f4bab79](https://github.com/getindiekit/indiekit/commit/f4bab79bccebf0ae3b1807e11833867cc2cbcf4e))
 * **endpoint-micropub:** post template properties ([0eb3fd5](https://github.com/getindiekit/indiekit/commit/0eb3fd5e8d568c45c3a2ada04da382ff65ef1329))
-
 
 ### Features
 
@@ -215,19 +163,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * remove need for plugins to provide id value ([a866ec0](https://github.com/getindiekit/indiekit/commit/a866ec053db79d368cfa9cee197521723e39a59b))
 * remove need for plugins to provide meta value ([833893e](https://github.com/getindiekit/indiekit/commit/833893e0fd45747abbd44695182d889de190830c))
 
-
-
-
-
 # [1.0.0-beta.6](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.5...v1.0.0-beta.6) (2023-11-06)
-
 
 ### Bug Fixes
 
 * **endpoint-micropub:** create file on content store when undeleting ([18e7b22](https://github.com/getindiekit/indiekit/commit/18e7b22eef61ae55e66514662a1c5b7da02ca4e7))
 * **endpoint-micropub:** delete content from store ([261aca3](https://github.com/getindiekit/indiekit/commit/261aca32a43da80a29649491533637ad9b01890c))
 * **endpoint-micropub:** use getObjectId util ([3df6c8b](https://github.com/getindiekit/indiekit/commit/3df6c8b12ea6d6e0c99ed03994fac8920f40d928))
-
 
 ### Features
 
@@ -238,12 +180,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * pass all options to slugify util ([01c4542](https://github.com/getindiekit/indiekit/commit/01c45423beceddcaa2fbbf42243a26faf79286e1))
 * require node.js v20 ([4785170](https://github.com/getindiekit/indiekit/commit/47851702ebbc1372c468cedfecbc05e1111605ff))
 
-
-
-
-
 # [1.0.0-beta.5](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.4...v1.0.0-beta.5) (2023-08-04)
-
 
 ### Bug Fixes
 
@@ -252,19 +189,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-micropub:** exclude current document from aggregated post type count. fixes [#621](https://github.com/getindiekit/indiekit/issues/621) ([f6606eb](https://github.com/getindiekit/indiekit/commit/f6606eb062241de9b1253a4767ea2b7f7544ad90))
 * **endpoint-micropub:** only post to content store if update includes changes ([a050649](https://github.com/getindiekit/indiekit/commit/a05064961f3675da219fa0e715a90d20eae4db06))
 
-
 ### Features
 
 * **endpoint-micropub:** file renaming for updates ([f18e9fa](https://github.com/getindiekit/indiekit/commit/f18e9fa9647190b1f4c1237965615314aa34119f))
 * **endpoint-micropub:** pass commit message as option ([573c71e](https://github.com/getindiekit/indiekit/commit/573c71e5adb3bb0aace150d1527a05cb405cda84))
 * **endpoint-micropub:** remove support for forced syndication ([7f72141](https://github.com/getindiekit/indiekit/commit/7f7214131c0665eed1d7394527069cc4ea02ad6c))
 
-
-
-
-
 # [1.0.0-beta.4](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.3...v1.0.0-beta.4) (2023-07-02)
-
 
 ### Bug Fixes
 
@@ -273,48 +204,31 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-micropub:** only add data to configured database ([ead04f7](https://github.com/getindiekit/indiekit/commit/ead04f7f8ad5f2f88f46b65d4124a198000f7a65))
 * **endpoint-micropub:** respond once to source query ([e41d5a6](https://github.com/getindiekit/indiekit/commit/e41d5a68247a1c57d02baa49db66669148793e9d))
 
-
 ### Features
 
 * **endpoint-micropub:** cursor-based pagination ([9bc6a35](https://github.com/getindiekit/indiekit/commit/9bc6a3571825198eb034b16679ce367429d52961))
 * move timeZone option to application ([a72ff74](https://github.com/getindiekit/indiekit/commit/a72ff74a0e32bf56b1cd697cb3989dee3be99b17))
 
-
-
-
-
 # [1.0.0-beta.3](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.2...v1.0.0-beta.3) (2023-05-19)
-
 
 ### Bug Fixes
 
 * **endpoint-micropub:** don’t require database to query config. fixes [#600](https://github.com/getindiekit/indiekit/issues/600) ([0ffc63a](https://github.com/getindiekit/indiekit/commit/0ffc63ab98b906b48631dc052d563113bfc178f7))
 
-
 ### Features
 
 * **endpoint-micropub:** update database before content store ([c6a5fbb](https://github.com/getindiekit/indiekit/commit/c6a5fbb84ff8a5dc45e71d9fe813dea9a970d188))
 
-
-
-
-
 # [1.0.0-beta.2](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.1...v1.0.0-beta.2) (2023-01-12)
-
 
 ### Bug Fixes
 
 * **endpoint-micropub:** don’t linkify incoming context text ([7128915](https://github.com/getindiekit/indiekit/commit/71289153267c46c55fb2590cc482db9fd3e40501))
 * **endpoint-micropub:** only convert content when necessary ([d2db706](https://github.com/getindiekit/indiekit/commit/d2db706998c413f22cc9329190bc6ee8e4eb152f))
 
-
 ### Features
 
 * **endpoint-micropub:** allow async postTemplate method. fixes [#562](https://github.com/getindiekit/indiekit/issues/562) ([8e19a05](https://github.com/getindiekit/indiekit/commit/8e19a05d60139c5d67e6af9b385c84abf1ca921b))
-
-
-
-
 
 # [1.0.0-beta.1](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.0...v1.0.0-beta.1) (2022-12-28)
 

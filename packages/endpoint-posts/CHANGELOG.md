@@ -3,13 +3,28 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.32](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.31...v1.0.0-beta.32) (2026-12-19)
+
+### Bug Fixes
+
+* **endpoint-posts:** add fieldset class to post search ([553e948](https://github.com/getindiekit/indiekit/commit/553e948b6cc4d5c72ad7486da72bbedb176e216f))
+* **endpoint-posts:** only show publication channels if configured ([e6d2604](https://github.com/getindiekit/indiekit/commit/e6d2604b62693d163f40bcb7fd1080da9c6b9ef6))
+* **endpoint-posts:** use length filter instead of length method ([7dc312a](https://github.com/getindiekit/indiekit/commit/7dc312a271fdc36705376b94868922221f430eba))
+* **indiekit:** fall back to English for an untranslated key ([0c42baf](https://github.com/getindiekit/indiekit/commit/0c42baff02fed0700f11c05eb1dc94f6a99276d0))
+
+### Features
+
+* **endpoint-posts:** add localisations for search filter ([5b1188f](https://github.com/getindiekit/indiekit/commit/5b1188f014e28ea8e8c0f7df4323bb95e2953a7d))
+* **endpoint-posts:** filter posts by several post types ([16a536d](https://github.com/getindiekit/indiekit/commit/16a536dee3af40bcc95c41bb657d73743d5104f9))
+* **endpoint-posts:** filter posts with post type links ([2d2ed19](https://github.com/getindiekit/indiekit/commit/2d2ed19359c6c5b4ff8c76ef0773b3ffe946cd0b))
+* **endpoint-posts:** filter the list of posts by post type and text ([b718a66](https://github.com/getindiekit/indiekit/commit/b718a66b2a749e05521c6b0296110fbce318eb75)), closes [#843](https://github.com/getindiekit/indiekit/issues/843)
+* **endpoint-posts:** head the list of posts with what it shows ([974a07b](https://github.com/getindiekit/indiekit/commit/974a07b378037b70fd912a156e779add7c488540))
+* **endpoint-posts:** say which search found nothing ([162c67d](https://github.com/getindiekit/indiekit/commit/162c67d69dd85824f9f590b5a59c701978ff85ed))
+* **frontend:** lay checkboxes out inline ([7bf57e6](https://github.com/getindiekit/indiekit/commit/7bf57e6cc0e3e443b0d11cf4889ca70790c77f8b))
+
 # [1.0.0-beta.31](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.30...v1.0.0-beta.31) (2026-10-11)
 
 **Note:** Version bump only for package @indiekit/endpoint-posts
-
-
-
-
 
 # [1.0.0-beta.30](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.29...v1.0.0-beta.30) (2026-10-11)
 
@@ -25,75 +40,45 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 * **endpoint-posts:** pre-fill the create form from url and name query parameters ([2f89cd1](https://github.com/getindiekit/indiekit/commit/2f89cd1492890b2caff07b1ef578b55c0d30d1d6))
 
-
 # [1.0.0-beta.29](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.28...v1.0.0-beta.29) (2026-08-16)
 
 ### Bug Fixes
 
 * **endpoint-posts:** use correct template variable for syndicate form source_url ([afea6f0](https://github.com/getindiekit/indiekit/commit/afea6f05d05aa64f30682df1d69a449f246a90be))
 
-
 # [1.0.0-beta.28](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.27...v1.0.0-beta.28) (2026-07-04)
 
 **Note:** Version bump only for package @indiekit/endpoint-posts
-
-
-
-
 
 # [1.0.0-beta.27](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.26...v1.0.0-beta.27) (2026-03-07)
 
 **Note:** Version bump only for package @indiekit/endpoint-posts
 
-
-
-
-
 # [1.0.0-beta.25](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.24...v1.0.0-beta.25) (2025-12-24)
-
 
 ### Features
 
 * add Brazilian Portuguese localisation from Bruno Pulis ([bd86503](https://github.com/getindiekit/indiekit/commit/bd86503da1970b7276b277c077cb2e2161f4e5c8))
 
-
-
-
-
 # [1.0.0-beta.24](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.23...v1.0.0-beta.24) (2025-07-11)
 
 **Note:** Version bump only for package @indiekit/endpoint-posts
-
-
-
-
 
 # [1.0.0-beta.23](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.22...v1.0.0-beta.23) (2025-07-06)
 
 **Note:** Version bump only for package @indiekit/endpoint-posts
 
-
-
-
-
 # [1.0.0-beta.21](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.20...v1.0.0-beta.21) (2025-04-13)
-
 
 ### Features
 
 * add Italian localisation ([8204b7d](https://github.com/getindiekit/indiekit/commit/8204b7dca75ed747d0851fa9c283057c51da5186))
 
-
-
-
-
 # [1.0.0-beta.20](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.19...v1.0.0-beta.20) (2025-03-29)
-
 
 ### Bug Fixes
 
 * request.body can return undefined with express 5 ([c11e926](https://github.com/getindiekit/indiekit/commit/c11e92654e0fe34321329fc379c1df258267351f))
-
 
 ### Features
 
@@ -103,50 +88,28 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-posts:** hide widget if no micropub endpoint ([5a16792](https://github.com/getindiekit/indiekit/commit/5a16792d785ed0aa767e9357faf4605ec510996d))
 * **frontend:** allow additional links in card body ([10101d4](https://github.com/getindiekit/indiekit/commit/10101d4816a931d2ad9499862a6488456154c84c))
 
-
-
-
-
 # [1.0.0-beta.19](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.18...v1.0.0-beta.19) (2024-10-08)
 
 **Note:** Version bump only for package @indiekit/endpoint-posts
-
-
-
-
 
 # [1.0.0-beta.18](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.17...v1.0.0-beta.18) (2024-08-25)
 
 **Note:** Version bump only for package @indiekit/endpoint-posts
 
-
-
-
-
 # [1.0.0-beta.17](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.16...v1.0.0-beta.17) (2024-05-11)
 
 **Note:** Version bump only for package @indiekit/endpoint-posts
-
-
-
-
 
 # [1.0.0-beta.16](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.15...v1.0.0-beta.16) (2024-04-19)
 
 **Note:** Version bump only for package @indiekit/endpoint-posts
 
-
-
-
-
 # [1.0.0-beta.15](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.14...v1.0.0-beta.15) (2024-04-19)
-
 
 ### Bug Fixes
 
 * **endpoint-posts:** add media endpoint to markdown editors ([84db24f](https://github.com/getindiekit/indiekit/commit/84db24fb4f647a49627a31b30a7188f06f71cdb5))
 * **endpoint-posts:** remove image value from post form data ([2139877](https://github.com/getindiekit/indiekit/commit/2139877b4710d3c31c2dcdf6a45396a41d750227))
-
 
 ### Features
 
@@ -155,12 +118,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-posts:** update formatting for published date ([a48a039](https://github.com/getindiekit/indiekit/commit/a48a039abedb32cde1a7485601d04aa86362812c))
 * pass timeZone to date format filter ([4a7a08b](https://github.com/getindiekit/indiekit/commit/4a7a08bb61e4afd871d201d991b5a3684b528df9))
 
-
-
-
-
 # [1.0.0-beta.14](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.13...v1.0.0-beta.14) (2024-04-16)
-
 
 ### Features
 
@@ -169,37 +127,22 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-posts:** sanitize tag input ([50a3497](https://github.com/getindiekit/indiekit/commit/50a34977a7c821d8c8198684874d42020a037c70))
 * **endpoint-posts:** shortcut icon ([4969d37](https://github.com/getindiekit/indiekit/commit/4969d37d094c6c3834bf604626dd731455f38d45))
 
-
-
-
-
 # [1.0.0-beta.13](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.12...v1.0.0-beta.13) (2024-04-10)
-
 
 ### Bug Fixes
 
 * **endpoint-posts:** resolve item photo ([605a8d0](https://github.com/getindiekit/indiekit/commit/605a8d06cbd72c6eb13ccd5a68286405947a796d))
 
-
-
-
-
 # [1.0.0-beta.12](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.11...v1.0.0-beta.12) (2024-04-09)
 
 **Note:** Version bump only for package @indiekit/endpoint-posts
 
-
-
-
-
 # [1.0.0-beta.10](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.9...v1.0.0-beta.10) (2024-04-08)
-
 
 ### Bug Fixes
 
 * **endpoint-posts:** get saved slug property ([cd52726](https://github.com/getindiekit/indiekit/commit/cd5272602626ba2ffffbeddf5e02a35b077a234c))
 * **endpoint-posts:** hide image upload toolbar button for photo post type ([b05e52e](https://github.com/getindiekit/indiekit/commit/b05e52e29f8c0196a17b63f72f2cc0bc348ffeec))
-
 
 ### Features
 
@@ -208,12 +151,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-posts:** use markdown editor for content and summary fields ([c480a9f](https://github.com/getindiekit/indiekit/commit/c480a9f6739115b8845dc9ac37cee2f7d3d4a93c))
 * **frontend:** support common markdown extensions ([3cf0b90](https://github.com/getindiekit/indiekit/commit/3cf0b90d78dff0a1c06f9d3f44d0f9357fcbef22))
 
-
-
-
-
 # [1.0.0-beta.8](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.7...v1.0.0-beta.8) (2024-03-03)
-
 
 ### Bug Fixes
 
@@ -226,7 +164,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-posts:** use option to enable inline radios ([dbcef51](https://github.com/getindiekit/indiekit/commit/dbcef517bc8ca8f175095560c4cfce3f6263758e))
 * provide add another list in caller ([5f8f33e](https://github.com/getindiekit/indiekit/commit/5f8f33ed1b62e5817aa02a29de1d052d5b2b1fc5))
 * show localised date in cards ([f03f608](https://github.com/getindiekit/indiekit/commit/f03f60850731cd36990ac4705222a827e81a5522))
-
 
 ### Features
 
@@ -247,29 +184,18 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * remove need for plugins to provide id value ([a866ec0](https://github.com/getindiekit/indiekit/commit/a866ec053db79d368cfa9cee197521723e39a59b))
 * remove need for plugins to provide meta value ([833893e](https://github.com/getindiekit/indiekit/commit/833893e0fd45747abbd44695182d889de190830c))
 
-
-
-
-
 # [1.0.0-beta.7](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.6...v1.0.0-beta.7) (2023-11-07)
-
 
 ### Bug Fixes
 
 * **endpoint-posts:** show content text when editing post ([7605b86](https://github.com/getindiekit/indiekit/commit/7605b869f9cd695e53792b0cab1f3bd8f9ef20ca))
 
-
-
-
-
 # [1.0.0-beta.6](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.5...v1.0.0-beta.6) (2023-11-06)
-
 
 ### Bug Fixes
 
 * add missing indonesian translations ([ed3a9ce](https://github.com/getindiekit/indiekit/commit/ed3a9ce4ed4a30655e64169062faf06ecfe78819))
 * **endpoint-posts:** return content if validation error ([fbfdc2d](https://github.com/getindiekit/indiekit/commit/fbfdc2d5e9751d15c95c80ee07241f8895e25a24))
-
 
 ### Features
 
@@ -288,12 +214,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * require node.js v20 ([4785170](https://github.com/getindiekit/indiekit/commit/47851702ebbc1372c468cedfecbc05e1111605ff))
 * use url input type with placeholder ([e958fa3](https://github.com/getindiekit/indiekit/commit/e958fa3a067ac6a1d61130102075d671f7f0c646))
 
-
-
-
-
 # [1.0.0-beta.5](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.4...v1.0.0-beta.5) (2023-08-04)
-
 
 ### Bug Fixes
 
@@ -301,7 +222,6 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-posts:** missing category input label ([4e383f2](https://github.com/getindiekit/indiekit/commit/4e383f2f0b35600cdee021c5e88dada093e5af3e))
 * **endpoint-posts:** uppercase rsvp in form title ([3407ba3](https://github.com/getindiekit/indiekit/commit/3407ba348a9440efaed700f29beeb4aa56ab4eaf))
 * **endpoint-posts:** use accessible categories input ([b9b25d3](https://github.com/getindiekit/indiekit/commit/b9b25d33dc488e89a8e9974f1b094e691b4d7318))
-
 
 ### Features
 
@@ -314,55 +234,34 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **endpoint-posts:** update french locale ([994627f](https://github.com/getindiekit/indiekit/commit/994627f885060f4d01f26fd47011e4c8a6d3d744))
 * update french localisation strings ([b649a77](https://github.com/getindiekit/indiekit/commit/b649a77809af34072776af3b89fa4a0d1190e098))
 
-
-
-
-
 # [1.0.0-beta.4](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.3...v1.0.0-beta.4) (2023-07-02)
-
 
 ### Bug Fixes
 
 * **endpoint-posts:** default checkTargets to false ([79e6d8c](https://github.com/getindiekit/indiekit/commit/79e6d8c2e21004b7f47a752568bf137fdb48d400))
 * **endpoint-posts:** only show label if syndication targets. fixes [#602](https://github.com/getindiekit/indiekit/issues/602) ([763841d](https://github.com/getindiekit/indiekit/commit/763841dc7f292d6e81f7b4afd609b2ee411377c4))
 
-
 ### Features
 
 * **endpoint-posts:** use cursor-based pagination ([e6dbab7](https://github.com/getindiekit/indiekit/commit/e6dbab7ef3bc14bd45909175ca058088d9f559b6))
 * show stack in frontend error messages ([28f6d3f](https://github.com/getindiekit/indiekit/commit/28f6d3fc976cd15413ed079015da4e2ddb9b6365))
 
-
-
-
-
 # [1.0.0-beta.3](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.2...v1.0.0-beta.3) (2023-05-19)
-
 
 ### Features
 
 * add simplified chinese ([70cbb8b](https://github.com/getindiekit/indiekit/commit/70cbb8b773e59f4fa8c8eed47486a5ebaf2dbcf9))
 
-
-
-
-
 # [1.0.0-beta.2](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.1...v1.0.0-beta.2) (2023-01-12)
-
 
 ### Bug Fixes
 
 * **endpoint-posts:** absolute hrefs for action links ([8274ed4](https://github.com/getindiekit/indiekit/commit/8274ed451387199b21a032f8cbeda19ee0477dcb))
 * update syndication endpoint params. fixes [#567](https://github.com/getindiekit/indiekit/issues/567) ([f7fc748](https://github.com/getindiekit/indiekit/commit/f7fc748f09f5f6e8135828f238f25b8ab2e07ac5))
 
-
 ### Features
 
 * **endpoint-syndicate:** support multiple methods of supplying a token ([f0aab70](https://github.com/getindiekit/indiekit/commit/f0aab701b70d51ac758c37d6349eec1e7724a520))
-
-
-
-
 
 # [1.0.0-beta.1](https://github.com/getindiekit/indiekit/compare/v1.0.0-beta.0...v1.0.0-beta.1) (2022-12-28)
 
