@@ -44,6 +44,24 @@ export const _withoutUndefined = (value) =>
     : value;
 
 /**
+ * Check time zone setting is `client`, `server` or a valid IANA time zone
+ * @param {string} timeZone - Time zone setting
+ * @returns {boolean} Time zone setting is valid
+ */
+export const _isValidTimeZone = (timeZone) => {
+  if (timeZone === "client" || timeZone === "server") {
+    return true;
+  }
+
+  try {
+    new Intl.DateTimeFormat("en", { timeZone });
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/**
  * Get configuration derived from user and default values
  * @param {object} options - Options
  * @param {IndiekitConfig} [options.config] - Configuration object
@@ -54,6 +72,13 @@ export async function getIndiekitConfig(options) {
   const { config, configFilePath } = options;
   const userConfig = config || (await _getUserConfig(configFilePath));
   const mergedConfig = deepmerge(defaultConfig, _withoutUndefined(userConfig));
+
+  const { timeZone } = mergedConfig.application;
+  if (!_isValidTimeZone(timeZone)) {
+    throw new Error(
+      `Invalid time zone setting: ${JSON.stringify(timeZone)}. Use "client", "server" or an IANA time zone name, for example "Europe/London".`,
+    );
+  }
 
   return mergedConfig;
 }

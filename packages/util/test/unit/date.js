@@ -9,6 +9,7 @@ import {
   formatLocalToZonedDate,
   getDate,
   getDateTokenValues,
+  getTimeZone,
   isDate,
 } from "../../lib/date.js";
 
@@ -239,6 +240,38 @@ describe("util/lib/date", () => {
 
     assert.equal(result2.H, "11");
     assert.equal(result2.MMM, "juin");
+  });
+
+  it("Gets values for date tokens using `client` time zone", () => {
+    const result1 = getDateTokenValues(
+      "2007-06-05T23:30:00+0800",
+      "en",
+      "client",
+    );
+    const result2 = getDateTokenValues(
+      "2007-06-05T23:30:00-04:00",
+      "en",
+      "client",
+    );
+    const result3 = getDateTokenValues("2007-06-05T23:30:00Z", "en", "client");
+
+    // Uses the offset in the date string, so the day doesn't roll over
+    assert.equal(result1.dd, "05");
+    assert.equal(result1.HH, "23");
+    assert.equal(result2.dd, "05");
+    assert.equal(result2.HH, "23");
+    assert.equal(result3.HH, "23");
+  });
+
+  it("Gets time zone from setting", () => {
+    assert.equal(getTimeZone("client", "2007-06-05T04:03:02+0100"), "+01:00");
+    assert.equal(getTimeZone("client", "2007-06-05T04:03:02-05:30"), "-05:30");
+    assert.equal(getTimeZone("client", "2007-06-05T04:03:02Z"), "UTC");
+    assert.equal(getTimeZone("Europe/Brussels"), "Europe/Brussels");
+    assert.equal(
+      getTimeZone("server"),
+      new Intl.DateTimeFormat().resolvedOptions().timeZone,
+    );
   });
 
   it("Check if a string can be parsed as a date", () => {
