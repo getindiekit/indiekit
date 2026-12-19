@@ -1,10 +1,9 @@
 export const NotificationBannerComponent = class extends HTMLElement {
   connectedCallback() {
-    if (this.getAttribute("disable-auto-focus") === "true") {
-      return;
-    }
-
-    if (this.getAttribute("role") !== "alert") {
+    if (
+      this.getAttribute("disable-auto-focus") === "true" ||
+      this.getAttribute("role") !== "alert"
+    ) {
       return;
     }
 

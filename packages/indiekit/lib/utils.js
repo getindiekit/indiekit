@@ -86,6 +86,30 @@ export const getBasePath = (applicationUrl) => {
 };
 
 /**
+ * Check if path is root-relative
+ *
+ * Excludes protocol-relative URLs (`//`) and their backslash variant (`/\`),
+ * which browsers also treat as pointing to another host.
+ * @param {unknown} path - Path
+ * @returns {path is string} Path is root-relative, i.e. `/status`
+ */
+const isRootRelative = (path) =>
+  typeof path === "string" && /^\/(?![/\\])/.test(path);
+
+/**
+ * Check if path already starts with base path
+ *
+ * The base path must be followed by `/`, `?`, `#` or nothing, so that
+ * `/indiekit-docs` doesn’t match a base path of `/indiekit`.
+ * @param {string} path - Path, i.e. `/indiekit/status`
+ * @param {string} basePath - Base path, i.e. `/indiekit`
+ * @returns {boolean} Path starts with base path
+ */
+const hasBasePath = (path, basePath) =>
+  path.startsWith(basePath) &&
+  ["", "/", "?", "#"].includes(path.charAt(basePath.length));
+
+/**
  * Prefix a root-relative path with base path
  *
  * Leaves alone anything that isn’t a root-relative path (absolute URLs,
@@ -96,22 +120,7 @@ export const getBasePath = (applicationUrl) => {
  * @returns {string} Prefixed path, i.e. `/indiekit/status`
  */
 export const withBasePath = (path, basePath) => {
-  if (
-    !basePath ||
-    typeof path !== "string" ||
-    !path.startsWith("/") ||
-    path.startsWith("//") ||
-    path.startsWith("/\\")
-  ) {
-    return path;
-  }
-
-  if (
-    path === basePath ||
-    path.startsWith(`${basePath}/`) ||
-    path.startsWith(`${basePath}?`) ||
-    path.startsWith(`${basePath}#`)
-  ) {
+  if (!basePath || !isRootRelative(path) || hasBasePath(path, basePath)) {
     return path;
   }
 
