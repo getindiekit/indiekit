@@ -35,4 +35,23 @@ describe("endpoint-media/lib/util", () => {
     assert.match(fileToken, /^foo-1\.jpg/);
     assert.match(md5Token, /^([\da-f]{32}|[\dA-F]{32})$/);
   });
+
+  it("Counts media of the same type from the media collection", async () => {
+    const mediaCollection = {
+      aggregate: () => ({
+        toArray: async () => [{ properties: { "media-type": "photo" } }],
+      }),
+    };
+    const application = testApplication({
+      collections: new Map([["media", mediaCollection]]),
+    });
+
+    const countToken = await renderPath(
+      "{n}",
+      { ...properties, "media-type": "photo" },
+      application,
+    );
+
+    assert.equal(countToken, "2");
+  });
 });
