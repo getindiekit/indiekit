@@ -56,7 +56,6 @@ export default [
       "unicorn/prefer-private-class-fields": "off",
       "unicorn/prefer-scoped-selector": "off",
       "unicorn/prefer-ternary": "off",
-      "unicorn/prefer-uint8array-base64": "off",
       "unicorn/name-replacements": [
         "error",
         {
