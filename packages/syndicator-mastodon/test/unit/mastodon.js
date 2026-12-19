@@ -68,7 +68,7 @@ describe("syndicator-mastodon/lib/mastodon", () => {
   });
 
   it("Returns false passing an object to media upload function", async () => {
-    // @ts-expect-error Testing invalid input
+    // @ts-expect-error: Testing invalid input
     const result = await mastodon.uploadMedia({ foo: "bar" }, me);
 
     assert.equal(result, undefined);

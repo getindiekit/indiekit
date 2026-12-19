@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { strict as assert } from "node:assert";
 import { describe, it } from "node:test";
 
@@ -70,13 +69,9 @@ describe("store-github", async () => {
 
     await assert.rejects(
       gitHubNoKeys.createFile("new.txt", "new", { message: "Message" }),
-      (error) => {
-        assert.ok(
-          error.message.includes(
-            "GitHub store: No token. Set the `token` option or `GITHUB_TOKEN`.",
-          ),
-        );
-        return true;
+      {
+        message:
+          /GitHub store: No token\. Set the `token` option or `GITHUB_TOKEN`\./,
       },
     );
   });
@@ -84,9 +79,8 @@ describe("store-github", async () => {
   it("Throws error creating file with unauthorized access", async () => {
     await assert.rejects(
       github.createFile("401.txt", "foo", { message: "Message" }),
-      (error) => {
-        assert.ok(error.message.includes("Could not create file 401.txt"));
-        return true;
+      {
+        message: /Could not create file 401\.txt/,
       },
     );
   });
@@ -96,9 +90,8 @@ describe("store-github", async () => {
   });
 
   it("Throws error reading file", async () => {
-    await assert.rejects(github.readFile("404.txt"), (error) => {
-      assert.ok(error.message.includes("Could not read file 404.txt"));
-      return true;
+    await assert.rejects(github.readFile("404.txt"), {
+      message: /Could not read file 404\.txt/,
     });
   });
 
@@ -130,9 +123,8 @@ describe("store-github", async () => {
   it("Throws error updating file", async () => {
     await assert.rejects(
       github.updateFile("401.txt", "foo", { message: "Message" }),
-      (error) => {
-        assert.ok(error.message.includes("Could not read file 401.txt"));
-        return true;
+      {
+        message: /Could not read file 401\.txt/,
       },
     );
   });
@@ -142,22 +134,14 @@ describe("store-github", async () => {
   });
 
   it("Throws error file Not Found in repository", async () => {
-    await assert.rejects(
-      github.deleteFile("404.txt", { message: "Message" }),
-      (error) => {
-        assert.ok(error.message.includes("Could not read file 404.txt"));
-        return true;
-      },
-    );
+    await assert.rejects(github.deleteFile("404.txt", { message: "Message" }), {
+      message: /Could not read file 404\.txt/,
+    });
   });
 
   it.skip("Throws error deleting a file", async () => {
-    await assert.rejects(
-      github.deleteFile("401.txt", { message: "Message" }),
-      (error) => {
-        assert.ok(error.message.includes("Could not delete file 401.txt"));
-        return true;
-      },
-    );
+    await assert.rejects(github.deleteFile("401.txt", { message: "Message" }), {
+      message: /Could not delete file 401\.txt/,
+    });
   });
 });

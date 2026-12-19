@@ -14,7 +14,7 @@ export default [
     },
   },
   js.configs.recommended,
-  jsdoc.configs["flat/recommended"],
+  jsdoc.configs["flat/recommended-typescript-flavor"],
   unicorn.configs["recommended"],
   webComponents.configs["flat/recommended"],
   {
@@ -38,8 +38,11 @@ export default [
           "newlines-between": "always",
         },
       ],
-      "jsdoc/no-undefined-types": "off",
       "jsdoc/require-hyphen-before-param-description": "warn",
+      "jsdoc/ts-ban-ts-comment": [
+        "warn",
+        { "ts-expect-error": { descriptionFormat: "^: .+$" } },
+      ],
       "unicorn/comment-content": "off",
       "unicorn/consistent-optional-chaining": "off",
       "unicorn/no-incorrect-template-string-interpolation": "off",
