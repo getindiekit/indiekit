@@ -52,7 +52,6 @@ export default [
       "unicorn/prefer-combined-guards": "off",
       "unicorn/prefer-continue": "off",
       "unicorn/prefer-default-parameters": "off",
-      "unicorn/prefer-iterator-to-array": "off",
       "unicorn/prefer-minimal-ternary": "off",
       "unicorn/prefer-private-class-fields": "off",
       "unicorn/prefer-scoped-selector": "off",

@@ -79,7 +79,7 @@ Object.assign(globalThis, {
           return store.delete(cacheKey(request));
         },
         async keys() {
-          return [...store.keys()].map((url) => new Request(url));
+          return Array.from(store.keys(), (url) => new Request(url));
         },
         /**
          * @param {string|Request} request - Request, or its URL
@@ -111,6 +111,7 @@ Object.assign(globalThis, {
       }
     },
     async keys() {
+      // eslint-disable-next-line unicorn/prefer-iterator-to-array
       return [...stores.keys()];
     },
     /**

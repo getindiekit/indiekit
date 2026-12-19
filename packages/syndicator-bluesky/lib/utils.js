@@ -274,7 +274,7 @@ export async function getPostImage(buffer, mimeType) {
  */
 export const htmlToStatusText = (html) => {
   // Get all the link references
-  let hrefs = [...html.matchAll(/href="(https?:\/\/.+?)"/g)];
+  let hrefs = html.matchAll(/href="(https?:\/\/.+?)"/g).toArray();
 
   // Get the last link mentioned, if any
   const lastHref = hrefs.at(-1)?.[1];
