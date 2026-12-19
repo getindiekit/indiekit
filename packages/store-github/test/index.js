@@ -139,9 +139,10 @@ describe("store-github", async () => {
     });
   });
 
-  it.skip("Throws error deleting a file", async () => {
-    await assert.rejects(github.deleteFile("401.txt", { message: "Message" }), {
-      message: /Could not delete file 401\.txt/,
-    });
+  it("Throws error deleting a file", async () => {
+    await assert.rejects(
+      github.deleteFile("readonly.txt", { message: "Message" }),
+      { message: /Could not delete file readonly\.txt/ },
+    );
   });
 });
