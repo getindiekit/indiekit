@@ -49,7 +49,6 @@ export default [
       "unicorn/no-unsafe-buffer-conversion": "off",
       "unicorn/no-unsafe-string-replacement": "off",
       "unicorn/prefer-continue": "off",
-      "unicorn/prefer-scoped-selector": "off",
       "unicorn/prefer-ternary": "off",
       "unicorn/name-replacements": [
         "error",

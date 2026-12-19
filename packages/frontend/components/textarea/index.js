@@ -188,7 +188,9 @@ export const TextareaFieldComponent = class extends HTMLElement {
      * off with `editor-status="false"`)
      * @type {HTMLElement | null}
      */
-    const $characters = this.querySelector(".editor-statusbar .characters");
+    const $characters = this.querySelector(
+      ":scope .editor-statusbar .characters",
+    );
     editor.codemirror.on("update", () => {
       if ($characters) {
         $characters.innerHTML = String(editor.value().length);

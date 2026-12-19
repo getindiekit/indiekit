@@ -43,8 +43,8 @@ describe("endpoint-webmention-io GET /webmentions", () => {
     const $mention = document.querySelectorAll(".mention")[1];
     const $name = $mention?.querySelector(".user__name");
     const $title = $mention?.querySelector(".card__title");
-    const $text = $mention?.querySelector(".card__body p");
-    const $target = $mention?.querySelector(".user__meta a");
+    const $text = $mention?.querySelector(":scope .card__body p");
+    const $target = $mention?.querySelector(":scope .user__meta a");
 
     assert.ok($mention, "mention not found");
     assert.ok(!$mention.querySelector("script"), "script element found");

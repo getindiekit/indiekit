@@ -59,8 +59,11 @@ describe("frontend/components/textarea", () => {
     const element = document.querySelector("textarea-field");
     assert.ok(element);
 
-    assert.equal(element.querySelectorAll(".CodeMirror textarea").length, 0);
-    const $$buttons = element.querySelectorAll(".editor-toolbar button");
+    assert.equal(
+      element.querySelectorAll(":scope .CodeMirror textarea").length,
+      0,
+    );
+    const $$buttons = element.querySelectorAll(":scope .editor-toolbar button");
     assert.ok($$buttons.length > 0);
     for (const $button of $$buttons) {
       assert.ok($button.querySelector("svg"), $button.className);
