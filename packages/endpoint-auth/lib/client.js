@@ -61,33 +61,36 @@ export const getApplicationInformation = (body, client) => {
   for (const item of items) {
     const { properties, type } = item;
 
-    if (type && /^h-(?:x-)?app$/.test(type[0])) {
-      // If no URL property, use baseUrl
-      if (!properties.url) {
-        properties.url = [client.url];
-      }
+    if (!type || !/^h-(?:x-)?app$/.test(type[0])) {
+      continue;
+    }
 
-      // Check that URL property matches `client_id`. Note that this isn’t for
-      // authentication, but to ensure only relevant client metadata is returned
-      if (!properties.url?.includes(client.url)) {
+    // If no URL property, use baseUrl
+    if (!properties.url) {
+      properties.url = [client.url];
+    }
+
+    // Check that URL property matches `client_id`. Note that this isn’t for
+    // authentication, but to ensure only relevant client metadata is returned
+    if (!properties.url?.includes(client.url)) {
+      continue;
+    }
+
+    /**
+     * @type {Array<"logo" | "name" | "url">}
+     */
+    const keys = ["logo", "name", "url"];
+    for (const key of keys) {
+      if (!Object.hasOwn(properties, [key][0])) {
         continue;
       }
 
-      /**
-       * @type {Array<"logo" | "name" | "url">}
-       */
-      const keys = ["logo", "name", "url"];
-      for (const key of keys) {
-        if (Object.hasOwn(properties, [key][0])) {
-          const property = properties[key][0];
-          const value =
-            typeof property === "string" ? property : property.value;
+      const property = properties[key][0];
+      const value = typeof property === "string" ? property : property.value;
 
-          // Only plain values, such as an image’s URL, describe the client
-          if (typeof value === "string") {
-            client[key] = value;
-          }
-        }
+      // Only plain values, such as an image’s URL, describe the client
+      if (typeof value === "string") {
+        client[key] = value;
       }
     }
   }

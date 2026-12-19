@@ -43,12 +43,14 @@ export const getNavigation = (Indiekit, request, response) => {
 
   // Add navigation items from endpoint plug-ins
   for (const endpoint of endpoints) {
-    if (endpoint.navigationItems) {
-      const navigationItems = Array.isArray(endpoint.navigationItems)
-        ? endpoint.navigationItems
-        : [endpoint.navigationItems];
-      navigation = [...navigationItems, ...navigation];
+    if (!endpoint.navigationItems) {
+      continue;
     }
+
+    const navigationItems = Array.isArray(endpoint.navigationItems)
+      ? endpoint.navigationItems
+      : [endpoint.navigationItems];
+    navigation = [...navigationItems, ...navigation];
   }
 
   // Remove navigation items that require a database if no database configured

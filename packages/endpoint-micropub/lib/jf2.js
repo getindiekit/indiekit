@@ -24,17 +24,19 @@ export const formEncodedToJf2 = async (body, canFetchReferences) => {
   };
 
   for (const key in body) {
-    if (Object.prototype.hasOwnProperty.call(body, key)) {
-      // Delete reserved properties
-      const isReservedProperty = reservedProperties.includes(key);
-      if (isReservedProperty) {
-        delete body[key];
-        continue;
-      }
-
-      // Add decoded string value to JF2 object
-      jf2[key] = decodeQueryParameter(body[key]);
+    if (!Object.prototype.hasOwnProperty.call(body, key)) {
+      continue;
     }
+
+    // Delete reserved properties
+    const isReservedProperty = reservedProperties.includes(key);
+    if (isReservedProperty) {
+      delete body[key];
+      continue;
+    }
+
+    // Add decoded string value to JF2 object
+    jf2[key] = decodeQueryParameter(body[key]);
   }
 
   return canFetchReferences ? fetchReferences(jf2) : jf2;
@@ -137,10 +139,12 @@ export const getCategoryProperty = (properties) => {
     const name = String(value).trim();
     const key = name.toLowerCase();
 
-    if (name && !seen.has(key)) {
-      seen.add(key);
-      category.push(name);
+    if (!name || seen.has(key)) {
+      continue;
     }
+
+    seen.add(key);
+    category.push(name);
   }
 
   return category;

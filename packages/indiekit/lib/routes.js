@@ -66,10 +66,12 @@ export const routes = (Indiekit) => {
 
   // Plug-in assets
   for (const plugin of installedPlugins) {
-    if (plugin.filePath) {
-      const assetsPath = path.join(plugin.filePath, "assets");
-      router.use(`/assets/${plugin.id}`, express.static(assetsPath));
+    if (!plugin.filePath) {
+      continue;
     }
+
+    const assetsPath = path.join(plugin.filePath, "assets");
+    router.use(`/assets/${plugin.id}`, express.static(assetsPath));
   }
 
   // Feed
