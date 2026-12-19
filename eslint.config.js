@@ -43,7 +43,6 @@ export default [
         { "ts-expect-error": { descriptionFormat: "^: .+$" } },
       ],
       "unicorn/no-unreadable-new-expression": "off",
-      "unicorn/no-unsafe-string-replacement": "off",
       "unicorn/prefer-continue": "off",
       "unicorn/name-replacements": [
         "error",

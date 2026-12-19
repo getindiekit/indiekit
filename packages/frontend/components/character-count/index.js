@@ -166,14 +166,16 @@ export const CharacterCountComponent = class extends HTMLElement {
     const characters = this.#count(string);
     const words = this.#count(string, true);
 
-    let characterCount = this.i18nChars?.replace("%s", String(characters));
+    let characterCount = this.i18nChars?.replace("%s", () =>
+      String(characters),
+    );
     if (characters === 1) {
-      characterCount = this.i18nChar?.replace("%s", String(characters));
+      characterCount = this.i18nChar?.replace("%s", () => String(characters));
     }
 
-    let wordCount = this.i18nWords?.replace("%s", String(words));
+    let wordCount = this.i18nWords?.replace("%s", () => String(words));
     if (words === 1) {
-      wordCount = this.i18nWord?.replace("%s", String(words));
+      wordCount = this.i18nWord?.replace("%s", () => String(words));
     }
 
     return `${characterCount}, ${wordCount}`;

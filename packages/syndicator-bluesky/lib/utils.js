@@ -225,7 +225,7 @@ export const getPostText = (
   );
 
   // Show permalink below status, not within brackets
-  text = text.replace(`(${properties.url})`, `\n\n${properties.url}`);
+  text = text.replace(`(${properties.url})`, () => `\n\n${properties.url}`);
 
   return text + suffix;
 };

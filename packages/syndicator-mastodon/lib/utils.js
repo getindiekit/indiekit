@@ -69,7 +69,7 @@ export const createStatus = (properties, options) => {
 
     // Show permalink below status, not within brackets
     parameters.status =
-      statusText.replace(`(${properties.url})`, `\n\n${properties.url}`) +
+      statusText.replace(`(${properties.url})`, () => `\n\n${properties.url}`) +
       suffix;
   }
 
