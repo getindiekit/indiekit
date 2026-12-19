@@ -30,7 +30,6 @@ export default [
     files: ["**/{packages,helpers}/**/*.js"],
     languageOptions: { globals: { ...globals.node } },
     rules: {
-      "import-x/no-named-as-default": 0,
       "import-x/order": [
         "error",
         {
