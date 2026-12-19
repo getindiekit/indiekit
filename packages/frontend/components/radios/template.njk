@@ -70,7 +70,8 @@
 {% call field({
   element: "radios-field",
   classes: opts.field.classes,
-  attributes: opts.field.attributes
+  attributes: opts.field.attributes,
+  errorMessage: opts.errorMessage
 }) %}
 {% if opts.fieldset %}
   {% call fieldset({
