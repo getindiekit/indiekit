@@ -96,6 +96,16 @@ export function mockClient() {
     .reply(200, deleteResponse)
     .persist();
 
+  // Delete file (Unauthorized): read succeeds, delete is refused
+  agent
+    .get(origin)
+    .intercept({ path: /.*readonly\.txt/, method: "GET" })
+    .reply(200, readResponse);
+  agent
+    .get(origin)
+    .intercept({ path: /.*readonly\.txt/, method: "DELETE" })
+    .reply(401);
+
   return agent;
 }
 

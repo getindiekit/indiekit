@@ -21,7 +21,7 @@ const testIndiekit = async (publication) => {
 describe("indiekit/lib/store", async () => {
   const { default: IndiekitPlugin } = await import("@indiekit-test/store");
   const store = new IndiekitPlugin();
-  // @ts-ignore
+  // @ts-expect-error: `id` is normally set by `getInstalledPlugins()`
   store.id = "@indiekit-test-store";
 
   it("Gets store from application config", async () => {

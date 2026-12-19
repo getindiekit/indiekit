@@ -81,13 +81,14 @@ const parseLinkHeader = (header) => {
   for (const value of header.split(/,(?=\s*<)/)) {
     const [, uri, parameters] = value.match(/<([^>]*)>\s*;\s*(.*)/s) || [];
 
-    if (uri) {
-      const [, relationship] =
-        parameters.match(/rel\s*=\s*"?([^";]+)"?/i) || [];
+    if (!uri) {
+      continue;
+    }
 
-      if (relationship?.trim().split(/\s+/).includes("redirect_uri")) {
-        uris.push(uri);
-      }
+    const [, relationship] = parameters.match(/rel\s*=\s*"?([^";]+)"?/i) || [];
+
+    if (relationship?.trim().split(/\s+/).includes("redirect_uri")) {
+      uris.push(uri);
     }
   }
 

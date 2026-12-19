@@ -29,6 +29,7 @@ export const getPostTypes = (postTypes) => {
 
     const collection = plur(type);
 
+    /* eslint-disable unicorn/no-incorrect-template-string-interpolation */
     presetPostTypes[type] = {
       ...postType,
       post: {

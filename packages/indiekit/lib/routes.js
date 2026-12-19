@@ -66,10 +66,12 @@ export const routes = (Indiekit) => {
 
   // Plug-in assets
   for (const plugin of installedPlugins) {
-    if (plugin.filePath) {
-      const assetsPath = path.join(plugin.filePath, "assets");
-      router.use(`/assets/${plugin.id}`, express.static(assetsPath));
+    if (!plugin.filePath) {
+      continue;
     }
+
+    const assetsPath = path.join(plugin.filePath, "assets");
+    router.use(`/assets/${plugin.id}`, express.static(assetsPath));
   }
 
   // Feed
@@ -89,13 +91,6 @@ export const routes = (Indiekit) => {
 
   // Public and .well-known endpoints
   for (const endpoint of endpoints) {
-    // Internal routing
-    // Currently used for endpoint-image which requires configuration values
-    // to be passed on to express-sharp middleware
-    if (endpoint.mountPath && endpoint._routes) {
-      router.use(endpoint.mountPath, limit, endpoint._routes(Indiekit));
-    }
-
     if (endpoint.mountPath && endpoint.routesPublic) {
       router.use(endpoint.mountPath, limit, endpoint.routesPublic);
     }

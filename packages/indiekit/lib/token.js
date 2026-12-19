@@ -71,11 +71,7 @@ export const verifyTokenValues = (me, tokenValues) => {
   const publicationMe = getCanonicalUrl(me);
   const isAuthenticated = tokenValuesMe === publicationMe;
 
-  if (!isAuthenticated) {
-    return false;
-  }
-
-  return tokenValues;
+  return isAuthenticated ? tokenValues : false;
 };
 
 /**

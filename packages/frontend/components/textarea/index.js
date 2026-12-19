@@ -75,6 +75,9 @@ export const TextareaFieldComponent = class extends HTMLElement {
       "autosave",
     ];
 
+    /**
+     * @type {EasyMDE.Options["toolbar"]}
+     */
     const toolbar = this?.editorToolbar !== "false" && [
       "bold",
       "italic",
@@ -85,7 +88,9 @@ export const TextareaFieldComponent = class extends HTMLElement {
       "table",
       "code",
       "link",
-      ...(this.editorImageUpload === "false" ? [] : ["upload-image"]),
+      ...(this.editorImageUpload === "false"
+        ? []
+        : /** @type {const} */ (["upload-image"])),
       ...(this.$mediaBrowserTemplate
         ? [
             {
@@ -119,7 +124,6 @@ export const TextareaFieldComponent = class extends HTMLElement {
       minHeight: "6rem",
       previewClass: ["editor-preview", "s-flow"],
       status,
-      // @ts-expect-error
       toolbar,
       unorderedListStyle: "-",
     });
@@ -184,7 +188,9 @@ export const TextareaFieldComponent = class extends HTMLElement {
      * off with `editor-status="false"`)
      * @type {HTMLElement | null}
      */
-    const $characters = this.querySelector(".editor-statusbar .characters");
+    const $characters = this.querySelector(
+      ":scope .editor-statusbar .characters",
+    );
     editor.codemirror.on("update", () => {
       if ($characters) {
         $characters.innerHTML = String(editor.value().length);

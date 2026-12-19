@@ -80,14 +80,14 @@ export const getDockerEnvironment = async (setup) => {
   let variables = [];
 
   if (storePlugin) {
-    const { environment } = await getPlugin(storePlugin);
-    variables = [...variables, ...(environment || [])];
+    const { environment = [] } = await getPlugin(storePlugin);
+    variables = [...variables, ...environment];
   }
 
   if (syndicatorPlugins) {
     for await (const syndicatorPlugin of syndicatorPlugins) {
-      const { environment } = await getPlugin(syndicatorPlugin);
-      variables = [...variables, ...(environment || [])];
+      const { environment = [] } = await getPlugin(syndicatorPlugin);
+      variables = [...variables, ...environment];
     }
   }
 

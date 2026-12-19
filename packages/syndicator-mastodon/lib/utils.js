@@ -69,7 +69,7 @@ export const createStatus = (properties, options) => {
 
     // Show permalink below status, not within brackets
     parameters.status =
-      statusText.replace(`(${properties.url})`, `\n\n${properties.url}`) +
+      statusText.replace(`(${properties.url})`, () => `\n\n${properties.url}`) +
       suffix;
   }
 
@@ -157,7 +157,7 @@ export const getStatusIdFromUrl = (url) => {
  */
 export const htmlToStatusText = (html, serverUrl) => {
   // Get all the link references
-  let hrefs = [...html.matchAll(/href="(https?:\/\/.+?)"/g)];
+  let hrefs = html.matchAll(/href="(https?:\/\/.+?)"/g).toArray();
 
   // Remove any links to Mastodon server
   // HTML may contain Mastodon usernames or hashtag links

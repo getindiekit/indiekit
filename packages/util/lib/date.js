@@ -124,6 +124,29 @@ export const getDate = (setting, dateString = "") => {
 };
 
 /**
+ * Resolve time zone setting to a value `tz()` understands
+ * @param {string} [setting] - Time zone setting
+ * @param {string} [dateString] - Date, i.e. 2023-08-28T12:30+01:00
+ * @returns {string|undefined} IANA time zone or UTC offset, i.e. `+01:00`
+ *
+ * setting options:
+ *   `client`: use the offset given in the date string (UTC if none)
+ *   `server`: use server’s time zone
+ *   [IANA tz timezone]: use specified time zone
+ */
+export const getTimeZone = (setting, dateString = "") => {
+  const offset = dateString.match(/([+-]\d{2}):?(\d{2})$/);
+  const clientTimeZone = offset ? `${offset[1]}:${offset[2]}` : "UTC";
+  const serverTimeZone = new Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+  return setting === "client"
+    ? clientTimeZone
+    : setting === "server"
+      ? serverTimeZone
+      : setting;
+};
+
+/**
  * Get values for date tokens
  * @param {string} dateString - Date, i.e. 2023-08-28T12:30+01:00
  * @param {string} [locale] - Locale
@@ -139,10 +162,7 @@ export const getDateTokenValues = (dateString, locale, timeZone) => {
   for (const dateToken of dateTokens) {
     tokens[dateToken] = formatDate(dateString, dateToken, {
       locale,
-      timeZone:
-        timeZone === "server"
-          ? new Intl.DateTimeFormat().resolvedOptions().timeZone
-          : timeZone,
+      timeZone: getTimeZone(timeZone, dateString),
       useAdditionalDayOfYearTokens: true,
     });
   }

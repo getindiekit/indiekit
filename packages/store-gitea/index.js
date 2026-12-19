@@ -184,14 +184,13 @@ export default class GiteaStore {
    * @returns {Promise<string>} Updated file URL
    * @see {@link https://gitea.com/api/swagger#/repository/repoUpdateFile}
    */
-  async updateFile(filePath, content, { message, newPath }) {
+  async updateFile(filePath, content, { message, newPath = filePath }) {
     const readResponse = await this.#client(
       `${filePath}?ref=${this.options.branch}`,
     );
     const { sha } = await readResponse.json();
-    const updateFilePath = newPath || filePath;
 
-    const updateResponse = await this.#client(updateFilePath, "PUT", {
+    const updateResponse = await this.#client(newPath, "PUT", {
       branch: this.options.branch,
       content: Buffer.from(content).toString("base64"),
       fromPath: filePath,

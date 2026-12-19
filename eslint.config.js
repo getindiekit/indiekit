@@ -1,36 +1,23 @@
-import importPlugin from "eslint-plugin-import-x";
 import js from "@eslint/js";
+import { defineConfig, globalIgnores } from "eslint/config";
 import prettier from "eslint-config-prettier";
-import jsdoc from "eslint-plugin-jsdoc";
+import { flatConfigs as importConfigs } from "eslint-plugin-import-x";
+import { configs as jsdocConfigs } from "eslint-plugin-jsdoc";
 import unicorn from "eslint-plugin-unicorn";
-import * as webComponents from "eslint-plugin-wc";
+import { configs as webComponentsConfigs } from "eslint-plugin-wc";
 import globals from "globals";
 
-export default [
-  {
-    ...importPlugin.flatConfigs.recommended,
-    settings: {
-      "import-x/resolver-next": [importPlugin.createNodeResolver()],
-    },
-  },
+export default defineConfig([
+  importConfigs.recommended,
   js.configs.recommended,
-  jsdoc.configs["flat/recommended"],
+  jsdocConfigs["flat/recommended-typescript-flavor"],
   unicorn.configs["recommended"],
-  webComponents.configs["flat/recommended"],
+  webComponentsConfigs["flat/recommended"],
+  globalIgnores(["**/.cache/", "_site", "packages/frontend/dist/"]),
   {
-    ignores: [
-      "**/.cache/",
-      "_site",
-      "docs/.vitepress/",
-      "eslint.config.js",
-      "packages/frontend/dist/",
-    ],
-  },
-  {
-    files: ["**/{packages,helpers}/**/*.js"],
     languageOptions: { globals: { ...globals.node } },
+    linterOptions: { reportUnusedDisableDirectives: "error" },
     rules: {
-      "import-x/no-named-as-default": 0,
       "import-x/order": [
         "error",
         {
@@ -38,24 +25,11 @@ export default [
           "newlines-between": "always",
         },
       ],
-      "jsdoc/no-undefined-types": "off",
-      "jsdoc/require-hyphen-before-param-description": "warn",
-      "unicorn/comment-content": "off",
-      "unicorn/consistent-optional-chaining": "off",
-      "unicorn/no-incorrect-template-string-interpolation": "off",
-      "unicorn/no-unreadable-new-expression": "off",
-      "unicorn/no-unsafe-buffer-conversion": "off",
-      "unicorn/no-unsafe-string-replacement": "off",
-      "unicorn/prefer-array-from-map": "off",
-      "unicorn/prefer-combined-guards": "off",
-      "unicorn/prefer-continue": "off",
-      "unicorn/prefer-default-parameters": "off",
-      "unicorn/prefer-iterator-to-array": "off",
-      "unicorn/prefer-minimal-ternary": "off",
-      "unicorn/prefer-private-class-fields": "off",
-      "unicorn/prefer-scoped-selector": "off",
-      "unicorn/prefer-ternary": "off",
-      "unicorn/prefer-uint8array-base64": "off",
+      "jsdoc/require-hyphen-before-param-description": "error",
+      "jsdoc/ts-ban-ts-comment": [
+        "error",
+        { "ts-expect-error": { descriptionFormat: "^: .+$" } },
+      ],
       "unicorn/name-replacements": [
         "error",
         {
@@ -66,9 +40,12 @@ export default [
     },
   },
   {
+    files: ["docs/**/*.js"],
+    rules: { "import-x/no-unresolved": "off" },
+  },
+  {
     files: ["**/frontend/**/*.js"],
     languageOptions: { globals: { ...globals.browser } },
-    rules: { "wc/no-self-class": "warn" },
   },
   {
     files: ["**/frontend/lib/serviceworker.js"],
@@ -76,7 +53,7 @@ export default [
   },
   {
     files: ["**/test/**/*.js"],
-    rules: { "unicorn/no-process-exit": 0 },
+    rules: { "unicorn/no-process-exit": "off" },
   },
   {
     files: ["**/{packages,helpers}/**/*.js"],
@@ -95,4 +72,4 @@ export default [
     },
   },
   prettier,
-];
+]);

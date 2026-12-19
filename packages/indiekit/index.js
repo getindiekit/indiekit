@@ -282,12 +282,14 @@ export const Indiekit = class {
     // this migration has no business touching.
     for (const name of ["posts", "media"]) {
       const collection = this.collections.get(name);
-      if (collection) {
-        const updated = await backfillUids(collection);
-        debug(`Checked ‘${name}’ for missing uids: ${updated} added`);
-        if (updated > 0) {
-          console.info(`Added a uid to ${updated} items in ‘${name}’`);
-        }
+      if (!collection) {
+        continue;
+      }
+
+      const updated = await backfillUids(collection);
+      debug(`Checked ‘${name}’ for missing uids: ${updated} added`);
+      if (updated > 0) {
+        console.info(`Added a uid to ${updated} items in ‘${name}’`);
       }
     }
 

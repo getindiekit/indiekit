@@ -160,8 +160,8 @@ export const AddAnotherComponent = class extends HTMLElement {
     for (const $element of $$inputs) {
       const $input = /** @type {HTMLInputElement} */ ($element);
 
-      $input.id = $input.id.replace("-0", `-${uid}`);
-      $input.name = $input.name.replace("[0]", `[${uid}]`);
+      $input.id = $input.id.replace("-0", () => `-${uid}`);
+      $input.name = $input.name.replace("[0]", () => `[${uid}]`);
       $input.value = "";
       $input.classList.remove(
         "input--error",
@@ -178,7 +178,10 @@ export const AddAnotherComponent = class extends HTMLElement {
         continue;
       }
 
-      $label.setAttribute("for", forAttribute.replace("-0", `-${uid}`));
+      $label.setAttribute(
+        "for",
+        forAttribute.replace("-0", () => `-${uid}`),
+      );
     }
 
     $item.id = `${this.id}-${uid}`;

@@ -10,31 +10,33 @@ import { mf2ToJf2 } from "./jf2.js";
  */
 export const addProperties = (object, additions) => {
   for (const key in additions) {
-    if (Object.prototype.hasOwnProperty.call(additions, key)) {
-      const newValue = additions[key];
-      let existingValue = object[key];
+    if (!Object.prototype.hasOwnProperty.call(additions, key)) {
+      continue;
+    }
 
-      // If no existing value, add it
-      if (!existingValue) {
-        object[key] = newValue;
-        return object;
+    const newValue = additions[key];
+    let existingValue = object[key];
+
+    // If no existing value, add it
+    if (!existingValue) {
+      object[key] = newValue;
+      return object;
+    }
+
+    // If existing value, add to it
+    if (existingValue) {
+      existingValue = Array.isArray(existingValue)
+        ? existingValue
+        : [existingValue];
+
+      const updatedValue = [...existingValue];
+
+      for (const value of newValue) {
+        updatedValue.push(value);
       }
 
-      // If existing value, add to it
-      if (existingValue) {
-        existingValue = Array.isArray(existingValue)
-          ? existingValue
-          : [existingValue];
-
-        const updatedValue = [...existingValue];
-
-        for (const value of newValue) {
-          updatedValue.push(value);
-        }
-
-        object = _.set(object, key, updatedValue);
-        return object;
-      }
+      object = _.set(object, key, updatedValue);
+      return object;
     }
   }
 
@@ -88,29 +90,31 @@ const resolveReplacement = async (value) => {
  */
 export const deleteEntries = (object, deletions) => {
   for (const key in deletions) {
-    if (Object.prototype.hasOwnProperty.call(deletions, key)) {
-      const valuesToDelete = deletions[key];
+    if (!Object.prototype.hasOwnProperty.call(deletions, key)) {
+      continue;
+    }
 
-      if (!Array.isArray(valuesToDelete)) {
-        throw new TypeError(`${key} should be an array`);
+    const valuesToDelete = deletions[key];
+
+    if (!Array.isArray(valuesToDelete)) {
+      throw new TypeError(`${key} should be an array`);
+    }
+
+    const values = object[key];
+    if (!valuesToDelete || !values) {
+      return object;
+    }
+
+    for (const value of valuesToDelete) {
+      const index = values.indexOf(value);
+      if (index !== -1) {
+        values.splice(index, 1);
       }
 
-      const values = object[key];
-      if (!valuesToDelete || !values) {
-        return object;
-      }
-
-      for (const value of valuesToDelete) {
-        const index = values.indexOf(value);
-        if (index !== -1) {
-          values.splice(index, 1);
-        }
-
-        if (values.length === 0) {
-          delete object[key]; // Delete property if no values remain
-        } else {
-          object[key] = values;
-        }
+      if (values.length === 0) {
+        delete object[key]; // Delete property if no values remain
+      } else {
+        object[key] = values;
       }
     }
   }

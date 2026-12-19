@@ -26,15 +26,13 @@ export default class BitbucketStore {
 
   /**
    * @access private
-   * @param {string} [requestPath] - Path appended to the repository’s `src` endpoint
+   * @param {string} requestPath - Path appended to the repository’s `src` endpoint
    * @param {RequestInit} [requestOptions] - Fetch options
    * @returns {Promise<Response>} Fetch response
    * @see {@link https://developer.atlassian.com/cloud/bitbucket/rest/api-group-source/}
    */
   async #client(requestPath, requestOptions = {}) {
     const { user, repo, email, token } = this.options;
-
-    requestPath ||= "";
 
     try {
       if (!token) {

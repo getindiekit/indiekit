@@ -32,31 +32,20 @@ export const isFetchableOrigin = (url) => {
 
   const hostname = url.hostname.replaceAll(/^\[|]$/g, "").toLowerCase();
 
-  if (hostname === "localhost" || hostname.endsWith(".localhost")) {
-    return false;
-  }
-
-  // Any IP literal, loopback or not: none are valid client identifiers
-  if (net.isIP(hostname) !== 0) {
-    return false;
-  }
-
-  // Decimal, hexadecimal and octal encodings of an address (`2130706433`,
-  // `0x7f000001`, `0177.0.0.1`) are resolved by the system resolver but are
-  // not recognised by `net.isIP`, so they would otherwise pass as domain names
-  if (
-    /^\d+$/.test(hostname) ||
-    /^0x[\da-f]+$/.test(hostname) ||
-    /^[\d.]+$/.test(hostname)
-  ) {
-    return false;
-  }
-
+  // Any IP literal, loopback or not: none are valid client identifiers.
+  // The URL parser normalises decimal, hexadecimal and octal encodings of an
+  // IPv4 address (`2130706433`, `0x7f000001`, `0177.0.0.1`) to dotted decimal,
+  // so `net.isIP` recognises those too.
+  //
   // A domain name is trusted without resolving it, so one pointing at an
   // internal address still passes. The specification suggests resolving first
   // and rejecting the loopback range; doing that safely also means connecting
   // to the address that was checked, which needs a custom dispatcher.
-  return true;
+  return (
+    hostname !== "localhost" &&
+    !hostname.endsWith(".localhost") &&
+    net.isIP(hostname) === 0
+  );
 };
 
 /**
@@ -72,33 +61,36 @@ export const getApplicationInformation = (body, client) => {
   for (const item of items) {
     const { properties, type } = item;
 
-    if (type && /^h-(?:x-)?app$/.test(type[0])) {
-      // If no URL property, use baseUrl
-      if (!properties.url) {
-        properties.url = [client.url];
-      }
+    if (!type || !/^h-(?:x-)?app$/.test(type[0])) {
+      continue;
+    }
 
-      // Check that URL property matches `client_id`. Note that this isn’t for
-      // authentication, but to ensure only relevant client metadata is returned
-      if (!properties.url?.includes(client.url)) {
+    // If no URL property, use baseUrl
+    if (!properties.url) {
+      properties.url = [client.url];
+    }
+
+    // Check that URL property matches `client_id`. Note that this isn’t for
+    // authentication, but to ensure only relevant client metadata is returned
+    if (!properties.url?.includes(client.url)) {
+      continue;
+    }
+
+    /**
+     * @type {Array<"logo" | "name" | "url">}
+     */
+    const keys = ["logo", "name", "url"];
+    for (const key of keys) {
+      if (!Object.hasOwn(properties, [key][0])) {
         continue;
       }
 
-      /**
-       * @type {Array<"logo" | "name" | "url">}
-       */
-      const keys = ["logo", "name", "url"];
-      for (const key of keys) {
-        if (Object.hasOwn(properties, [key][0])) {
-          const property = properties[key][0];
-          const value =
-            typeof property === "string" ? property : property.value;
+      const property = properties[key][0];
+      const value = typeof property === "string" ? property : property.value;
 
-          // Only plain values, such as an image’s URL, describe the client
-          if (typeof value === "string") {
-            client[key] = value;
-          }
-        }
+      // Only plain values, such as an image’s URL, describe the client
+      if (typeof value === "string") {
+        client[key] = value;
       }
     }
   }

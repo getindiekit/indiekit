@@ -39,6 +39,7 @@ export const getPostTypes = (postTypes) => {
         },
       };
     } else {
+      /* eslint-disable unicorn/no-incorrect-template-string-interpolation */
       presetPostTypes[type] = {
         ...postTypes.get(type),
         post: {

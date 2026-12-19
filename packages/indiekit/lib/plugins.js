@@ -18,10 +18,12 @@ export async function getInstalledPlugins(Indiekit) {
     plugin.id = getPluginId(pluginName);
 
     // Register plug-in functions
-    if (plugin.init) {
-      await plugin.init(Indiekit);
-      Indiekit.installedPlugins.add(plugin);
+    if (!plugin.init) {
+      continue;
     }
+
+    await plugin.init(Indiekit);
+    Indiekit.installedPlugins.add(plugin);
   }
 }
 

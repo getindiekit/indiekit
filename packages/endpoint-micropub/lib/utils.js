@@ -17,9 +17,7 @@ export const decodeQueryParameter = (value) => {
     return value;
   }
 
-  return isDate(value)
-    ? decodeURIComponent(value)
-    : decodeURIComponent(value.replaceAll("+", " "));
+  return decodeURIComponent(isDate(value) ? value : value.replaceAll("+", " "));
 };
 
 /**

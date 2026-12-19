@@ -5,6 +5,8 @@ import { openMediaBrowser } from "../../scripts/utils/media-browser.js";
 import { wrapElement } from "../../scripts/utils/wrap-element.js";
 
 export const FileInputFieldController = class extends HTMLElement {
+  #internals = this.attachInternals();
+
   /**
    * @type {HTMLButtonElement|null} Geolocation button
    */
@@ -205,8 +207,8 @@ export const FileInputFieldController = class extends HTMLElement {
       this.querySelector(".error-message__text")
     );
 
-    // Add error class to field
-    this.classList.add("field--error");
+    // Add error state to field
+    this.#internals.states.add("error");
 
     // Add error message text
     $errorMessageText.textContent = message;

@@ -7,9 +7,13 @@ import {
 } from "ipx";
 
 const defaults = { domains: [], mountPath: "/image" };
-const router = express.Router();
 
 export default class ImageEndpoint {
+  /**
+   * @type {IndiekitInstance|undefined}
+   */
+  #indiekit;
+
   name = "Image resizing endpoint";
 
   /**
@@ -27,23 +31,23 @@ export default class ImageEndpoint {
    * @param {IndiekitInstance} Indiekit - Indiekit instance
    */
   init(Indiekit) {
+    this.#indiekit = Indiekit;
     Indiekit.addEndpoint(this);
     Indiekit.config.application.imageEndpoint = this.options.mountPath;
   }
 
-  /**
-   * @param {IndiekitInstance} Indiekit - Indiekit instance
-   * @returns {Router} Routes that don’t require authentication
-   */
-  _routes(Indiekit) {
+  get routesPublic() {
+    if (!this.#indiekit) {
+      throw new Error("Image endpoint routes requested before `init()`");
+    }
+
+    const router = express.Router();
     const domains = Array.isArray(this.domains) ? this.domains : [this.domains];
 
     const ipx = createIPX({
-      storage: ipxFSStorage({
-        dir: "./public",
-      }),
+      storage: ipxFSStorage({ dir: "./public" }),
       httpStorage: ipxHttpStorage({
-        domains: [Indiekit.publication.me, ...domains],
+        domains: [this.#indiekit.publication.me, ...domains],
       }),
     });
 

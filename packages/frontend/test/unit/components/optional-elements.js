@@ -58,7 +58,9 @@ describe("frontend/components optional elements", () => {
       </file-input-field>
     `);
 
-    assert.ok(element.querySelector(".input-button-group .file-input__picker"));
+    assert.ok(
+      element.querySelector(":scope .input-button-group .file-input__picker"),
+    );
   });
 
   it("Adds the find location button that only exists in its template", () => {
@@ -72,6 +74,8 @@ describe("frontend/components optional elements", () => {
       </geo-input-field>
     `);
 
-    assert.ok(element.querySelector(".input-button-group .geo-input__button"));
+    assert.ok(
+      element.querySelector(":scope .input-button-group .geo-input__button"),
+    );
   });
 });

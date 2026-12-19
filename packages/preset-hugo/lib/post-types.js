@@ -29,6 +29,7 @@ export const getPostTypes = (postTypes) => {
      * @see {@link https://gohugo.io/content-management/organization/}
      * @see {@link https://gohugo.io/content-management/static-files/}
      */
+    /* eslint-disable unicorn/no-incorrect-template-string-interpolation */
     presetPostTypes[type] = {
       ...postType,
       post: { path: `content/${section}/{slug}.md`, url: `${section}/{slug}` },

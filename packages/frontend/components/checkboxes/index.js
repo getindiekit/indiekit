@@ -109,10 +109,12 @@ export const CheckboxesFieldComponent = class extends HTMLElement {
       const $inputWithSameName = /** @type {HTMLInputElement} */ ($element);
 
       const hasSameFormOwner = $input.form === $inputWithSameName.form;
-      if (hasSameFormOwner && $inputWithSameName !== $input) {
-        $inputWithSameName.checked = false;
-        this.syncConditionalRevealWithInputState($inputWithSameName);
+      if (!hasSameFormOwner || $inputWithSameName === $input) {
+        continue;
       }
+
+      $inputWithSameName.checked = false;
+      this.syncConditionalRevealWithInputState($inputWithSameName);
     }
   }
 
@@ -133,10 +135,12 @@ export const CheckboxesFieldComponent = class extends HTMLElement {
       const $exclusiveInput = /** @type {HTMLInputElement} */ ($element);
 
       const hasSameFormOwner = $input.form === $exclusiveInput.form;
-      if (hasSameFormOwner) {
-        $exclusiveInput.checked = false;
-        this.syncConditionalRevealWithInputState($exclusiveInput);
+      if (!hasSameFormOwner) {
+        continue;
       }
+
+      $exclusiveInput.checked = false;
+      this.syncConditionalRevealWithInputState($exclusiveInput);
     }
   }
 };

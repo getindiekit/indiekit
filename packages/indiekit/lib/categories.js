@@ -25,9 +25,7 @@ export const getCategories = async (Indiekit) => {
     );
   }
 
-  if (categoryList) {
-    return categoryList.toSorted((a, b) => a.localeCompare(b));
-  }
-
-  return [];
+  return categoryList
+    ? categoryList.toSorted((a, b) => a.localeCompare(b))
+    : [];
 };

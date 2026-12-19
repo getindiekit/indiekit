@@ -4,11 +4,9 @@
  * @returns {IndieAuthCodeRedemptionRequest} - Request parameters
  */
 export const getRequestParameters = (request) => {
-  if (Object.entries(request.query).length === 0) {
-    return request.body;
-  }
-
-  return request.query;
+  return Object.entries(request.query).length === 0
+    ? request.body
+    : request.query;
 };
 
 /**

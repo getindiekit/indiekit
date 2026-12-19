@@ -86,7 +86,7 @@ describe("store-s3", () => {
 
   it("Reads file", async () => {
     mockS3Client.on(GetObjectCommand).resolves({
-      // @ts-ignore
+      // @ts-expect-error: mock only implements `transformToString()`
       Body: { transformToString: () => Promise.resolve("foobar") },
     });
 

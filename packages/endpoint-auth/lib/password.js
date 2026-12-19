@@ -20,9 +20,5 @@ export async function verifyPassword(password) {
   const passwordHash = process.env.PASSWORD_SECRET;
 
   // With no password set, no password can be valid
-  if (!passwordHash) {
-    return false;
-  }
-
-  return compare(password, passwordHash);
+  return passwordHash ? compare(password, passwordHash) : false;
 }
