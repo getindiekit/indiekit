@@ -54,7 +54,6 @@ export default [
   {
     files: ["**/frontend/**/*.js"],
     languageOptions: { globals: { ...globals.browser } },
-    rules: { "wc/no-self-class": "warn" },
   },
   {
     files: ["**/frontend/lib/serviceworker.js"],
