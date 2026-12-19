@@ -10,15 +10,9 @@ export const validate = {
    */
   async form(request, response, next) {
     const { validationSchemas } = request.app.locals;
-    const validations = [];
+    const schema = Object.fromEntries(validationSchemas);
 
-    for (const schema of [Object.fromEntries(validationSchemas)]) {
-      validations.push(checkSchema(schema));
-    }
-
-    for (let validation of validations) {
-      await validation.run(request);
-    }
+    await checkSchema(schema).run(request);
 
     next();
   },

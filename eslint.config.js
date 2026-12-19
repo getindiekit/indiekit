@@ -48,7 +48,6 @@ export default [
       "unicorn/no-unreadable-new-expression": "off",
       "unicorn/no-unsafe-buffer-conversion": "off",
       "unicorn/no-unsafe-string-replacement": "off",
-      "unicorn/prefer-array-from-map": "off",
       "unicorn/prefer-continue": "off",
       "unicorn/prefer-default-parameters": "off",
       "unicorn/prefer-minimal-ternary": "off",
