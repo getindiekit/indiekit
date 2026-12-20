@@ -5,8 +5,8 @@
   "license": "MIT",
   "type": "module",
   "devDependencies": {
-    "@lerna-lite/cli": "^5.9.0",
-    "@lerna-lite/publish": "^5.9.0",
-    "@lerna-lite/version": "^5.9.0"
+    "@lerna-lite/cli": "^5.9.2",
+    "@lerna-lite/publish": "^5.9.2",
+    "@lerna-lite/version": "^5.9.2"
   }
 }
