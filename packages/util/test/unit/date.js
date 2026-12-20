@@ -9,6 +9,7 @@ import {
   formatLocalToZonedDate,
   getDate,
   getDateTokenValues,
+  getDayRange,
   getTimeZone,
   isDate,
 } from "../../lib/date.js";
@@ -272,6 +273,24 @@ describe("util/lib/date", () => {
       getTimeZone("server"),
       new Intl.DateTimeFormat().resolvedOptions().timeZone,
     );
+  });
+
+  it("Gets the day containing a date, in the given time zone", () => {
+    const published = "2026-10-10T23:30:00+02:00";
+
+    const brussels = getDayRange(published, "Europe/Brussels");
+    assert.equal(brussels.start.toISOString(), "2026-10-09T22:00:00.000Z");
+    assert.equal(brussels.end.toISOString(), "2026-10-10T22:00:00.000Z");
+
+    // The same instant belongs to a different day elsewhere.
+    const utc = getDayRange(published, "UTC");
+    assert.equal(utc.start.toISOString(), "2026-10-10T00:00:00.000Z");
+    assert.equal(utc.end.toISOString(), "2026-10-11T00:00:00.000Z");
+
+    // `client` follows the offset in the date itself, as date tokens do.
+    const client = getDayRange(published, "client");
+    assert.equal(client.start.toISOString(), "2026-10-09T22:00:00.000Z");
+    assert.equal(client.end.toISOString(), "2026-10-10T22:00:00.000Z");
   });
 
   it("Check if a string can be parsed as a date", () => {

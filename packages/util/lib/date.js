@@ -1,5 +1,5 @@
 import { tz } from "@date-fns/tz";
-import { format, parseISO } from "date-fns";
+import { addDays, format, parseISO, startOfDay } from "date-fns";
 import * as locales from "date-fns/locale";
 
 export const dateTokens = [
@@ -144,6 +144,25 @@ export const getTimeZone = (setting, dateString = "") => {
     : setting === "server"
       ? serverTimeZone
       : setting;
+};
+
+/**
+ * Get the day a date falls on, in a given time zone
+ * @param {string} dateString - Date, i.e. 2023-08-28T12:30+01:00
+ * @param {string} timeZone - Time zone setting
+ * @returns {{start: Date, end: Date}} Start of that day, and of the next
+ */
+export const getDayRange = (dateString, timeZone) => {
+  const zone = tz(getTimeZone(timeZone, dateString) ?? "UTC");
+  const start = startOfDay(dateString, { in: zone });
+
+  // The zone is given to `addDays` as well: a day is 23 or 25 hours either
+  // side of a daylight saving change, and without it the end of the day is
+  // calculated in whichever zone the server happens to run in.
+  return {
+    start: new Date(start),
+    end: new Date(addDays(start, 1, { in: zone })),
+  };
 };
 
 /**

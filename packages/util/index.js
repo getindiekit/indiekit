@@ -6,6 +6,7 @@ export {
   formatLocalToZonedDate,
   getDate,
   getDateTokenValues,
+  getDayRange,
   isDate,
 } from "./lib/date.js";
 export { getSecret } from "./lib/environment.js";
