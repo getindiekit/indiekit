@@ -2,8 +2,12 @@ name: docker-check
 
 on:
   pull_request:
+    # Everything the Dockerfile copies into the image
     paths:
       - docker/**
+      - helpers/**
+      - packages/**
+      - package.json
       - package-lock.json
       - .github/workflows/docker-*.yml
   workflow_dispatch:
