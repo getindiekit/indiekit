@@ -1,11 +1,14 @@
+import { getDayRange } from "@indiekit/util";
+
 export const postTypeCount = {
   /**
    * Count the number of posts of a given type
    * @param {Collection|undefined} postsCollection - Posts database collection
    * @param {Jf2Properties} properties - JF2 properties
+   * @param {string} timeZone - Time zone setting
    * @returns {Promise<number|undefined>} Post count
    */
-  async get(postsCollection, properties) {
+  async get(postsCollection, properties, timeZone) {
     if (!postsCollection) {
       console.warn("No database configuration provided");
       console.info(
@@ -17,9 +20,10 @@ export const postTypeCount = {
 
     // Post type
     const postType = properties["post-type"];
-    const startDate = new Date(new Date(properties.published).toDateString());
-    const endDate = new Date(startDate);
-    endDate.setDate(endDate.getDate() + 1);
+
+    // The day the other date tokens render, so `{n}` counts the same day the
+    // path says the post belongs to.
+    const { start, end } = getDayRange(properties.published, timeZone);
 
     const response = await postsCollection
       .aggregate([
@@ -34,8 +38,8 @@ export const postTypeCount = {
           $match: {
             "properties.post-type": postType,
             convertedDate: {
-              $gte: startDate,
-              $lt: endDate,
+              $gte: start,
+              $lt: end,
             },
             // Don’t count the post being updated
             ...(properties.uid && {

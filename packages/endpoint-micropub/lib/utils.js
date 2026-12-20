@@ -78,7 +78,7 @@ export const renderPath = async (
 
   // Add count of post-type for the day
   const postsCollection = application?.collections?.get("posts");
-  const count = await postTypeCount.get(postsCollection, properties);
+  const count = await postTypeCount.get(postsCollection, properties, timeZone);
   tokens.n = String((count ?? 0) + 1);
 
   // Add slug token

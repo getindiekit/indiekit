@@ -7,7 +7,11 @@ import { postTypeCount } from "../../lib/post-type-count.js";
 
 const { client, database, mongoServer } = await testDatabase();
 const posts = database.collection("posts");
-const published = new Date();
+
+// An ISO string, as posts are stored, so the pipeline’s `$toDate` cast is
+// exercised; a `Date` would make it a no-op.
+const published = "2026-02-14T13:24:00+01:00";
+const timeZone = "Europe/Brussels";
 
 describe("endpoint-micropub/lib/post-type-count", () => {
   before(async () => {
@@ -41,11 +45,15 @@ describe("endpoint-micropub/lib/post-type-count", () => {
   });
 
   it("Counts posts of a given type published on the same day", async () => {
-    const result = await postTypeCount.get(posts, {
-      type: "entry",
-      published,
-      "post-type": "note",
-    });
+    const result = await postTypeCount.get(
+      posts,
+      {
+        type: "entry",
+        published,
+        "post-type": "note",
+      },
+      timeZone,
+    );
 
     assert.equal(result, 2);
   });
@@ -54,34 +62,81 @@ describe("endpoint-micropub/lib/post-type-count", () => {
     const post = await posts.findOne({});
     assert.ok(post);
 
-    const result = await postTypeCount.get(posts, {
-      uid: post.properties.uid,
-      type: "entry",
-      published,
-      "post-type": "note",
-    });
+    const result = await postTypeCount.get(
+      posts,
+      {
+        uid: post.properties.uid,
+        type: "entry",
+        published,
+        "post-type": "note",
+      },
+      timeZone,
+    );
 
     assert.equal(result, 1);
   });
 
   it("Doesn’t count the post being updated, by its URL", async () => {
-    const result = await postTypeCount.get(posts, {
-      type: "entry",
-      published,
-      "post-type": "note",
-      url: "https://website.example/foo",
-    });
+    const result = await postTypeCount.get(
+      posts,
+      {
+        type: "entry",
+        published,
+        "post-type": "note",
+        url: "https://website.example/foo",
+      },
+      timeZone,
+    );
 
     assert.equal(result, 1);
   });
 
   it("Doesn’t count posts of another type", async () => {
-    const result = await postTypeCount.get(posts, {
-      type: "entry",
-      published,
-      "post-type": "photo",
-    });
+    const result = await postTypeCount.get(
+      posts,
+      {
+        type: "entry",
+        published,
+        "post-type": "photo",
+      },
+      timeZone,
+    );
 
     assert.equal(result, 0);
+  });
+
+  it("Counts posts published on the same day in the given time zone", async () => {
+    // Both are 10 October in Europe/Brussels, either side of UTC midnight, so
+    // a window derived from the server’s own zone splits them apart.
+    await posts.insertMany([
+      {
+        properties: {
+          type: "entry",
+          "post-type": "article",
+          published: "2026-10-10T00:30:00+02:00",
+          url: "https://website.example/early",
+        },
+      },
+      {
+        properties: {
+          type: "entry",
+          "post-type": "article",
+          published: "2026-10-10T23:30:00+02:00",
+          url: "https://website.example/late",
+        },
+      },
+    ]);
+
+    const result = await postTypeCount.get(
+      posts,
+      {
+        type: "entry",
+        published: "2026-10-10T23:30:00+02:00",
+        "post-type": "article",
+      },
+      "Europe/Brussels",
+    );
+
+    assert.equal(result, 2);
   });
 });
