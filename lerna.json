@@ -6,9 +6,6 @@
       "syncWorkspaceLock": true
     }
   },
-  "ignoreChanges": [
-    "**/test/**",
-    "**/*.md"
-  ],
+  "ignoreChanges": ["**/test/**", "**/*.md"],
   "version": "1.0.0-beta.32"
 }
