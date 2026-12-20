@@ -7,7 +7,11 @@ import { mediaTypeCount } from "../../lib/media-type-count.js";
 
 const { client, database, mongoServer } = await testDatabase();
 const media = database.collection("media");
-const published = new Date("2026-12-19T12:00:00.000Z");
+
+// An ISO string, as media is stored, so the pipeline’s `$toDate` cast is
+// exercised; a `Date` would make it a no-op.
+const published = "2026-12-19T12:00:00.000Z";
+const timeZone = "Europe/Brussels";
 
 describe("endpoint-media/lib/media-type-count", () => {
   before(async () => {
@@ -37,10 +41,14 @@ describe("endpoint-media/lib/media-type-count", () => {
   });
 
   it("Counts media of a given type published on the same day", async () => {
-    const result = await mediaTypeCount.get(media, {
-      published,
-      "media-type": "photo",
-    });
+    const result = await mediaTypeCount.get(
+      media,
+      {
+        published,
+        "media-type": "photo",
+      },
+      timeZone,
+    );
 
     assert.equal(result, 2);
   });
@@ -49,31 +57,75 @@ describe("endpoint-media/lib/media-type-count", () => {
     const item = await media.findOne({});
     assert.ok(item);
 
-    const result = await mediaTypeCount.get(media, {
-      uid: item.properties.uid,
-      published,
-      "media-type": "photo",
-    });
+    const result = await mediaTypeCount.get(
+      media,
+      {
+        uid: item.properties.uid,
+        published,
+        "media-type": "photo",
+      },
+      timeZone,
+    );
 
     assert.equal(result, 1);
   });
 
   it("Doesn’t count the media being updated, by its URL", async () => {
-    const result = await mediaTypeCount.get(media, {
-      published,
-      "media-type": "photo",
-      url: "https://website.example/photo-1.jpg",
-    });
+    const result = await mediaTypeCount.get(
+      media,
+      {
+        published,
+        "media-type": "photo",
+        url: "https://website.example/photo-1.jpg",
+      },
+      timeZone,
+    );
 
     assert.equal(result, 1);
   });
 
   it("Doesn’t count media of another type", async () => {
-    const result = await mediaTypeCount.get(media, {
-      published,
-      "media-type": "audio",
-    });
+    const result = await mediaTypeCount.get(
+      media,
+      {
+        published,
+        "media-type": "audio",
+      },
+      timeZone,
+    );
 
     assert.equal(result, 0);
+  });
+
+  it("Counts media published on the same day in the given time zone", async () => {
+    // Both are 10 October in Europe/Brussels, either side of UTC midnight, so
+    // a window derived from the server’s own zone splits them apart.
+    await media.insertMany([
+      {
+        properties: {
+          "media-type": "photo",
+          published: "2026-10-10T00:30:00+02:00",
+          url: "https://website.example/early.jpg",
+        },
+      },
+      {
+        properties: {
+          "media-type": "photo",
+          published: "2026-10-10T23:30:00+02:00",
+          url: "https://website.example/late.jpg",
+        },
+      },
+    ]);
+
+    const result = await mediaTypeCount.get(
+      media,
+      {
+        published: "2026-10-10T23:30:00+02:00",
+        "media-type": "photo",
+      },
+      "Europe/Brussels",
+    );
+
+    assert.equal(result, 2);
   });
 });

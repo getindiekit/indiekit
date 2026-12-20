@@ -37,7 +37,7 @@ export const renderPath = async (path, properties, application) => {
 
   // Add count of media type for the day
   const mediaCollection = application?.collections?.get("media");
-  const count = await mediaTypeCount.get(mediaCollection, properties);
+  const count = await mediaTypeCount.get(mediaCollection, properties, timeZone);
   tokens.n = String((count ?? 0) + 1);
 
   // Add file extension token

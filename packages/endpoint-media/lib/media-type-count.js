@@ -1,11 +1,14 @@
+import { getDayRange } from "@indiekit/util";
+
 export const mediaTypeCount = {
   /**
    * Count the number of media of a given type
    * @param {Collection|undefined} mediaCollection - Media database collection
    * @param {Jf2Properties} properties - Media properties
+   * @param {string} timeZone - Time zone setting
    * @returns {Promise<number|undefined>} Media count
    */
-  async get(mediaCollection, properties) {
+  async get(mediaCollection, properties, timeZone) {
     if (!mediaCollection) {
       console.warn("No database configuration provided");
       console.info(
@@ -17,9 +20,11 @@ export const mediaTypeCount = {
 
     // Media type
     const mediaType = properties["media-type"];
-    const startDate = new Date(new Date(properties.published).toDateString());
-    const endDate = new Date(startDate);
-    endDate.setDate(endDate.getDate() + 1);
+
+    // The day the other date tokens render, so `{n}` counts the same day the
+    // path says the file belongs to.
+    const { start, end } = getDayRange(properties.published, timeZone);
+
     const response = await mediaCollection
       .aggregate([
         {
@@ -33,8 +38,8 @@ export const mediaTypeCount = {
           $match: {
             "properties.media-type": mediaType,
             convertedDate: {
-              $gte: startDate,
-              $lt: endDate,
+              $gte: start,
+              $lt: end,
             },
             // Don’t count the media being updated
             ...(properties.uid && {
