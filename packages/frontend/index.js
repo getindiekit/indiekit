@@ -1,6 +1,6 @@
-import { fileURLToPath } from "node:url";
+import path from "node:path";
 
-export const assetsPath = fileURLToPath(new URL("assets", import.meta.url));
+export const assetsPath = path.join(import.meta.dirname, "assets");
 export { appIcon, shortcutIcon } from "./lib/sharp.js";
 export { templates } from "./lib/nunjucks.js";
 export { scripts, styles } from "./lib/assets.js";

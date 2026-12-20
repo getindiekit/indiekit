@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { fileURLToPath } from "node:url";
+import path from "node:path";
 
 /**
  * @overload
@@ -22,7 +22,7 @@ import { fileURLToPath } from "node:url";
  * @returns {string|Buffer} File contents
  */
 export const getFixture = (filename, isUtf8 = true) => {
-  const file = fileURLToPath(new URL(filename, import.meta.url));
+  const file = path.join(import.meta.dirname, filename);
 
   return fs.readFileSync(file, {
     ...(isUtf8 && { encoding: "utf8" }),

@@ -14,8 +14,7 @@ import {
  */
 export const getFileContents = async (fileName) => {
   try {
-    const filesDirectory = path.join(import.meta.url, "../../files/");
-    const filePath = new URL(fileName, filesDirectory);
+    const filePath = path.join(import.meta.dirname, "../files", fileName);
     const contents = await readFile(filePath, { encoding: "utf8" });
 
     return contents;

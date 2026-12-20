@@ -1,7 +1,7 @@
 import { strict as assert } from "node:assert";
 import { randomBytes } from "node:crypto";
+import path from "node:path";
 import { describe, it } from "node:test";
-import { fileURLToPath } from "node:url";
 
 import { decrypt, encrypt, getPackageData } from "../../lib/utils.js";
 
@@ -15,17 +15,13 @@ describe("indiekit/lib/utils", () => {
   });
 
   it("Gets package JSON object", () => {
-    const filePath = fileURLToPath(
-      new URL("../../../../packages/preset-hugo", import.meta.url),
-    );
+    const filePath = path.join(import.meta.dirname, "../../../preset-hugo");
     const result = getPackageData(filePath);
     assert.equal(result.description, "Hugo publication preset for Indiekit");
   });
 
   it("Returns empty object getting unknown package JSON", () => {
-    const filePath = fileURLToPath(
-      new URL("../../../../packages/foobar", import.meta.url),
-    );
+    const filePath = path.join(import.meta.dirname, "../../../foobar");
     const result = getPackageData(filePath);
     assert.deepEqual(result, {});
   });

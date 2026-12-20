@@ -1,5 +1,4 @@
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 /**
  * Get list of directories containing view templates
@@ -8,7 +7,7 @@ import { fileURLToPath } from "node:url";
  */
 export const views = (Indiekit) => {
   // Application views
-  const views = [fileURLToPath(new URL("../views", import.meta.url))];
+  const views = [path.join(import.meta.dirname, "../views")];
 
   // Plug-in views
   for (const plugin of Indiekit.installedPlugins) {

@@ -1,4 +1,4 @@
-import { fileURLToPath } from "node:url";
+import path from "node:path";
 
 import nunjucks from "nunjucks";
 
@@ -12,8 +12,8 @@ import * as globals from "./globals/index.js";
 export const templates = (app) => {
   const appViews = app ? app.settings.views : [];
   const frontendViews = [
-    fileURLToPath(new URL("../components", import.meta.url)),
-    fileURLToPath(new URL("../layouts", import.meta.url)),
+    path.join(import.meta.dirname, "../components"),
+    path.join(import.meta.dirname, "../layouts"),
   ];
   const views = [...frontendViews, ...appViews];
 

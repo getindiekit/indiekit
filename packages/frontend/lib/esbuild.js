@@ -1,4 +1,4 @@
-import { fileURLToPath } from "node:url";
+import path from "node:path";
 
 /**
  * Bundle client scripts
@@ -10,9 +10,7 @@ import { fileURLToPath } from "node:url";
  */
 export const bundleScripts = async () => {
   const esbuild = await import("esbuild");
-  const inputFile = fileURLToPath(
-    new URL("../scripts/app.js", import.meta.url),
-  );
+  const inputFile = path.join(import.meta.dirname, "../scripts/app.js");
 
   const result = await esbuild.build({
     entryPoints: [inputFile],

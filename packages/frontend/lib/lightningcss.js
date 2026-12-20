@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
+import path from "node:path";
 
 const require = createRequire(import.meta.url);
 
@@ -29,9 +29,7 @@ function resolveModuleFilePath(filePath) {
  */
 export const bundleStyles = async () => {
   const { bundleAsync } = await import("lightningcss");
-  const inputFile = fileURLToPath(
-    new URL("../styles/app.css", import.meta.url),
-  );
+  const inputFile = path.join(import.meta.dirname, "../styles/app.css");
 
   let { code } = await bundleAsync({
     filename: inputFile,

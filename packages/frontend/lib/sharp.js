@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { fileURLToPath } from "node:url";
+import path from "node:path";
 
 import sharp from "sharp";
 
@@ -13,8 +13,9 @@ import { icon } from "./globals/icon.js";
  * @returns {Promise<Buffer>} File buffer
  */
 export const appIcon = async (size, themeColor, purpose = "any") => {
-  const svgPath = fileURLToPath(
-    new URL(`../assets/app-icon-${purpose}.svg`, import.meta.url),
+  const svgPath = path.join(
+    import.meta.dirname,
+    `../assets/app-icon-${purpose}.svg`,
   );
 
   const svg = fs.readFileSync(svgPath);
