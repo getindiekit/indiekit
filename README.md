@@ -2,7 +2,7 @@
 
 <img src="https://github.com/getindiekit.png?s=200" width="100" height="100" align="right" alt="Indiekit logo.">
 
-[![Build status](https://github.com/getindiekit/indiekit/workflows/build/badge.svg)](https://github.com/getindiekit/indiekit/actions)
+[![CI status](https://github.com/getindiekit/indiekit/actions/workflows/ci.yml/badge.svg)](https://github.com/getindiekit/indiekit/actions/workflows/ci.yml)
 
 Meet [Indiekit](https://getindiekit.com), the little Node.js server with all the pieces needed to share your content with the open, independent web.
 
