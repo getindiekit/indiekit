@@ -1,8 +1,6 @@
-import { createRequire } from "node:module";
 import { parseArgs } from "node:util";
 
-const require = createRequire(import.meta.url);
-const { version } = require("../package.json");
+import package_ from "../package.json" with { type: "json" };
 
 export const usage = `Usage: npm create indiekit [directory]
 
@@ -54,7 +52,7 @@ export const getCliResult = (parsed) => {
   }
 
   if (parsed.version) {
-    return { message: version, code: 0 };
+    return { message: package_.version, code: 0 };
   }
 
   if (parsed.unknownOption) {

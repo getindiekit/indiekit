@@ -1,4 +1,3 @@
-import { createRequire } from "node:module";
 import process from "node:process";
 
 import { getMongodbClient } from "@indiekit/util";
@@ -17,9 +16,8 @@ import { getPostTemplate } from "./lib/post-template.js";
 import { getPostTypes } from "./lib/post-types.js";
 import { getMediaStore, getStore } from "./lib/store.js";
 import { getBasePath } from "./lib/utils.js";
+import package_ from "./package.json" with { type: "json" };
 
-const require = createRequire(import.meta.url);
-const package_ = require("./package.json");
 const debug = makeDebug(`indiekit:index`);
 
 export const Indiekit = class {

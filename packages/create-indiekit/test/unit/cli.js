@@ -1,11 +1,8 @@
 import { strict as assert } from "node:assert";
-import { createRequire } from "node:module";
 import { describe, it } from "node:test";
 
 import { getCliResult, parseCliArguments, usage } from "../../lib/cli.js";
-
-const require = createRequire(import.meta.url);
-const { version } = require("../../package.json");
+import package_ from "../../package.json" with { type: "json" };
 
 describe("create-indiekit/lib/cli", () => {
   it("Parses a directory", () => {
@@ -45,7 +42,7 @@ describe("create-indiekit/lib/cli", () => {
 
     assert.ok(result);
     assert.equal(result.code, 0);
-    assert.equal(result.message, version);
+    assert.equal(result.message, package_.version);
   });
 
   it("Rejects an unrecognised option", () => {

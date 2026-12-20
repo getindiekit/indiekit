@@ -1,4 +1,3 @@
-import { createRequire } from "node:module";
 import { styleText } from "node:util";
 
 import create from "base-create";
@@ -8,9 +7,7 @@ import { SetupCancelledError } from "./lib/errors.js";
 import { getFiles } from "./lib/files.js";
 import { getPackageValues } from "./lib/package.js";
 import { setupPrompts } from "./lib/setup-prompts.js";
-
-const require = createRequire(import.meta.url);
-const { name, version, bugs } = require("./package.json");
+import package_ from "./package.json" with { type: "json" };
 
 const nodeVersion = ">=24";
 
@@ -20,8 +17,11 @@ const nodeVersion = ">=24";
  */
 export async function init() {
   const { log } = console;
-  const bugsUrl = styleText("cyan", bugs.url);
-  const nameVersion = styleText("white", `(${name} v${version})`);
+  const bugsUrl = styleText("cyan", package_.bugs.url);
+  const nameVersion = styleText(
+    "white",
+    `(${package_.name} v${package_.version})`,
+  );
 
   log(`\n${styleText("bold", "Welcome to Indiekit!")} ${nameVersion}`);
   log(`If you encounter a problem, visit ${bugsUrl} to file a new issue.\n`);
