@@ -5,6 +5,7 @@ import { getClientInformation } from "../client.js";
 import { getProfileInformation } from "../profile.js";
 import { createRequestUri } from "../pushed-authorization-request.js";
 import { validateRedirect } from "../redirect.js";
+import { hasDotPathSegment } from "../utils.js";
 
 /**
  * @param {object} [options] - Plug-in options
@@ -74,14 +75,12 @@ export const authorizationController = (options = {}) => ({
         let uri = request.query[parameter];
 
         // A repeated parameter arrives as an array, which is not one URL.
-        // `client_id` must also have no `.` or `..` path segment, checked on
-        // the raw value since parsing it as a URL would resolve them.
+        // `client_id` must also have no `.` or `..` path segment.
         // @see {@link https://indieauth.spec.indieweb.org/#client-identifier}
         if (
           Array.isArray(uri) ||
           (uri && !URL.canParse(String(uri))) ||
-          (parameter === "client_id" &&
-            /^[^:]+:\/\/[^/?#]*[^?#]*\/\.{1,2}(\/|[?#]|$)/.test(String(uri)))
+          (parameter === "client_id" && hasDotPathSegment(String(uri)))
         ) {
           throw IndiekitError.badRequest(
             response.locals.__("BadRequestError.invalidValue", parameter),
