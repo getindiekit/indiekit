@@ -19,22 +19,14 @@ on:
 jobs:
   test:
     if: github.event.pull_request.draft != true
-    # https://github.com/supercharge/mongodb-github-action/issues/81
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     env:
       HAS_LOCALAZY_KEY: ${{ secrets.LOCALAZY_READ_KEY != '' }}
     strategy:
       fail-fast: false
       matrix:
         node-version: [24.17, 26]
-        mongodb-version: [8]
     steps:
-      - name: Remove temporary files
-        run: sudo rm -rf /tmp/*
-
-      - name: Remove hosted tool cache
-        run: sudo rm -rf /opt/hostedtoolcache
-
       - name: Checkout
         uses: actions/checkout@v7
 
@@ -44,10 +36,13 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: "npm"
 
-      - name: Start MongoDB
-        uses: supercharge/mongodb-github-action@1.12.1
+      # Tests use mongodb-memory-server, which downloads a MongoDB binary
+      - name: Cache MongoDB binaries
+        uses: actions/cache@v4
         with:
-          mongodb-version: ${{ matrix.mongodb-version }}
+          path: ~/.cache/mongodb-binaries
+          key: mongodb-binaries-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: mongodb-binaries-${{ runner.os }}-
 
       - name: Download localisations
         if: env.HAS_LOCALAZY_KEY == 'true'
