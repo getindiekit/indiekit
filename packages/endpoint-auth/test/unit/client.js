@@ -114,6 +114,36 @@ describe("endpoint-auth/lib/client fetchable origins", () => {
     }
   });
 
+  it("Refuses to fetch a domain that resolves to an internal address", async () => {
+    const result = await getClientInformation("https://internal.example/");
+
+    assert.equal(result.name, "internal.example");
+  });
+
+  it("Doesn’t follow a redirect to an internal address", async () => {
+    const result = await getClientInformation(
+      "https://auth-endpoint.example/redirect-internal",
+    );
+
+    assert.equal(result.name, "auth-endpoint.example");
+  });
+
+  it("Follows a redirect to a public address", async () => {
+    const result = await getClientInformation(
+      "https://auth-endpoint.example/redirect-public",
+    );
+
+    assert.equal(result.name, "Redirected client");
+  });
+
+  it("Stops following redirects after a limit", async () => {
+    const result = await getClientInformation(
+      "https://auth-endpoint.example/redirect-loop",
+    );
+
+    assert.equal(result.name, "auth-endpoint.example");
+  });
+
   it("Returns client information (body is not metadata or HTML)", async () => {
     // `mf2()` throws on an empty or non-HTML body; a client serving JSON must
     // not fail the whole authorization request

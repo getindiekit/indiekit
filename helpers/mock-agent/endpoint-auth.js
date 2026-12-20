@@ -1,3 +1,6 @@
+import dns from "node:dns/promises";
+import { mock } from "node:test";
+
 import { getFixture } from "@indiekit-test/fixtures";
 import { MockAgent } from "@indiekit-test/undici";
 
@@ -8,6 +11,34 @@ import { MockAgent } from "@indiekit-test/undici";
 export const mockClient = () => {
   const agent = new MockAgent();
   agent.disableNetConnect();
+
+  // `safeFetch()` resolves host names before fetching, and these test domains
+  // don't exist. Resolve them to a public address, except those under
+  // `internal.example`, which stand in for names pointing at internal services
+  mock.method(dns, "lookup", async (/** @type {string} */ hostname) => {
+    const isInternal =
+      hostname === "internal.example" || hostname.endsWith(".internal.example");
+
+    return [{ address: isInternal ? "10.0.0.1" : "93.184.215.14", family: 4 }];
+  });
+
+  // An internal service. Tests assert this is never what gets fetched
+  agent
+    .get("https://internal.example")
+    .intercept({ path: /.*/ })
+    .reply(
+      200,
+      {
+        client_id: "https://internal.example/",
+        client_name: "Internal secret",
+      },
+      {
+        headers: {
+          link: '<https://redirect.example/callback>; rel="redirect_uri"',
+        },
+      },
+    )
+    .persist();
 
   const origin = "https://auth-endpoint.example";
 
@@ -101,6 +132,38 @@ export const mockClient = () => {
       </head><body><p>Client</p></body></html>`,
       { headers: { "content-type": "text/html" } },
     )
+    .persist();
+
+  // Redirects to an internal service
+  agent
+    .get(origin)
+    .intercept({ path: "/redirect-internal" })
+    .reply(302, "", {
+      headers: { location: "https://internal.example/latest/meta-data/" },
+    })
+    .persist();
+
+  // Redirects to client metadata on the same public host
+  agent
+    .get(origin)
+    .intercept({ path: "/redirect-public" })
+    .reply(301, "", { headers: { location: "/redirected-id" } })
+    .persist();
+
+  agent
+    .get(origin)
+    .intercept({ path: "/redirected-id" })
+    .reply(200, {
+      client_id: `${origin}/redirect-public`,
+      client_name: "Redirected client",
+    })
+    .persist();
+
+  // Redirects to itself, forever
+  agent
+    .get(origin)
+    .intercept({ path: "/redirect-loop" })
+    .reply(302, "", { headers: { location: "/redirect-loop" } })
     .persist();
 
   // No declared `redirect_uri`

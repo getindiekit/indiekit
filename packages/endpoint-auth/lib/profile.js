@@ -1,6 +1,6 @@
 import { mf2 } from "microformats-parser";
 
-import { isFetchableOrigin } from "./client.js";
+import { isFetchableOrigin, safeFetch } from "./safe-fetch.js";
 
 const FETCH_TIMEOUT = 5000;
 
@@ -32,7 +32,7 @@ const discoverProfile = async (me) => {
 
   let body;
   try {
-    const response = await fetch(me, {
+    const response = await safeFetch(me, {
       headers: { accept: "text/html" },
       signal: AbortSignal.timeout(FETCH_TIMEOUT),
     });

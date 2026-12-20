@@ -1,6 +1,6 @@
-import net from "node:net";
-
 import { mf2 } from "microformats-parser";
+
+import { isFetchableOrigin, safeFetch } from "./safe-fetch.js";
 
 const FETCH_TIMEOUT = 5000;
 
@@ -12,41 +12,6 @@ const FETCH_TIMEOUT = 5000;
  * @property {string} url - Client URL
  * @property {string} [logo] - Client logo URL
  */
-
-/**
- * Check whether a URL may be fetched when discovering client information
- *
- * A client identifier’s host name must be a domain name: IP addresses are not
- * permitted except loopback, and the authorization endpoint is told not to
- * fetch those. So no IP literal is worth fetching, which is why this refuses
- * them outright rather than sorting internal ranges from public ones.
- * @param {URL} url - URL to check
- * @returns {boolean} URL is safe to fetch
- * @see {@link https://indieauth.spec.indieweb.org/#client-identifier}
- * @see {@link https://indieauth.spec.indieweb.org/#client-information-discovery}
- */
-export const isFetchableOrigin = (url) => {
-  if (url.protocol !== "https:" && url.protocol !== "http:") {
-    return false;
-  }
-
-  const hostname = url.hostname.replaceAll(/^\[|]$/g, "").toLowerCase();
-
-  // Any IP literal, loopback or not: none are valid client identifiers.
-  // The URL parser normalises decimal, hexadecimal and octal encodings of an
-  // IPv4 address (`2130706433`, `0x7f000001`, `0177.0.0.1`) to dotted decimal,
-  // so `net.isIP` recognises those too.
-  //
-  // A domain name is trusted without resolving it, so one pointing at an
-  // internal address still passes. The specification suggests resolving first
-  // and rejecting the loopback range; doing that safely also means connecting
-  // to the address that was checked, which needs a custom dispatcher.
-  return (
-    hostname !== "localhost" &&
-    !hostname.endsWith(".localhost") &&
-    net.isIP(hostname) === 0
-  );
-};
 
 /**
  * Get client information from application Microformat
@@ -150,11 +115,11 @@ export const getClientInformation = async (clientId) => {
 
   let clientResponse;
   try {
-    clientResponse = await fetch(clientId, {
+    clientResponse = await safeFetch(clientId, {
       signal: AbortSignal.timeout(FETCH_TIMEOUT),
     });
   } catch {
-    // Unreachable, refused, TLS failure or timed out
+    // Unreachable, refused, internal address, TLS failure or timed out
     return client;
   }
 

@@ -1,5 +1,7 @@
 import { mf2 } from "microformats-parser";
 
+import { safeFetch } from "./safe-fetch.js";
+
 const FETCH_TIMEOUT = 5000;
 
 /**
@@ -44,7 +46,7 @@ export const validateRedirect = async (redirectUri, clientId) => {
  */
 const getDeclaredRedirectUris = async (clientId) => {
   try {
-    const response = await fetch(clientId, {
+    const response = await safeFetch(clientId, {
       headers: { accept: "text/html" },
       signal: AbortSignal.timeout(FETCH_TIMEOUT),
     });
@@ -59,7 +61,8 @@ const getDeclaredRedirectUris = async (clientId) => {
 
     return [...fromHeader, ...(rels.redirect_uri || [])];
   } catch {
-    // Fail closed: an undiscoverable declaration is not a valid declaration
+    // Fail closed: an undiscoverable declaration is not a valid declaration,
+    // and neither is one at an internal address
     return [];
   }
 };

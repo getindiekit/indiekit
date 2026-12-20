@@ -113,6 +113,40 @@ describe("endpoint-auth/lib/redirect", () => {
     );
   });
 
+  it("Doesn’t fetch a `client_id` that resolves to an internal address", async () => {
+    // The internal service declares this redirect URI, so a fetch would pass
+    assert.equal(
+      await validateRedirect(
+        "https://redirect.example/callback",
+        "https://internal.example/",
+      ),
+      false,
+    );
+  });
+
+  it("Doesn’t fetch a `client_id` that is an IP address", async () => {
+    for (const clientId of [
+      "http://127.0.0.1:8080/admin",
+      "http://169.254.169.254/latest/meta-data/",
+      "http://[::1]/",
+    ]) {
+      assert.equal(
+        await validateRedirect("https://redirect.example/callback", clientId),
+        false,
+      );
+    }
+  });
+
+  it("Doesn’t follow a redirect to an internal address", async () => {
+    assert.equal(
+      await validateRedirect(
+        "https://redirect.example/callback",
+        `${origin}/redirect-internal`,
+      ),
+      false,
+    );
+  });
+
   it("Invalidates invalid URLs", async () => {
     assert.equal(
       await validateRedirect("foo", "https://client.example"),
