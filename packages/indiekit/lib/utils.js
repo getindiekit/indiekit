@@ -76,13 +76,9 @@ export const getUrl = (request) => {
  * @returns {string} Base path, i.e. `/indiekit`, or `""`
  */
 export const getBasePath = (applicationUrl) => {
-  if (!applicationUrl || !URL.canParse(applicationUrl)) {
-    return "";
-  }
+  const url = applicationUrl && URL.parse(applicationUrl);
 
-  const { pathname } = new URL(applicationUrl);
-
-  return pathname.replace(/\/+$/, "");
+  return url ? url.pathname.replace(/\/+$/, "") : "";
 };
 
 /**

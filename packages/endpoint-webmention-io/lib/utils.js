@@ -61,12 +61,11 @@ export const getAuthorName = (jf2) => {
   }
 
   const url = jf2.author?.url || jf2.url;
-  if (!url || !URL.canParse(url)) {
-    return url;
-  }
+  const parsedUrl = url && URL.parse(url);
 
-  const { hostname, pathname } = new URL(url);
-  return hostname + pathname.replace(/\/$/, "");
+  return parsedUrl
+    ? parsedUrl.hostname + parsedUrl.pathname.replace(/\/$/, "")
+    : url;
 };
 
 /**

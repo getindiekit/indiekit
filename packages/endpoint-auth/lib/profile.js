@@ -26,7 +26,9 @@ const getValue = (values) => {
  * @see {@link https://microformats.org/wiki/representative-h-card-parsing}
  */
 const discoverProfile = async (me) => {
-  if (!URL.canParse(me) || !isFetchableOrigin(new URL(me))) {
+  const meUrl = URL.parse(me);
+
+  if (!meUrl || !isFetchableOrigin(meUrl)) {
     return {};
   }
 

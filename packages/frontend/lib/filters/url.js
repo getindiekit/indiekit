@@ -6,13 +6,13 @@ import path from "node:path";
  * @returns {string} Friendly URL
  */
 export const friendlyUrl = (string) => {
-  try {
-    const { host, pathname } = new URL(string);
+  const url = URL.parse(string);
 
-    return pathname === "/" ? host : host + pathname;
-  } catch {
+  if (!url) {
     return string;
   }
+
+  return url.pathname === "/" ? url.host : url.host + url.pathname;
 };
 
 /**

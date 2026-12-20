@@ -96,10 +96,9 @@ export const getClientMetadata = (body, client) => {
  * @see {@link https://indieauth.spec.indieweb.org/#client-information-discovery}
  */
 export const getClientInformation = async (clientId) => {
-  let clientUrl;
-  try {
-    clientUrl = new URL(clientId);
-  } catch {
+  const clientUrl = URL.parse(clientId);
+
+  if (!clientUrl) {
     return { id: clientId, name: clientId, url: clientId };
   }
 

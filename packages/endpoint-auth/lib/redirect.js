@@ -18,13 +18,10 @@ const FETCH_TIMEOUT = 5000;
  * @see {@link https://indieauth.spec.indieweb.org/#redirect-url}
  */
 export const validateRedirect = async (redirectUri, clientId) => {
-  let redirectUrl;
-  let clientUrl;
+  const redirectUrl = URL.parse(redirectUri);
+  const clientUrl = URL.parse(clientId);
 
-  try {
-    redirectUrl = new URL(redirectUri);
-    clientUrl = new URL(clientId);
-  } catch {
+  if (!redirectUrl || !clientUrl) {
     return false;
   }
 
@@ -113,10 +110,9 @@ const parseLinkHeader = (header) => {
  * @see {@link https://github.com/indieweb/indieauth/issues/22#issuecomment-544204967}
  */
 const doesMatchDeclaredUri = (redirectUrl, declaredUri) => {
-  let declaredUrl;
-  try {
-    declaredUrl = new URL(declaredUri);
-  } catch {
+  const declaredUrl = URL.parse(declaredUri);
+
+  if (!declaredUrl) {
     return false;
   }
 
