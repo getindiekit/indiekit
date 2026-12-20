@@ -6,6 +6,10 @@ on:
       - main
     paths:
       - packages/**/locales/en.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   localazy-upload:
