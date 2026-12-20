@@ -1,20 +1,33 @@
 name: codeql-analysis
 
 on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - docs/**
+  pull_request:
+    paths-ignore:
+      - docs/**
   schedule:
     - cron: "15 12 * * 3"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   analyze:
-    name: Analyze
+    name: Analyze (${{ matrix.language }})
     runs-on: ubuntu-latest
-
+    permissions:
+      contents: read
+      security-events: write
     strategy:
       fail-fast: false
       matrix:
-        language: ["javascript"]
-
+        # actions scans these workflows, e.g. for inputs passed into scripts
+        language: [actions, javascript-typescript]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -23,22 +36,10 @@ jobs:
         uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
-
-      # Autobuild attempts to build compiled languages (C/C++, C#, or Java).
-      # If this step fails, remove it and run the build manually (see below)
-      - name: Autobuild
-        uses: github/codeql-action/autobuild@v4
-
-      # ℹ️ Command-line programs to run using the OS shell.
-      # 📚 https://git.io/JvXDl
-
-      # If Autobuild fails above, remove it and uncomment the following 3 lines
-      # and modify them (or add more) to build your code if your project uses
-      # a compiled language
-
-      #- run: |
-      #   make bootstrap
-      #   make release
+          # JavaScript and workflows are analysed from source; nothing to build
+          build-mode: none
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.language }}
