@@ -249,6 +249,50 @@ describe("syndicator-bluesky/lib/utils", async () => {
     ]);
   });
 
+  it("Gets link text as it appears in post text", () => {
+    const html =
+      '<p>Watch <a href="https://tj.example">Tom &amp; Jerry</a> or <a href="https://cafe.example">caf&eacute;   <b>life</b>\n now</a>.</p>';
+    const result = getHtmlLinks(html);
+
+    assert.deepEqual(result, [
+      { text: "Tom & Jerry", url: "https://tj.example" },
+      { text: "café life now", url: "https://cafe.example" },
+    ]);
+
+    const text = htmlToStatusText(html);
+    for (const link of result) {
+      assert.ok(text.includes(link.text), link.text);
+    }
+  });
+
+  it("Gets link text without markup", () => {
+    const result = getHtmlLinks(
+      '<a href="https://evil.example"><scr<script>ipt>alert(1)</script>hi</a>',
+    );
+
+    assert.equal(result.length, 1);
+    assert.doesNotMatch(result[0].text, /</);
+  });
+
+  it("Gets links from HTML with many unclosed tags", () => {
+    const result = getHtmlLinks(
+      `<p>${'<a href="http://!"'.repeat(4000)}>moon</a>`,
+    );
+
+    assert.deepEqual(result, [{ text: "moon", url: "http://!" }]);
+  });
+
+  it("Gets text of a link nested in another as its own", () => {
+    const result = getHtmlLinks(
+      '<p><a href="https://one.example">one <a href="https://two.example">two</a></p>',
+    );
+
+    assert.deepEqual(result, [
+      { text: "one", url: "https://one.example" },
+      { text: "two", url: "https://two.example" },
+    ]);
+  });
+
   it("Gets link facets for link text within post text", () => {
     const result = getLinkFacets("Héllo moon, moon.", [
       { text: "moon", url: "https://moon.example" },

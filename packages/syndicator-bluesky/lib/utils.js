@@ -6,6 +6,27 @@ import sharp from "sharp";
 const AT_URI = /at:\/\/(?<did>did:[^/]+)\/(?<type>[^/]+)\/(?<rkey>[^/]+)/;
 
 /**
+ * Options for converting HTML to post text. Link text is converted with the
+ * same options, so that it reads exactly as it does in the post text.
+ * @type {HtmlToTextOptions}
+ */
+const HTML_TO_TEXT_OPTIONS = {
+  selectors: [
+    {
+      selector: "a",
+      options: {
+        ignoreHref: true,
+      },
+    },
+    {
+      selector: "img",
+      format: "skip",
+    },
+  ],
+  wordwrap: false,
+};
+
+/**
  * Convert plain text to rich text
  * @param {Agent} client - AT Protocol agent
  * @param {string} text - Text to convert
@@ -38,26 +59,64 @@ export const createRichText = async (client, text, facets = []) => {
 };
 
 /**
+ * Get text of a parsed link, with white space collapsed as `htmlToText()`
+ * collapses it
+ *
+ * A link nested in another is a link of its own, so its text is left out.
+ * This means each node is read only once, however links are nested.
+ * @param {DomNode} link - Parsed link element
+ * @returns {string} Text
+ */
+const getLinkText = (link) => {
+  const parts = [];
+  const stack = [...link.children].toReversed();
+
+  while (stack.length > 0) {
+    const node = stack.pop();
+    if (node?.type === "text") {
+      parts.push(node.data || "");
+    } else if (node?.children && node.name !== "a") {
+      stack.push(...[...node.children].toReversed());
+    }
+  }
+
+  return parts
+    .join("")
+    .replaceAll(/[\t\n\f\r \u{200B}]+/gu, " ")
+    .trim();
+};
+
+/**
  * Get links from HTML
+ *
+ * Uses parser that converts post text, recording each link as it is formatted
  * @param {string} html - HTML
  * @returns {Array<{text: string, url: string}>} Link text and URL
  */
 export const getHtmlLinks = (html) => {
+  /**
+   * @type {Array<{text: string, url: string}>}
+   */
   const links = [];
 
-  for (const match of html.matchAll(
-    /<a\s[^>]*href=["'](?<url>https?:\/\/[^"']+)["'][^>]*>(?<html>.*?)<\/a>/gis,
-  )) {
-    const { groups } = match;
-    if (!groups) {
-      continue;
-    }
+  htmlToText(html, {
+    ...HTML_TO_TEXT_OPTIONS,
+    selectors: [
+      { selector: "a", format: "getLink" },
+      { selector: "img", format: "skip" },
+    ],
+    formatters: {
+      getLink(element, walk, builder) {
+        const url = element.attribs?.href;
+        const text = getLinkText(element);
+        if (text && /^https?:\/\//i.test(url)) {
+          links.push({ text, url });
+        }
 
-    const text = groups.html.replaceAll(/<[^>]+>/g, "").trim();
-    if (text) {
-      links.push({ text, url: groups.url });
-    }
-  }
+        walk(element.children, builder);
+      },
+    },
+  });
 
   return links;
 };
@@ -280,21 +339,7 @@ export const htmlToStatusText = (html) => {
   const lastHref = hrefs.at(-1)?.[1];
 
   // Convert HTML to plain text, removing any links
-  const text = htmlToText(html, {
-    selectors: [
-      {
-        selector: "a",
-        options: {
-          ignoreHref: true,
-        },
-      },
-      {
-        selector: "img",
-        format: "skip",
-      },
-    ],
-    wordwrap: false,
-  });
+  const text = htmlToText(html, HTML_TO_TEXT_OPTIONS);
 
   // Append the last link if present
   const statusText = lastHref ? `${text} ${lastHref}` : text;
@@ -304,4 +349,5 @@ export const htmlToStatusText = (html) => {
 
 /**
  * @import { Agent, AppBskyRichtextFacet } from "@atproto/api"
+ * @import { DomNode, HtmlToTextOptions } from "html-to-text"
  */
