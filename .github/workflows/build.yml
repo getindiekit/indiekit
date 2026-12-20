@@ -17,6 +17,29 @@ on:
   workflow_dispatch:
 
 jobs:
+  lint:
+    if: github.event.pull_request.draft != true
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Lint and typecheck against the oldest supported Node.js version
+      - name: Use Node.js 24.17
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.17
+          cache: "npm"
+
+      - name: Install packages and symlink local dependencies
+        run: npm ci
+
+      - name: Run linter
+        run: npm run lint
+
+      - name: Run typechecker
+        run: npm run typecheck
+
   test:
     if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
@@ -55,14 +78,6 @@ jobs:
 
       - name: Show bundled Undici version
         run: node -p "process.versions.undici"
-
-      - name: Run linter
-        if: matrix.node-version == '24.17'
-        run: npm run lint
-
-      - name: Run typechecker
-        if: matrix.node-version == '24.17'
-        run: npm run typecheck
 
       - name: Run tests
         run: npm test
