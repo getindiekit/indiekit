@@ -1,9 +1,12 @@
 name: build
 
 on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - docs/**
   pull_request:
-    branches-ignore:
-      - dependabot/*
     paths-ignore:
       - docs/**
     types:
@@ -15,7 +18,7 @@ on:
 
 jobs:
   test:
-    if: github.event.pull_request.draft == false
+    if: github.event.pull_request.draft != true
     # https://github.com/supercharge/mongodb-github-action/issues/81
     runs-on: ubuntu-22.04
     env:
