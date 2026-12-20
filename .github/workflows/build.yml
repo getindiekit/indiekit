@@ -16,6 +16,15 @@ on:
       - ready_for_review
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+# Cancel an in-progress run when a newer commit is pushed to the same pull
+# request, but let every run on main finish
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   lint:
     if: github.event.pull_request.draft != true
