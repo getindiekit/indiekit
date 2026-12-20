@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { hash } from "node:crypto";
 
 import { AtUri, ids, jsonToLex, lexicons } from "@atproto/api";
 import { TID } from "@atproto/common-web";
@@ -10,7 +10,7 @@ import { cidForRawHash } from "@atproto/lex-data";
  * @returns {string} CID
  */
 const cidFor = (data) =>
-  cidForRawHash(createHash("sha256").update(data).digest()).toString();
+  cidForRawHash(hash("sha256", data, "buffer")).toString();
 
 /**
  * Get message from a thrown value

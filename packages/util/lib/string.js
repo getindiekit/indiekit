@@ -1,4 +1,4 @@
-import { randomBytes, createHash } from "node:crypto";
+import { hash, randomBytes } from "node:crypto";
 
 import slugifyString from "@sindresorhus/slugify";
 
@@ -36,14 +36,14 @@ export const excerpt = (string, value = 100, locale = "en") => {
  * @param {string} string - String
  * @returns {string} MD5 hashed string
  */
-export const md5 = (string) => createHash("md5").update(string).digest("hex");
+export const md5 = (string) => hash("md5", string);
 
 /**
  * Generate SHA1 hashed string
  * @param {string} string - String
  * @returns {string} SHA1 hashed string
  */
-export const sha1 = (string) => createHash("sha1").update(string).digest("hex");
+export const sha1 = (string) => hash("sha1", string);
 
 /**
  * Generate cryptographically random string

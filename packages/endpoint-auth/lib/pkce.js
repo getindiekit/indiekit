@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { hash } from "node:crypto";
 
 /**
  * Verify PKCE (Proof Key for Code Exchange) code
@@ -12,9 +12,7 @@ export const isVerifiedCode = (
   challenge,
   challengeMethod = "sha256",
 ) => {
-  const base64Digest = createHash(challengeMethod)
-    .update(verifier)
-    .digest("base64url");
+  const base64Digest = hash(challengeMethod, verifier, "base64url");
 
-  return challenge === base64Digest.toString();
+  return challenge === base64Digest;
 };

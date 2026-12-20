@@ -1,4 +1,4 @@
-import { createHash, randomBytes } from "node:crypto";
+import { hash, randomBytes } from "node:crypto";
 import process from "node:process";
 
 import { IndiekitError } from "@indiekit/error";
@@ -44,10 +44,7 @@ export const IndieAuth = class {
    */
   async getAuthUrl(authorizationEndpoint, state) {
     // PKCE code challenge
-    const base64Digest = createHash("sha256")
-      .update(this.codeVerifier)
-      .digest("base64url");
-    const codeChallenge = base64Digest.toString();
+    const codeChallenge = hash("sha256", this.codeVerifier, "base64url");
 
     const authUrl = new URL(authorizationEndpoint);
     authUrl.searchParams.append("client_id", this.clientId);

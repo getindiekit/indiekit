@@ -1,5 +1,5 @@
 import { strict as assert } from "node:assert";
-import { createHash } from "node:crypto";
+import { hash } from "node:crypto";
 import { after, before, describe, it } from "node:test";
 
 import { mockAgent } from "@indiekit-test/mock-agent";
@@ -11,8 +11,7 @@ import { signToken } from "../../lib/token.js";
 await mockAgent("endpoint-auth");
 const server = await testServer();
 const request = supertest.agent(server);
-const base64Digest = createHash("sha256").update("foobar").digest("base64url");
-const codeChallenge = base64Digest.toString();
+const codeChallenge = hash("sha256", "foobar", "base64url");
 
 describe("endpoint-auth POST /auth/token", () => {
   before(async () => {

@@ -1,5 +1,5 @@
 import { strict as assert } from "node:assert";
-import { createHash } from "node:crypto";
+import { hash } from "node:crypto";
 import { describe, it } from "node:test";
 
 import { SignJWT } from "jose";
@@ -22,7 +22,7 @@ describe("endpoint-syndicate/lib/token", () => {
   process.env.SECRET = "secret";
   process.env.WEBHOOK_SECRET = "webhook-secret";
 
-  const sha256 = createHash("sha256").update("foo").digest("hex");
+  const sha256 = hash("sha256", "foo");
   const jwtHeader = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9";
 
   it("Returns bearer token from `X-Webhook-Signature` header", async () => {

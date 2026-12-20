@@ -1,5 +1,5 @@
 import { strict as assert } from "node:assert";
-import { createHash } from "node:crypto";
+import { hash } from "node:crypto";
 import { after, before, describe, it } from "node:test";
 
 import { testDatabase } from "@indiekit-test/database";
@@ -33,7 +33,7 @@ describe("endpoint-syndicate POST /syndicate", () => {
   });
 
   it("Syndicates recent post (via Netlify webhook)", async () => {
-    const sha256 = createHash("sha256").update("foo").digest("hex");
+    const sha256 = hash("sha256", "foo");
     const signature = await new SignJWT({ iss: "netlify", sha256 })
       .setProtectedHeader({ alg: "HS256", typ: "JWT" })
       .setIssuedAt()
