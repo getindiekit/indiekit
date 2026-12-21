@@ -23,7 +23,7 @@ export const webmentionsController = (options) => {
         );
       }
 
-      const { application, publication } = request.app.locals;
+      const { publication } = request.app.locals;
       const domain = new URL(publication.me).hostname;
       const limit = Number(request.query.limit) || 20;
       const page = Number(request.query.page) || 0;
@@ -70,7 +70,6 @@ export const webmentionsController = (options) => {
             icon: getMentionType(item["wm-property"]),
             // Escaped, as `urlize` doesn’t escape text or link attributes
             targetHtml: escapeHtml(item["wm-target"]),
-            locale: application.locale,
             title: getMentionTitle(item),
             description: { html },
             published: item.published || item["wm-received"],
