@@ -1,7 +1,6 @@
 export {
   excerpt,
   formatDate as date,
-  formatZonedToLocalDate as localDate,
   getCanonicalUrl as url,
   slugify,
 } from "@indiekit/util";
