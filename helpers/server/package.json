@@ -3,8 +3,5 @@
   "main": "index.js",
   "type": "module",
   "private": true,
-  "license": "MIT",
-  "dependencies": {
-    "get-port": "^7.0.0"
-  }
+  "license": "MIT"
 }
