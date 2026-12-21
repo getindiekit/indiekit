@@ -1,4 +1,5 @@
 import { IndiekitError } from "@indiekit/error";
+import { isValidRedirect } from "@indiekit/util";
 
 import { findBearerToken } from "../token.js";
 import {
@@ -85,6 +86,13 @@ export const syndicateController = {
       const redirectUri =
         request.query.redirect_uri || request.body?.syndication?.redirect_uri;
 
+      // Check the redirect is to a local path before anything is syndicated
+      if (redirectUri && !isValidRedirect(redirectUri)) {
+        throw IndiekitError.forbidden(
+          response.locals.__("ForbiddenError.invalidRedirect"),
+        );
+      }
+
       const postsCollection = application?.collections?.get("posts");
       if (!postsCollection) {
         throw IndiekitError.notImplemented(
@@ -107,7 +115,7 @@ export const syndicateController = {
        * @returns {Response|void} Response
        */
       const respond = (body) => {
-        if (redirectUri && redirectUri.startsWith("/")) {
+        if (redirectUri) {
           const message = encodeURIComponent(body.success_description || "");
           return response.redirect(`${redirectUri}?success=${message}`);
         }
