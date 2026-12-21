@@ -298,7 +298,9 @@ export const Indiekit = class {
     const app = expressConfig(this);
     let { name, port } = this.config.application;
     const { version } = this.package;
-    port = options.port || port;
+    // Port 0 asks the operating system for a port, so an explicit port is
+    // used where one is given, rather than where it is truthy
+    port = options.port ?? port;
 
     const server = app.listen(port, () => {
       debug(`Start ${name} (v${version}) on port ${port}`);
