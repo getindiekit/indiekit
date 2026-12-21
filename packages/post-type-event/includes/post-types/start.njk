@@ -1,11 +1,6 @@
-{%- set startFormat = "PPp" if "T" in property else "PP" -%}
-{%- if properties.end -%}
-  {%- set endFormat = "PPp" if "T" in properties.end else "PP" -%}
-{%- endif -%}
 {%- set html -%}
   {{ icon("event") }}
-  {{- property | date(startFormat) -}}
-  {{- " – " + properties.end | date(endFormat) if properties.end -}}
+  {{- property | dateRange(properties.end, { dateStyle: "medium", timeStyle: "short" }) -}}
 {%- endset -%}
 {{- prose({
   classes: "prose--caption",
