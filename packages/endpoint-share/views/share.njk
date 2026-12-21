@@ -1,6 +1,6 @@
 {% extends "form.njk" %}
 
-{% from "share-preview/macro.njk" import sharePreview %}
+{% from "share-preview/macro.njk" import sharePreview with context %}
 
 {% block fieldset %}
   {{ sharePreview({
