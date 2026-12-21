@@ -1,7 +1,11 @@
 import { strict as assert } from "node:assert";
 import { describe, it } from "node:test";
 
-import { getCanonicalUrl, isSameOrigin } from "../../lib/url.js";
+import {
+  getCanonicalUrl,
+  isSameOrigin,
+  isValidRedirect,
+} from "../../lib/url.js";
 
 describe("util/lib/url", () => {
   it("Gets canonical URL", () => {
@@ -32,6 +36,26 @@ describe("util/lib/url", () => {
       name: "TypeError",
       code: "ERR_INVALID_URL",
     });
+  });
+
+  it("Checks if a redirect stays on this site", () => {
+    assert.equal(isValidRedirect("/posts/12345"), true);
+    assert.equal(isValidRedirect("/posts/12345?success=Post%20updated"), true);
+    assert.equal(isValidRedirect("/"), true);
+
+    // A second leading slash, or a backslash browsers normalise to one, makes
+    // a protocol-relative URL that leaves the site
+    assert.equal(isValidRedirect("//website.example"), false);
+    assert.equal(isValidRedirect(String.raw`/\website.example`), false);
+
+    assert.equal(isValidRedirect("https://website.example"), false);
+    assert.equal(isValidRedirect("posts/12345"), false);
+    assert.equal(isValidRedirect(""), false);
+    assert.equal(isValidRedirect(), false);
+
+    // A repeated query parameter arrives as an array, which must not be
+    // coerced to a string before the check
+    assert.equal(isValidRedirect(["/posts/12345"]), false);
   });
 
   it("Checks if parsed URL string has given origin", () => {

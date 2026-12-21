@@ -2,7 +2,7 @@ import { hash, randomBytes } from "node:crypto";
 import process from "node:process";
 
 import { IndiekitError } from "@indiekit/error";
-import { getCanonicalUrl, randomString } from "@indiekit/util";
+import { getCanonicalUrl, isValidRedirect, randomString } from "@indiekit/util";
 
 import { generateState, validateState } from "./state.js";
 import {
@@ -136,15 +136,9 @@ export const IndieAuth = class {
         const { application } = request.app.locals;
         const { code, redirect, state } = request.query;
 
-        // Check redirect is to a local path. The character class excludes `.`
-        // and `-`, so a protocol-relative URL such as //website.example cannot
-        // match, but neither can a legitimate path such as /auth/new-password.
-        // Allow the characters a path may contain and reject a second leading
-        // slash (or a backslash, which browsers normalise to one) instead.
+        // Check redirect is to a local path
         if (redirect) {
-          const validRedirect =
-            typeof redirect === "string" &&
-            redirect.match(/^\/(?![/\\])[\w&/=?.\-~:%+@#]*$/);
+          const validRedirect = isValidRedirect(redirect);
 
           if (!validRedirect) {
             throw IndiekitError.forbidden(

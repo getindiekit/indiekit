@@ -21,7 +21,7 @@ export {
   supplant,
 } from "./lib/string.js";
 export { uuidv7At } from "./lib/uid.js";
-export { getCanonicalUrl, isSameOrigin } from "./lib/url.js";
+export { getCanonicalUrl, isSameOrigin, isValidRedirect } from "./lib/url.js";
 export {
   hasValue,
   isRequired,
