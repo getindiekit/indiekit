@@ -2,6 +2,7 @@ import { strict as assert } from "node:assert";
 import { describe, it } from "node:test";
 
 import {
+  _isValidLocale,
   _isValidTimeZone,
   _withoutUndefined,
   getIndiekitConfig,
@@ -33,6 +34,21 @@ describe("indiekit/lib/config", () => {
     });
 
     assert.equal(result.application.themeColor, "#04f");
+  });
+
+  it("Checks locale setting is valid", () => {
+    assert.equal(_isValidLocale("en"), true);
+    assert.equal(_isValidLocale("en-GB"), true);
+    assert.equal(_isValidLocale("zh-Hans-CN"), true);
+    assert.equal(_isValidLocale("en_GB"), false);
+    assert.equal(_isValidLocale(""), false);
+  });
+
+  it("Throws error if locale setting is invalid", async () => {
+    await assert.rejects(
+      getIndiekitConfig({ config: { application: { locale: "en_GB" } } }),
+      { message: /Invalid locale setting: "en_GB"/ },
+    );
   });
 
   it("Checks time zone setting is valid", () => {

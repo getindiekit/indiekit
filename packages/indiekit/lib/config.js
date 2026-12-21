@@ -44,6 +44,19 @@ export const _withoutUndefined = (value) =>
     : value;
 
 /**
+ * Check locale setting is a single, valid language tag
+ * @param {string} locale - Locale setting
+ * @returns {boolean} Locale setting is valid
+ */
+export const _isValidLocale = (locale) => {
+  try {
+    return Intl.getCanonicalLocales(locale).length === 1;
+  } catch {
+    return false;
+  }
+};
+
+/**
  * Check time zone setting is `client`, `server` or a valid IANA time zone
  * @param {string} timeZone - Time zone setting
  * @returns {boolean} Time zone setting is valid
@@ -72,8 +85,14 @@ export async function getIndiekitConfig(options) {
   const { config, configFilePath } = options;
   const userConfig = config || (await _getUserConfig(configFilePath));
   const mergedConfig = deepmerge(defaultConfig, _withoutUndefined(userConfig));
+  const { locale, timeZone } = mergedConfig.application;
 
-  const { timeZone } = mergedConfig.application;
+  if (locale !== undefined && !_isValidLocale(locale)) {
+    throw new Error(
+      `Invalid locale setting: ${JSON.stringify(locale)}. Use a language tag, for example "en-GB".`,
+    );
+  }
+
   if (!_isValidTimeZone(timeZone)) {
     throw new Error(
       `Invalid time zone setting: ${JSON.stringify(timeZone)}. Use "client", "server" or an IANA time zone name, for example "Europe/London".`,

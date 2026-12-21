@@ -1,4 +1,4 @@
 <dl class="prose--caption">
   <dt class="-!-visually-hidden">{{ __("posts.form.published.label") }}</dt>
-  <dd><time datetime="{{ property }}">{{ property | date("PPPppp") }}</time></dd>
+  <dd><time datetime="{{ property }}">{{ property | date({ dateStyle: "long", timeStyle: "long" }) }}</time></dd>
 </dl>
