@@ -21,6 +21,19 @@ export const getCanonicalUrl = (string, baseUrl) => {
 };
 
 /**
+ * Check if a redirect stays on this site
+ *
+ * Allows the characters a path may contain, and rejects a second leading slash
+ * (or a backslash, which browsers normalise to one): either makes a
+ * protocol-relative URL that leaves the site.
+ * @param {unknown} [redirect] - Redirect, i.e. /posts/12345
+ * @returns {boolean} Redirect is a local path
+ */
+export const isValidRedirect = (redirect) =>
+  typeof redirect === "string" &&
+  /^\/(?![/\\])[\w&/=?.\-~:%+@#]*$/.test(redirect);
+
+/**
  * Check if parsed URL string has given origin
  * @param {string} string - URL, i.e. https://website.example:80/path
  * @param {string} origin - Origin, i.e. https://website.example:80
