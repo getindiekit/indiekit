@@ -61,4 +61,24 @@ describe("indiekit server", async () => {
 
     assert.equal(typeof address === "object" && address?.port, 1234);
   });
+
+  it("Returns a server bound to a port given by the operating system", async () => {
+    mock.method(console, "info", () => {});
+    publication.me = "https://website.example";
+    const result = await indiekit.server({ port: 0 });
+
+    if (!result.listening) {
+      await once(result, "listening");
+    }
+
+    const address = result.address();
+    result.close();
+
+    assert.ok(typeof address === "object" && address);
+
+    // Port 0 asks the operating system for a port, so the one bound is neither
+    // zero nor the port configured for the application
+    assert.ok(address.port > 0);
+    assert.notEqual(String(address.port), String(application.port));
+  });
 });
