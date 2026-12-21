@@ -2,7 +2,6 @@ import { mock } from "node:test";
 
 import { Indiekit } from "@indiekit/indiekit";
 import { testConfig } from "@indiekit-test/config";
-import getPort from "get-port";
 
 /**
  * Start a test server
@@ -15,8 +14,11 @@ export const testServer = async (options) => {
 
   const config = await testConfig(options);
   const indiekit = await Indiekit.initialize({ config });
-  const port = await getPort();
-  const server = await indiekit.server({ port });
+
+  // Test files run in their own processes, so each asks the operating system
+  // for a port rather than looking for one that is free and binding it a tick
+  // later, by when another file may have taken it
+  const server = await indiekit.server({ port: 0 });
 
   return server;
 };
