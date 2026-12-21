@@ -90,7 +90,6 @@ export const postsController = async (request, response, next) => {
 
         item.id = uid;
         item.icon = item["post-type"];
-        item.locale = application.locale;
         item.photo = getPhotoUrl(publication, item);
         item.description = {
           text:

@@ -39,7 +39,6 @@ export const filesController = async (request, response, next) => {
       files = mediaResponse.items.map((item) => {
         item.id = item.uid;
         item.icon = item["media-type"];
-        item.locale = application.locale;
         // Only a photo can be shown as a thumbnail
         if (item["media-type"] === "photo") {
           item.photo = { url: item.url };

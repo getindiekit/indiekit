@@ -35,7 +35,7 @@
       <a href="{{ opts.permalink }}" rel="bookmark">
       {% endif %}
       <time datetime="{{ opts.published }}">
-        {{ opts.published | date("PPp", { locale: opts.locale, timeZone: application.timeZone }) }}
+        {{ opts.published | date("PPp") }}
       </time>
       {% if opts.permalink and not opts.url %}
       </a>
