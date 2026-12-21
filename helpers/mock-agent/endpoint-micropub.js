@@ -1,12 +1,11 @@
 import { getFixture } from "@indiekit-test/fixtures";
-import { testToken } from "@indiekit-test/token";
 import { MockAgent } from "@indiekit-test/undici";
 
 /**
- * @returns {Promise<InstanceType<typeof MockAgent>>} Undici MockAgent
+ * @returns {InstanceType<typeof MockAgent>} Undici MockAgent
  * @see {@link https://undici.nodejs.org/#/docs/api/MockAgent}
  */
-export async function mockClient() {
+export function mockClient() {
   const agent = new MockAgent();
   agent.disableNetConnect();
   agent.enableNetConnect(/(?:127\.0\.0\.1:\d{5})/);
@@ -23,7 +22,10 @@ export async function mockClient() {
         path: "/",
         method: "POST",
         headers: {
-          authorization: `Bearer ${await testToken()}`,
+          // Any signed token. An access token embeds the second it was
+          // issued in, so matching one exactly leaves this interceptor
+          // unmatched whenever the test signs its token a second later.
+          authorization: /^Bearer eyJ/,
         },
       })
       .reply(
