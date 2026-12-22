@@ -4,7 +4,6 @@ import { describe, it } from "node:test";
 
 import { getFixture } from "@indiekit-test/fixtures";
 import { testPublication } from "@indiekit-test/publication";
-import { isValid, parseISO } from "date-fns";
 
 import { getFileProperties, getMediaType } from "../../lib/file.js";
 
@@ -47,7 +46,11 @@ describe("endpoint-media/lib/file", () => {
     assert.equal(result.ext, "jpg");
     assert.equal(result.filename, "photo-1.jpg");
     assert.equal(result.md5, "be7d321488de26f2eb38834af7162164");
-    assert.equal(isValid(parseISO(result.published)), true);
+    assert.ok(!Number.isNaN(Date.parse(result.published)));
+    assert.match(
+      result.published,
+      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/,
+    );
   });
 
   it("Derives file name using publication’s slug separator", async () => {
