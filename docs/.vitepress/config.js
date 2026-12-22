@@ -1,7 +1,5 @@
-import markdownAnchor from "markdown-it-anchor";
-import markdownDefList from "markdown-it-deflist";
-import markdownFootnote from "markdown-it-footnote";
-import markdownTaskLists from "markdown-it-task-lists";
+import { headerLink } from "@mdit/plugin-anchor";
+import { dl } from "@mdit/plugin-dl";
 
 import _package from "../../packages/indiekit/package.json" with { type: "json" };
 
@@ -274,20 +272,20 @@ export default {
   markdown: {
     anchor: {
       level: [1, 2, 3],
-      permalink: markdownAnchor.permalink.headerLink({
+      permalink: headerLink({
         class: "heading-anchor",
         safariReaderFix: true,
       }),
     },
     config: (md) => {
-      md.use(markdownDefList);
-      md.use(markdownFootnote);
-      md.use(markdownTaskLists);
+      md.use(dl);
     },
     container: {
+      importantLabel: "Important",
+      infoLabel: "Information",
+      noteLabel: "Note",
       tipLabel: "Tip",
       warningLabel: "Warning",
-      infoLabel: "Information",
     },
     linkify: false,
   },

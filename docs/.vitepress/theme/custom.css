@@ -26,6 +26,9 @@
 .vp-doc {
   font-size: 1.125em;
   font-weight: 425;
+}
+
+.vp-doc p {
   line-height: 1.6;
 }
 
@@ -38,11 +41,6 @@
   background: none;
   font-size: inherit;
   padding: 0;
-}
-
-.vp-doc h4 {
-  font-size: inherit;
-  margin-top: 24px;
 }
 
 /* Definition lists */
@@ -59,15 +57,6 @@
 .vp-doc dt {
   font-weight: 500;
   margin-top: 16px;
-}
-
-/* Markdown footnotes */
-.vp-doc .footnote-ref {
-  line-height: 0;
-}
-
-.vp-doc .footnotes-sep {
-  margin: 48px 0 16px;
 }
 
 /* Markdown heading anchors */
@@ -89,8 +78,7 @@
 }
 
 /* Markdown task list */
-.vp-doc .contains-task-list {
-  list-style: none;
+.vp-doc .task-list-container {
   padding-left: 0;
 }
 
@@ -108,7 +96,7 @@
   left: 0;
   margin: 0;
   position: absolute;
-  top: 2px;
+  top: 4px;
   width: 20px;
 }
 
@@ -136,7 +124,7 @@
 .vp-doc .icon {
   float: right;
   height: 96px;
-  margin-left: 24px;
+  margin: 4px 0 0 24px;
   width: 96px;
 }
 
@@ -147,5 +135,5 @@
 
 .vp-doc .sponsor img {
   float: left;
-  margin-right: 8px;
+  margin: 4px 8px 0 0;
 }

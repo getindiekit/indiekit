@@ -8,10 +8,8 @@
     "preview": "vitepress preview"
   },
   "devDependencies": {
-    "vitepress": "^1.6.4",
-    "markdown-it-anchor": "^10.1.0",
-    "markdown-it-deflist": "^4.0.0",
-    "markdown-it-footnote": "^4.0.0",
-    "markdown-it-task-lists": "^2.1.1"
+    "@mdit/plugin-anchor": "^2.4.1",
+    "@mdit/plugin-dl": "^1.2.0",
+    "vitepress": "^2.0.0-alpha.21"
   }
 }
