@@ -108,6 +108,30 @@ describe("indiekit", async () => {
     assert.equal(indiekit.collections.get("never-declared"), undefined);
   });
 
+  it("Resolves a collection a plug-in declared before the database connected", async () => {
+    const config = await testConfig({ application: { mongodbUrl: mongoUri } });
+    const ordered = await Indiekit.initialize({ config });
+
+    // The order `server()` uses after this change: plug-ins first, so every
+    // `addCollection` in an `init()` runs with no database to resolve from
+    await ordered.installPlugins();
+    await ordered.connectMongodbClient();
+
+    try {
+      const posts = ordered.collections.get("posts");
+
+      assert.ok(
+        posts,
+        "a collection declared before the database must still resolve",
+      );
+      assert.equal(posts.collectionName, "posts");
+    } finally {
+      // Close even if an assertion throws: an open client keeps the event loop
+      // alive, turning a failed assertion into a hung test run
+      ordered.closeMongodbClient();
+    }
+  });
+
   it("Adds endpoint", () => {
     const TestEndpoint = class {
       name = "Test endpoint";
