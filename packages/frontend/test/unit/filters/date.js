@@ -53,7 +53,8 @@ describe("frontend/lib/filters/date", () => {
       "Sunday, 31 March 2024",
     );
     assert.equal(date(value, { ...options, timeStyle: "short" }), "19:00");
-    assert.equal(date(value, options), "31/03/2024");
+    assert.equal(date(value, options), "31/03/2024, 19:00:00");
+    assert.equal(date("2024-03-31", options), "31/03/2024");
   });
 
   it("Ignores other Intl.DateTimeFormat options", () => {
@@ -64,11 +65,11 @@ describe("frontend/lib/filters/date", () => {
         locale: "en-GB",
         timeZone: "UTC",
       }),
-      "31/03/2024",
+      "31/03/2024, 19:00:00",
     );
   });
 
-  it("Formats date as written in client time zone", () => {
+  it("Formats date in its own UTC offset with client time zone", () => {
     assert.equal(
       date("2024-03-31T19:00:00.000+05:30", {
         timeStyle: "short",
@@ -83,7 +84,15 @@ describe("frontend/lib/filters/date", () => {
         locale: "en-GB",
         timeZone: "client",
       }),
-      "19:00:00",
+      "19:00:00 UTC",
+    );
+    assert.equal(
+      date("2024-03-31T19:00:00.000+05:30", {
+        timeStyle: "long",
+        locale: "en-GB",
+        timeZone: "client",
+      }),
+      "19:00:00 GMT+5:30",
     );
   });
 
