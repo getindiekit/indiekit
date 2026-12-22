@@ -1,4 +1,5 @@
 import { IndiekitError } from "@indiekit/error";
+import { normaliseUrl } from "@indiekit/util";
 
 import { formEncodedToJf2, mf2ToJf2 } from "../jf2.js";
 import { uploadMedia } from "../media.js";
@@ -16,7 +17,7 @@ import { checkScope } from "../scope.js";
 export const actionController = async (request, response, next) => {
   const { app, body, files, query, session } = request;
   const action = query.action || body?.action || "create";
-  const url = query.url || body?.url;
+  const url = normaliseUrl(query.url || body?.url);
   const { application, publication } = app.locals;
 
   try {

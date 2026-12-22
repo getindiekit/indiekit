@@ -1,5 +1,5 @@
 import { IndiekitError } from "@indiekit/error";
-import { getCursor } from "@indiekit/util";
+import { getCursor, normaliseUrl } from "@indiekit/util";
 
 import { getConfig, queryConfig } from "../config.js";
 import { getMf2Properties, jf2ToMf2 } from "../mf2.js";
@@ -36,6 +36,7 @@ export const queryController = async (request, response, next) => {
     const offset = Number(request.query.offset) || 0;
     let { after, before, category, filter, properties, q, uid, url } =
       request.query;
+    url = normaliseUrl(url);
 
     if (!q) {
       throw IndiekitError.badRequest(

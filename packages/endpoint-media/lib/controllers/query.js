@@ -1,5 +1,5 @@
 import { IndiekitError } from "@indiekit/error";
-import { getCursor } from "@indiekit/util";
+import { getCursor, normaliseUrl } from "@indiekit/util";
 
 import { getMediaProperties } from "../utils.js";
 
@@ -26,13 +26,15 @@ export const queryController = async (request, response, next) => {
 
   try {
     const limit = Number(request.query.limit) || 0;
-    const { after, before, q, uid, url } = request.query;
+    const { after, before, q, uid } = request.query;
 
     if (!q) {
       throw IndiekitError.badRequest(
         response.locals.__("BadRequestError.missingParameter", "q"),
       );
     }
+
+    const url = normaliseUrl(request.query.url);
 
     switch (q) {
       case "source": {
