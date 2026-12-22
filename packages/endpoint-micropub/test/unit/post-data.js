@@ -267,6 +267,34 @@ describe("endpoint-micropub/lib/post-data", async () => {
     assert.equal(deleted.properties.uid, created.properties.uid);
   });
 
+  it("Deletes and undeletes post at its stored path", async () => {
+    const created = await postData.create(application, publication, {
+      ...structuredClone(properties),
+      "mp-slug": "delete-path",
+    });
+
+    // A path template that would render differently from when post was created
+    publication.postTypes.note.post = {
+      path: "src/content/{channel}/{slug}.md",
+      url: "notes/{slug}/",
+    };
+
+    const deleted = await postData.delete(
+      application,
+      publication,
+      created.properties.url,
+    );
+    const undeleted = await postData.undelete(
+      application,
+      publication,
+      created.properties.url,
+    );
+
+    assert.equal(created.path, "src/content/notes/delete-path.md");
+    assert.equal(deleted.path, created.path);
+    assert.equal(undeleted.path, created.path);
+  });
+
   it("Keeps uid when a client tries to replace it via update", async () => {
     const created = await postData.create(application, publication, {
       ...structuredClone(properties),
