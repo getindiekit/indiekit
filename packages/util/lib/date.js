@@ -113,23 +113,43 @@ export const getDayRange = (dateString, timeZone) => {
  * @param {string} dateString - Date, i.e. 2023-08-28T12:30+01:00
  * @param {string} [locale] - Locale for month names. Defaults to `en`.
  * @param {string} [timeZone] - Time zone setting
+ * @param {string} [separator] - Separator for words in month names
  * @returns {Record<string, string>} Values for date tokens
  * @throws {RangeError} If date is invalid
  */
-export const getDateTokenValues = (dateString, locale = "en", timeZone) => {
+export const getDateTokenValues = (
+  dateString,
+  locale = "en",
+  timeZone,
+  separator = "-",
+) => {
   const zone = getTimeZone(timeZone, dateString);
   const date = toZonedDateTime(dateString, zone);
   const week = /** @type {number} */ (date.weekOfYear);
   const epochDays = date.toPlainDate().since("1970-01-01").days;
   const hour12 = date.hour % 12 || 12;
 
+  /**
+   * Get month name for use in a path
+   * Month names are written for prose, so remove dots and replace spaces,
+   * which are awkward in paths, i.e. `janv.` becomes `janv`
+   * @param {"short"|"long"} month - Month name style
+   * @returns {string} Month name
+   */
+  const getMonthName = (month) =>
+    date
+      .toLocaleString(locale, { month })
+      .replaceAll(".", "")
+      .split(/\s+/)
+      .join(separator);
+
   return {
     y: String(date.year), // Calendar year, i.e. 2020
     yyyy: pad(date.year, 4), // Calendar year (zero-padded), i.e. 2020
     M: String(date.month), // Month number, i.e. 9
     MM: pad(date.month, 2), // Month number (zero-padded), i.e. 09
-    MMM: date.toLocaleString(locale, { month: "short" }), // i.e. Sep
-    MMMM: date.toLocaleString(locale, { month: "long" }), // i.e. September
+    MMM: getMonthName("short"), // i.e. Sep
+    MMMM: getMonthName("long"), // i.e. September
     w: String(week), // ISO week number, i.e. 1
     ww: pad(week, 2), // ISO week number (zero-padded), i.e. 01
     D: String(date.dayOfYear), // Day of the year, i.e. 1

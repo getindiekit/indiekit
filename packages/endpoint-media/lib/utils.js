@@ -22,13 +22,25 @@ export const getMediaProperties = (mediaData) => {
  * @param {string} path - URI template path
  * @param {Jf2Properties} properties - Media properties
  * @param {IndiekitApplication} application - Application configuration
+ * @param {IndiekitPublication} publication - Publication configuration
  * @returns {Promise<string>} Path
  */
-export const renderPath = async (path, properties, application) => {
+export const renderPath = async (
+  path,
+  properties,
+  application,
+  publication,
+) => {
   const { locale, timeZone } = application;
+  const { slugSeparator } = publication;
 
   // Add date tokens
-  const tokens = getDateTokenValues(properties.published, locale, timeZone);
+  const tokens = getDateTokenValues(
+    properties.published,
+    locale,
+    timeZone,
+    slugSeparator,
+  );
 
   // Add count of media type for the day (only if used, as queries database)
   if (path.includes("{n}")) {

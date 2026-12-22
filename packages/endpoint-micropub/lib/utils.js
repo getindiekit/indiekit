@@ -82,7 +82,12 @@ export const renderPath = async (
   const { slugSeparator } = publication;
 
   // Add date tokens
-  const tokens = getDateTokenValues(properties.published, locale, timeZone);
+  const tokens = getDateTokenValues(
+    properties.published,
+    locale,
+    timeZone,
+    slugSeparator,
+  );
 
   // Add count of post type for the day (only if used, as queries database)
   if (path.includes("{n}")) {
