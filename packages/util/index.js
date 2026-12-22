@@ -7,6 +7,7 @@ export {
   isDate,
 } from "./lib/date.js";
 export { getSecret } from "./lib/environment.js";
+export { pad } from "./lib/number.js";
 export { sanitise } from "./lib/object.js";
 export { ISO_6709_RE } from "./lib/regex.js";
 export {

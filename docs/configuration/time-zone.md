@@ -19,6 +19,8 @@ You can provide one of the following values for `application.timeZone`:
 
 > The default value for `application.timeZone` is `UTC`.
 
+Dates and times sent without a UTC offset, for example `2020-01-02T12:00:00`, are read as UTC. Dates without a time, for example `2020-01-02`, are read as the start of that day in the configured time zone.
+
 So for example, assuming the current local time is `2020-09-23T19:00:00+01:00 Europe/London`, given the following values sent by the client for `published`, the date Indiekit saves would be as follows:
 
 |                            | `client`                  | `server`                      | `Asia/Taipei`                 | `UTC`                    |
