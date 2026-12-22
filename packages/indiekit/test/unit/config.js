@@ -51,6 +51,27 @@ describe("indiekit/lib/config", () => {
     );
   });
 
+  it("Uses application’s locale for publication if not set", async () => {
+    const fallback = await getIndiekitConfig({
+      config: { application: { locale: "de" } },
+    });
+    const given = await getIndiekitConfig({
+      config: { application: { locale: "de" }, publication: { locale: "fr" } },
+    });
+    const neither = await getIndiekitConfig({ config: {} });
+
+    assert.equal(fallback.publication.locale, "de");
+    assert.equal(given.publication.locale, "fr");
+    assert.equal(neither.publication.locale, "en");
+  });
+
+  it("Throws error if publication locale setting is invalid", async () => {
+    await assert.rejects(
+      getIndiekitConfig({ config: { publication: { locale: "fr_FR" } } }),
+      { message: /Invalid publication locale setting: "fr_FR"/ },
+    );
+  });
+
   it("Checks time zone setting is valid", () => {
     assert.equal(_isValidTimeZone("client"), true);
     assert.equal(_isValidTimeZone("server"), true);

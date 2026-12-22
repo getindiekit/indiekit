@@ -78,8 +78,8 @@ export const renderPath = async (
   application,
   publication,
 ) => {
-  const { locale, timeZone } = application;
-  const { slugSeparator } = publication;
+  const { timeZone } = application;
+  const { locale, slugSeparator } = publication;
 
   // Add date tokens
   const tokens = getDateTokenValues(

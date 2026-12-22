@@ -144,4 +144,15 @@ describe("endpoint-media/lib/utils", () => {
       true,
     );
   });
+
+  it("Renders month names in publication’s locale", async () => {
+    const result = await renderPath(
+      "{MMMM}",
+      { published: "2026-01-15T12:00:00Z", slug: "foo" },
+      testApplication({ locale: "de" }),
+      testPublication({ locale: "fr" }),
+    );
+
+    assert.equal(result, "janvier");
+  });
 });

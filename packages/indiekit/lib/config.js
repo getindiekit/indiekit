@@ -93,6 +93,14 @@ export async function getIndiekitConfig(options) {
     );
   }
 
+  // Publication’s locale defaults to the application’s, then English
+  mergedConfig.publication.locale ??= locale ?? "en";
+  if (!_isValidLocale(mergedConfig.publication.locale)) {
+    throw new Error(
+      `Invalid publication locale setting: ${JSON.stringify(mergedConfig.publication.locale)}. Use a language tag, for example "en-GB".`,
+    );
+  }
+
   if (!_isValidTimeZone(timeZone)) {
     throw new Error(
       `Invalid time zone setting: ${JSON.stringify(timeZone)}. Use "client", "server" or an IANA time zone name, for example "Europe/London".`,

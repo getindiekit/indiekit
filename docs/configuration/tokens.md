@@ -32,8 +32,8 @@ Tokens are available for a number of file properties, with many allowing you to 
 | `yyyy` | Calendar year (zero-padded), for example `2020` |
 | `M` | Month number, for example `9` |
 | `MM` | Month number (zero-padded), for example `09` |
-| `MMM` | Month name (abbreviated), in [`application.locale`](application.md#locale) (English if not set), for example `Sep` |
-| `MMMM` | Month name (wide), in [`application.locale`](application.md#locale) (English if not set), for example `September` |
+| `MMM` | Month name (abbreviated), in [`publication.locale`](publication.md#locale), for example `Sep` |
+| `MMMM` | Month name (wide), in [`publication.locale`](publication.md#locale), for example `September` |
 | `w` | [ISO 8601 week number][iso-week], for example `1` |
 | `ww` | [ISO 8601 week number][iso-week] (zero-padded), for example `01` |
 | `D` | Day of the year, for example `1` |

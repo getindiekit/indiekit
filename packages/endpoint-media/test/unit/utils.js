@@ -83,4 +83,15 @@ describe("endpoint-media/lib/util", () => {
 
     assert.equal(result, "2020/be7d321488de26f2eb38834af7162164");
   });
+
+  it("Renders month names in publication’s locale", async () => {
+    const result = await renderPath(
+      "{MMMM}",
+      { ...properties, published: "2026-01-15T12:00:00Z" },
+      testApplication({ locale: "de" }),
+      testPublication({ locale: "fr" }),
+    );
+
+    assert.equal(result, "janvier");
+  });
 });

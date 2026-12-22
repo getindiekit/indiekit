@@ -31,7 +31,8 @@ export const defaultConfig = {
   publication: {
     categories: [],
     channels: {},
-    locale: "en",
+    // Set from `application.locale`, or `"en"`, when configuration loads
+    locale: /** @type {string|undefined} */ (undefined),
     me: undefined,
     postTemplate: undefined,
     postTypes: {},
