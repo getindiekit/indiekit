@@ -275,8 +275,8 @@ export const Indiekit = class {
    * @returns {Promise<Server>} HTTP server
    */
   async server(options = {}) {
-    await this.connectMongodbClient();
     await this.installPlugins();
+    await this.connectMongodbClient();
 
     // Posts and media created before `properties.uid` existed have no
     // identifier to look them up by. Backfill before serving: a half-migrated
