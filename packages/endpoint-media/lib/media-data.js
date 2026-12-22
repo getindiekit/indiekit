@@ -47,11 +47,13 @@ export const mediaData = {
       typeConfig.media.path,
       properties,
       application,
+      publication,
     );
     const url = await renderPath(
       typeConfig.media.url || typeConfig.media.path,
       properties,
       application,
+      publication,
     );
     properties.url = getCanonicalUrl(url, me);
 

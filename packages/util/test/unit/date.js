@@ -22,6 +22,18 @@ describe("util/lib/date", () => {
     assert.equal(getDateTokenValues(date, "zh-Hans-CN", "UTC").MMMM, "一月");
   });
 
+  it("Gets month names for date tokens without dots or spaces", () => {
+    const date = "2026-01-15T12:00:00Z";
+    const french = getDateTokenValues(date, "fr", "UTC");
+    const mongolian = getDateTokenValues(date, "mn", "UTC", "_");
+
+    assert.equal(french.MMM, "janv");
+    assert.equal(french.MMMM, "janvier");
+    assert.equal(mongolian.MMM, "1-р_сар");
+    assert.equal(getDateTokenValues(date, "de", "UTC").MMMM, "Januar");
+    assert.equal(getDateTokenValues(date, "zh-Hans-CN", "UTC").MMMM, "一月");
+  });
+
   it("Gets NewBase60 days since 1970 in time zone", () => {
     const date = "2026-02-14T23:30:00Z";
 
