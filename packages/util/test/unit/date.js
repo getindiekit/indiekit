@@ -1,8 +1,6 @@
 import { strict as assert } from "node:assert";
 import { describe, it } from "node:test";
 
-import { isValid, parseISO } from "date-fns";
-
 import {
   formatDate,
   formatZonedToLocalDate,
@@ -67,7 +65,7 @@ describe("util/lib/date", () => {
   it("Creates UTC datetime from `client`", () => {
     const result = getDate("client");
 
-    assert.equal(isValid(parseISO(result)), true);
+    assert.ok(!Number.isNaN(Date.parse(result)));
     assert.match(result, /\d{4}-[01]\d-[0-3]\dT[0-2](?:\d:[0-5]){2}\d\.\d+Z$/);
   });
 
@@ -98,7 +96,7 @@ describe("util/lib/date", () => {
   it("Creates server offset datetime from `server`", () => {
     const result = getDate("server");
 
-    assert.equal(isValid(parseISO(result)), true);
+    assert.ok(!Number.isNaN(Date.parse(result)));
     assert.match(
       result,
       /\d{4}-[01]\d-[0-3]\dT[0-2](?:\d:[0-5]){2}\d\.\d+Z|\+01:00$/,
@@ -132,7 +130,7 @@ describe("util/lib/date", () => {
   it("Creates +08:00 offset datetime from `Asia/Taipei`", () => {
     const result = getDate("Asia/Taipei");
 
-    assert.equal(isValid(parseISO(result)), true);
+    assert.ok(!Number.isNaN(Date.parse(result)));
     assert.match(
       result,
       /\d{4}-[01]\d-[0-3]\dT[0-2](?:\d:[0-5]){2}\d\.\d+\+08:00$/,
@@ -166,7 +164,7 @@ describe("util/lib/date", () => {
   it("Creates Z offset datetime from `UTC`", () => {
     const result = getDate("UTC");
 
-    assert.equal(isValid(parseISO(result)), true);
+    assert.ok(!Number.isNaN(Date.parse(result)));
     assert.match(result, /\d{4}-[01]\d-[0-3]\dT[0-2](?:\d:[0-5]){2}\d\.\d+Z$/);
   });
 
