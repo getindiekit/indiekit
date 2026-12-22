@@ -296,11 +296,6 @@ export default {
     hostname: "https://getindiekit.com",
   },
   themeConfig: {
-    algolia: {
-      appId: "ASMV5WWEJ4",
-      apiKey: "a7ee0109aafc4a9f22cae2bd4538652d",
-      indexName: "getindiekit",
-    },
     editLink: {
       pattern: "https://github.com/getindiekit/indiekit/edit/main/docs/:path",
       text: "Edit this page on GitHub",
@@ -341,6 +336,14 @@ export default {
         link: "https://u24.gov.ua",
       },
     ],
+    search: {
+      provider: "algolia",
+      options: {
+        appId: "ASMV5WWEJ4",
+        apiKey: "a7ee0109aafc4a9f22cae2bd4538652d",
+        indexName: "getindiekit",
+      },
+    },
     sidebar: {
       "/": sidebar,
       "/api/": sidebarApi,
