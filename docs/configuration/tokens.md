@@ -32,10 +32,10 @@ Tokens are available for a number of file properties, with many allowing you to 
 | `yyyy` | Calendar year (zero-padded), for example `2020` |
 | `M` | Month number, for example `9` |
 | `MM` | Month number (zero-padded), for example `09` |
-| `MMM` | Month name (abbreviated), for example `Sep` |
-| `MMMM` | Month name (wide), for example `September` |
-| `w` | Week number, for example `1` |
-| `ww` | Week number (zero-padded), for example `01` |
+| `MMM` | Month name (abbreviated), in [`application.locale`](application.md#locale) (English if not set), for example `Sep` |
+| `MMMM` | Month name (wide), in [`application.locale`](application.md#locale) (English if not set), for example `September` |
+| `w` | [ISO 8601 week number][iso-week], for example `1` |
+| `ww` | [ISO 8601 week number][iso-week] (zero-padded), for example `01` |
 | `D` | Day of the year, for example `1` |
 | `DDD` | Day of the year (zero-padded), for example `001` |
 | `D60` | Day of the year (sexageismal), for example `57h` |
@@ -71,3 +71,5 @@ The following tokens are only available for media files:
 | `ext` | File extension of uploaded file, for example `jpg` |
 | `filename` | Slugified name of uploaded file, for example `flower_1.jpg` for a file with the original name `Flower 1.jpg`. |
 | `md5` | MD5 checksum of the uploaded file, for example `be7d321488de26f2eb38834af7162164` |
+
+[iso-week]: https://en.wikipedia.org/wiki/ISO_week_date

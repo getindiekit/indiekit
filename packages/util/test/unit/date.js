@@ -2,7 +2,6 @@ import { strict as assert } from "node:assert";
 import { describe, it } from "node:test";
 
 import {
-  formatDate,
   formatLocalToZonedDate,
   getDate,
   getDateTokenValues,
@@ -12,27 +11,15 @@ import {
 } from "../../lib/date.js";
 
 describe("util/lib/date", () => {
-  it("Formats a date", () => {
-    assert.equal(formatDate("2019-11-30", "dd MMMM yyyy"), "30 November 2019");
-    assert.equal(
-      formatDate("2019-11-30", "PPP", { locale: "en-GB" }),
-      "30 November 2019",
-    );
-    assert.equal(
-      formatDate("2019-11-30", "PPP", { locale: "en-US" }),
-      "November 30th, 2019",
-    );
-    assert.equal(
-      formatDate("2019-11-30", "PPP", { locale: "pt-BR" }),
-      "30 de novembro de 2019",
-    );
-  });
+  it("Gets values for date tokens using ISO weeks and locale’s month names", () => {
+    // Sunday, which ISO 8601 counts in the last week of the previous year
+    const date = "2023-01-01T12:00:00Z";
 
-  it("Formats the date right now", () => {
-    const now = Math.round(Date.now() / 1_000_000);
-    const result = Math.round(Number(formatDate("now", "t")) / 1000);
-
-    assert.equal(result, now);
+    assert.equal(getDateTokenValues(date, "en-US", "UTC").w, "52");
+    assert.equal(getDateTokenValues(date, "en-GB", "UTC").ww, "52");
+    assert.equal(getDateTokenValues(date, undefined, "UTC").MMM, "Jan");
+    assert.equal(getDateTokenValues(date, "pt-BR", "UTC").MMMM, "janeiro");
+    assert.equal(getDateTokenValues(date, "zh-Hans-CN", "UTC").MMMM, "一月");
   });
 
   it("Formats local date to zoned date", () => {
