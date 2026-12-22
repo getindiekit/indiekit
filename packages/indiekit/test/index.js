@@ -68,6 +68,46 @@ describe("indiekit", async () => {
     assert.equal(result.includes(`Collection ‘test’ already added`), true);
   });
 
+  it("Records a collection declared before a database is connected", async () => {
+    const config = await testConfig();
+    const offline = await Indiekit.initialize({ config });
+
+    offline.addCollection("deferred", [{ key: { a: 1 } }]);
+
+    // Declared, so `has` answers for it, but there is nothing to resolve yet
+    assert.equal(offline.collections.has("deferred"), true);
+    assert.equal(offline.collections.get("deferred"), undefined);
+    assert.deepEqual(offline.collectionIndexes.get("deferred"), [
+      { key: { a: 1 } },
+    ]);
+
+    // A declaration with nothing behind it is skipped, not indexed
+    await assert.doesNotReject(() => offline.createIndexes());
+  });
+
+  it("Resolves a declared collection once a database is connected", async () => {
+    indiekit.addCollection("resolved-later");
+
+    const collection = indiekit.collections.get("resolved-later");
+
+    assert.ok(collection);
+    assert.equal(collection.collectionName, "resolved-later");
+  });
+
+  it("Resolves a collection once, returning the same one each time", async () => {
+    indiekit.addCollection("resolved-once");
+
+    assert.equal(
+      indiekit.collections.get("resolved-once"),
+      indiekit.collections.get("resolved-once"),
+    );
+  });
+
+  it("Has nothing for a name no plug-in declared", async () => {
+    assert.equal(indiekit.collections.has("never-declared"), false);
+    assert.equal(indiekit.collections.get("never-declared"), undefined);
+  });
+
   it("Adds endpoint", () => {
     const TestEndpoint = class {
       name = "Test endpoint";

@@ -8,6 +8,7 @@ import Keyv from "keyv";
 import { expressConfig } from "./config/express.js";
 import { locales } from "./config/locales.js";
 import { getCategories } from "./lib/categories.js";
+import { Collections } from "./lib/collections.js";
 import { getIndiekitConfig } from "./lib/config.js";
 import { getLocaleCatalog } from "./lib/locale-catalog.js";
 import { backfillUids } from "./lib/migrate-uid.js";
@@ -61,8 +62,11 @@ export const Indiekit = class {
     this.applicationUrl = config.application?.url;
     // Path Indiekit is served from, if not the root of a domain
     this.basePath = getBasePath(this.applicationUrl);
-    this.collections = new Map();
     this.collectionIndexes = new Map();
+    this.collections = new Collections(
+      () => this.database,
+      this.collectionIndexes,
+    );
     this.endpoints = new Set();
     this.installedPlugins = new Set();
     this.locale = config.application?.locale;
@@ -83,13 +87,13 @@ export const Indiekit = class {
    *   a `key` plus any `createIndex` options, such as `unique`
    */
   addCollection(name, indexes = []) {
-    if (this.collections.has(name)) {
+    if (this.collectionIndexes.has(name)) {
       console.warn(`Collection ‘${name}’ already added`);
-    } else if (this.database) {
-      this.collections.set(name, this.database.collection(name));
-      this.collectionIndexes.set(name, indexes);
-      debug(`Added database collection: ${name}`);
+      return;
     }
+
+    this.collectionIndexes.set(name, indexes);
+    debug(`Added database collection: ${name}`);
   }
 
   /**
@@ -103,6 +107,13 @@ export const Indiekit = class {
   async createIndexes() {
     for (const [name, indexes] of this.collectionIndexes) {
       const collection = this.collections.get(name);
+
+      // A collection is declared whether or not a database is configured, so
+      // there may be nothing to index. The backfill above guards the same way.
+      if (!collection) {
+        continue;
+      }
+
       for (const { key, ...options } of indexes) {
         await collection.createIndex(key, options);
         debug(`Indexed ${JSON.stringify(key)} on ‘${name}’`);
