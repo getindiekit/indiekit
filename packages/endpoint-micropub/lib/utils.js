@@ -76,10 +76,16 @@ export const renderPath = async (
   // Add day of the year (NewBase60) token
   tokens.D60 = newbase60.DateToSxg(dateObject);
 
-  // Add count of post-type for the day
-  const postsCollection = application?.collections?.get("posts");
-  const count = await postTypeCount.get(postsCollection, properties, timeZone);
-  tokens.n = String((count ?? 0) + 1);
+  // Add count of post type for the day (only if used, as queries database)
+  if (path.includes("{n}")) {
+    const postsCollection = application?.collections?.get("posts");
+    const count = await postTypeCount.get(
+      postsCollection,
+      properties,
+      timeZone,
+    );
+    tokens.n = String((count ?? 0) + 1);
+  }
 
   // Add slug token
   tokens.slug = properties.slug;

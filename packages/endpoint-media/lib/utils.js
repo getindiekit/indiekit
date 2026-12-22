@@ -35,10 +35,16 @@ export const renderPath = async (path, properties, application) => {
   // Add day of the year (NewBase60) token
   tokens.D60 = newbase60.DateToSxg(dateObject);
 
-  // Add count of media type for the day
-  const mediaCollection = application?.collections?.get("media");
-  const count = await mediaTypeCount.get(mediaCollection, properties, timeZone);
-  tokens.n = String((count ?? 0) + 1);
+  // Add count of media type for the day (only if used, as queries database)
+  if (path.includes("{n}")) {
+    const mediaCollection = application?.collections?.get("media");
+    const count = await mediaTypeCount.get(
+      mediaCollection,
+      properties,
+      timeZone,
+    );
+    tokens.n = String((count ?? 0) + 1);
+  }
 
   // Add file extension token
   tokens.ext = properties.ext;

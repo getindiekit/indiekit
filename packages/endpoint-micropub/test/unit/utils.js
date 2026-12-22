@@ -80,6 +80,28 @@ describe("endpoint-media/lib/utils", () => {
     assert.match(result, /foo_bar\/\d{4}\/\d{2}\/foo/);
   });
 
+  it("Doesn’t count posts if path doesn’t use count token", async () => {
+    const collection = {
+      aggregate() {
+        throw new Error("Collection queried");
+      },
+      countDocuments() {
+        throw new Error("Collection queried");
+      },
+    };
+    const application = testApplication({
+      collections: new Map([["posts", collection]]),
+    });
+    const result = await renderPath(
+      "{yyyy}/{slug}",
+      { published: "2020-01-01T12:00:00Z", slug: "foo" },
+      application,
+      testPublication(),
+    );
+
+    assert.equal(result, "2020/foo");
+  });
+
   it("Convert string to array if not already an array", () => {
     assert.deepEqual(toArray(["string"]), ["string"]);
     assert.deepEqual(toArray("string"), ["string"]);

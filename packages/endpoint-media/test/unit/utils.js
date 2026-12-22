@@ -52,4 +52,21 @@ describe("endpoint-media/lib/util", () => {
 
     assert.equal(countToken, "2");
   });
+
+  it("Doesn’t count media if path doesn’t use count token", async () => {
+    const collection = {
+      aggregate() {
+        throw new Error("Collection queried");
+      },
+      countDocuments() {
+        throw new Error("Collection queried");
+      },
+    };
+    const application = testApplication({
+      collections: new Map([["media", collection]]),
+    });
+    const result = await renderPath("{yyyy}/{md5}", properties, application);
+
+    assert.equal(result, "2020/be7d321488de26f2eb38834af7162164");
+  });
 });
