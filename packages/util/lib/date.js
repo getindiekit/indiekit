@@ -1,4 +1,4 @@
-import { pad } from "./number.js";
+import { pad, toNewBase60 } from "./number.js";
 import { Temporal } from "./temporal.js";
 
 /**
@@ -120,6 +120,7 @@ export const getDateTokenValues = (dateString, locale = "en", timeZone) => {
   const zone = getTimeZone(timeZone, dateString);
   const date = toZonedDateTime(dateString, zone);
   const week = /** @type {number} */ (date.weekOfYear);
+  const epochDays = date.toPlainDate().since("1970-01-01").days;
   const hour12 = date.hour % 12 || 12;
 
   return {
@@ -133,6 +134,7 @@ export const getDateTokenValues = (dateString, locale = "en", timeZone) => {
     ww: pad(week, 2), // ISO week number (zero-padded), i.e. 01
     D: String(date.dayOfYear), // Day of the year, i.e. 1
     DDD: pad(date.dayOfYear, 3), // Day of the year (zero-padded), i.e. 001
+    D60: toNewBase60(Math.max(epochDays, 0)), // Days since 1970 (NewBase60)
     d: String(date.day), // Day of the month, i.e. 1
     dd: pad(date.day, 2), // Day of the month (zero-padded), i.e. 01
     h: String(hour12), // Hour (12-hour cycle), i.e. 1

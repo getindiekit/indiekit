@@ -1,5 +1,4 @@
 import { getDateTokenValues, supplant } from "@indiekit/util";
-import newbase60 from "newbase60";
 
 import { mediaTypeCount } from "./media-type-count.js";
 
@@ -26,14 +25,10 @@ export const getMediaProperties = (mediaData) => {
  * @returns {Promise<string>} Path
  */
 export const renderPath = async (path, properties, application) => {
-  const dateObject = new Date(properties.published);
   const { locale, timeZone } = application;
 
   // Add date tokens
   const tokens = getDateTokenValues(properties.published, locale, timeZone);
-
-  // Add day of the year (NewBase60) token
-  tokens.D60 = newbase60.DateToSxg(dateObject);
 
   // Add count of media type for the day (only if used, as queries database)
   if (path.includes("{n}")) {
