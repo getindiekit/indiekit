@@ -7,6 +7,7 @@ import { testPublication } from "@indiekit-test/publication";
 import {
   decodeQueryParameter,
   getPostTemplateProperties,
+  hasPathPropertyChanged,
   relativeMediaPath,
   renderPath,
   toArray,
@@ -105,5 +106,42 @@ describe("endpoint-media/lib/utils", () => {
   it("Convert string to array if not already an array", () => {
     assert.deepEqual(toArray(["string"]), ["string"]);
     assert.deepEqual(toArray("string"), ["string"]);
+  });
+
+  it("Checks if a property used in post paths has changed", () => {
+    const properties = {
+      "post-type": "note",
+      content: "Foo",
+      published: "2020-07-26T20:10:57.062Z",
+      slug: "foo",
+      url: "https://website.example/notes/foo/",
+    };
+
+    assert.equal(
+      hasPathPropertyChanged({ ...properties, content: "Bar" }, properties),
+      false,
+    );
+    assert.equal(
+      hasPathPropertyChanged({ ...properties, slug: "bar" }, properties),
+      true,
+    );
+    assert.equal(
+      hasPathPropertyChanged(
+        { ...properties, published: "2020-07-27T20:10:57.062Z" },
+        properties,
+      ),
+      true,
+    );
+    assert.equal(
+      hasPathPropertyChanged(
+        { ...properties, "post-type": "photo" },
+        properties,
+      ),
+      true,
+    );
+    assert.equal(
+      hasPathPropertyChanged({ ...properties, channel: ["foo"] }, properties),
+      true,
+    );
   });
 });

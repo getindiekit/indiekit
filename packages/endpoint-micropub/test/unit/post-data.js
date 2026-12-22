@@ -119,6 +119,21 @@ describe("endpoint-micropub/lib/post-data", async () => {
     });
   });
 
+  it("Updates post without moving it if no property used in its path changed", async () => {
+    // Path templates that would render differently from when post was created
+    publication.postTypes.note.post = {
+      path: "src/content/notes/{yyyy}/{slug}.md",
+      url: "notes/{yyyy}/{slug}/",
+    };
+
+    const result = await postData.update(application, publication, url, {
+      replace: { content: ["hello sun"] },
+    });
+
+    assert.equal(result?.path, "src/content/notes/foo.md");
+    assert.equal(result?.properties.url, url);
+  });
+
   it("Updates post by deleting entries", async () => {
     const operation = { delete: { category: ["foo"] } };
     const result = await postData.update(
