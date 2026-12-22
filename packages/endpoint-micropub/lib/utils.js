@@ -1,3 +1,5 @@
+import { isDeepStrictEqual } from "node:util";
+
 import { getDateTokenValues, isDate, supplant } from "@indiekit/util";
 import newbase60 from "newbase60";
 
@@ -19,6 +21,17 @@ export const decodeQueryParameter = (value) => {
 
   return decodeURIComponent(isDate(value) ? value : value.replaceAll("+", " "));
 };
+
+/**
+ * Check if a property used to render a post’s path and URL has changed
+ * @param {Jf2Properties} properties - Updated properties
+ * @param {Jf2Properties} oldProperties - Existing properties
+ * @returns {boolean} Property used in path and URL has changed
+ */
+export const hasPathPropertyChanged = (properties, oldProperties) =>
+  ["channel", "post-type", "published", "slug"].some(
+    (key) => !isDeepStrictEqual(properties[key], oldProperties[key]),
+  );
 
 /**
  * Get post template properties

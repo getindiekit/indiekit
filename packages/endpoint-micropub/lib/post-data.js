@@ -8,7 +8,11 @@ import makeDebug from "debug";
 import { getSyndicateToProperty, normaliseProperties } from "./jf2.js";
 import { getPostType } from "./post-type-discovery.js";
 import * as updateMf2 from "./update.js";
-import { getPostTemplateProperties, renderPath } from "./utils.js";
+import {
+  getPostTemplateProperties,
+  hasPathPropertyChanged,
+  renderPath,
+} from "./utils.js";
 
 const debug = makeDebug("indiekit:endpoint-micropub:post-data");
 
@@ -195,20 +199,27 @@ export const postData = {
     const typeConfig = getTypeConfig(postTypes, type);
     properties["post-type"] = type;
 
-    // Post paths
-    const path = await renderPath(
-      typeConfig.post.path,
-      properties,
-      application,
-      publication,
-    );
-    const updatedUrl = await renderPath(
-      typeConfig.post.url || typeConfig.post.path,
-      properties,
-      application,
-      publication,
-    );
-    properties.url = getCanonicalUrl(updatedUrl, me);
+    // Post paths. Only render them again if a property they use has changed,
+    // so that an existing post doesn’t move because of a change to how path
+    // tokens render, or to the number of posts published that day.
+    let path = _originalPath;
+    if (hasPathPropertyChanged(properties, oldProperties)) {
+      path = await renderPath(
+        typeConfig.post.path,
+        properties,
+        application,
+        publication,
+      );
+      const updatedUrl = await renderPath(
+        typeConfig.post.url || typeConfig.post.path,
+        properties,
+        application,
+        publication,
+      );
+      properties.url = getCanonicalUrl(updatedUrl, me);
+    } else {
+      properties.url = oldProperties.url;
+    }
 
     // Return if no changes to template properties detected
     const newProperties = getPostTemplateProperties(properties);
