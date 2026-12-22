@@ -1,7 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
 
 import { getDateTokenValues, isDate, supplant } from "@indiekit/util";
-import newbase60 from "newbase60";
 
 import { postTypeCount } from "./post-type-count.js";
 
@@ -79,15 +78,11 @@ export const renderPath = async (
   application,
   publication,
 ) => {
-  const dateObject = new Date(properties.published);
   const { locale, timeZone } = application;
   const { slugSeparator } = publication;
 
   // Add date tokens
   const tokens = getDateTokenValues(properties.published, locale, timeZone);
-
-  // Add day of the year (NewBase60) token
-  tokens.D60 = newbase60.DateToSxg(dateObject);
 
   // Add count of post type for the day (only if used, as queries database)
   if (path.includes("{n}")) {

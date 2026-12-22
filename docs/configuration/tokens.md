@@ -38,7 +38,7 @@ Tokens are available for a number of file properties, with many allowing you to 
 | `ww` | [ISO 8601 week number][iso-week] (zero-padded), for example `01` |
 | `D` | Day of the year, for example `1` |
 | `DDD` | Day of the year (zero-padded), for example `001` |
-| `D60` | Day of the year (sexageismal), for example `57h` |
+| `D60` | Days since 1 January 1970, in [NewBase60][newbase60], for example `5Yn` (1 September 2024) |
 | `d` | Day of the month, for example `1` |
 | `dd` | Day of the month (zero-padded), for example `01` |
 | `h` | Hour (12-hour-cycle), for example `1` |
@@ -73,3 +73,4 @@ The following tokens are only available for media files:
 | `md5` | MD5 checksum of the uploaded file, for example `be7d321488de26f2eb38834af7162164` |
 
 [iso-week]: https://en.wikipedia.org/wiki/ISO_week_date
+[newbase60]: https://tantek.com/w/NewBase60

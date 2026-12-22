@@ -22,6 +22,14 @@ describe("util/lib/date", () => {
     assert.equal(getDateTokenValues(date, "zh-Hans-CN", "UTC").MMMM, "一月");
   });
 
+  it("Gets NewBase60 days since 1970 in time zone", () => {
+    const date = "2026-02-14T23:30:00Z";
+
+    assert.equal(getDateTokenValues(date, "en", "UTC").D60, "5gd");
+    assert.equal(getDateTokenValues(date, "en", "Asia/Tokyo").D60, "5ge");
+    assert.equal(getDateTokenValues("1970-01-01", "en", "UTC").D60, "0");
+  });
+
   it("Formats local date to zoned date", () => {
     const tz1 = formatLocalToZonedDate("2019-11-30T12:30:00", "Asia/Taipei");
     const tz2 = formatLocalToZonedDate("2019-11-30T12:30:00", "America/Panama");
@@ -193,6 +201,7 @@ describe("util/lib/date", () => {
       ww: "23",
       D: "156",
       DDD: "156",
+      D60: "3np",
       d: "5",
       dd: "05",
       h: "3",
