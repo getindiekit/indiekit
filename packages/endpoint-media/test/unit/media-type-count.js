@@ -128,4 +128,25 @@ describe("endpoint-media/lib/media-type-count", () => {
 
     assert.equal(result, 2);
   });
+
+  it("Doesn’t count media with published dates that can’t be read", async () => {
+    await media.insertOne({
+      properties: {
+        "media-type": "photo",
+        published: "not a date",
+        url: "https://website.example/not-a-date",
+      },
+    });
+
+    const result = await mediaTypeCount.get(
+      media,
+      {
+        published: "2027-01-01T12:00:00Z",
+        "media-type": "photo",
+      },
+      "UTC",
+    );
+
+    assert.equal(result, 0);
+  });
 });

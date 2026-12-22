@@ -38,9 +38,7 @@ describe("endpoint-media/lib/util", () => {
 
   it("Counts media of the same type from the media collection", async () => {
     const mediaCollection = {
-      aggregate: () => ({
-        toArray: async () => [{ properties: { "media-type": "photo" } }],
-      }),
+      countDocuments: async () => 1,
     };
     const application = testApplication({
       collections: new Map([["media", mediaCollection]]),
