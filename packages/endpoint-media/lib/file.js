@@ -42,7 +42,7 @@ const getFileType = async (file) => {
  */
 export const getFileProperties = async (publication, file, timeZone) => {
   const { ext } = await getFileType(file);
-  const published = getPublishedProperty(timeZone);
+  const published = getDate(timeZone);
 
   let basename = path.basename(file.name, path.extname(file.name));
   basename = slugify(basename, { separator: publication.slugSeparator });
@@ -67,15 +67,4 @@ export const getMediaType = async (file) => {
   const type = mime.split("/", 1)[0];
 
   return type === "image" ? "photo" : type;
-};
-
-/**
- * Get published date
- * @param {string} timeZone - Publication time zone
- * @returns {string} ISO 8601 date
- */
-export const getPublishedProperty = (timeZone) => {
-  const dateString = new Date().toISOString();
-  const property = getDate(timeZone, dateString);
-  return property;
 };
