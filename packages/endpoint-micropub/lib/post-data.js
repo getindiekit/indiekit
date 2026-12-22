@@ -255,13 +255,13 @@ export const postData = {
     const { postTypes } = publication;
     const postsCollection = application?.collections?.get("posts");
 
-    // Read properties
-    const { properties } = await postData.read(application, url);
+    // Read path and properties
+    const { path, properties } = await postData.read(application, url);
 
     // Make a copy of existing properties
     const _deletedProperties = structuredClone(properties);
 
-    // Delete all properties, except those required for path creation
+    // Delete all properties, except those that identify the post
     for (const key in _deletedProperties) {
       if (
         !["post-type", "published", "slug", "type", "uid", "url"].includes(key)
@@ -273,19 +273,11 @@ export const postData = {
     // Add deleted date
     properties.deleted = getDate(timeZone);
 
-    // Post type
-    const type = properties["post-type"];
-    const typeConfig = getTypeConfig(postTypes, type);
+    // Check post type is configured
+    getTypeConfig(postTypes, properties["post-type"]);
 
-    // Post paths
-    const path = await renderPath(
-      typeConfig.post.path,
-      properties,
-      application,
-      publication,
-    );
-
-    // Update data in posts collection
+    // Update data in posts collection. Keep the post’s path, as rendering it
+    // again could give a different one, i.e. without the deleted `channel`.
     const data = { path, properties, _deletedProperties };
     const query = { "properties.url": url };
     await postsCollection.replaceOne(query, data);
@@ -309,8 +301,8 @@ export const postData = {
     const { postTypes } = publication;
     const postsCollection = application?.collections?.get("posts");
 
-    // Read deleted properties
-    const { _deletedProperties } = await postData.read(application, url);
+    // Read path and deleted properties
+    const { path, _deletedProperties } = await postData.read(application, url);
 
     // Only a deleted post can be undeleted
     if (!_deletedProperties) {
@@ -320,17 +312,8 @@ export const postData = {
     // Restore previously deleted properties
     const properties = _deletedProperties;
 
-    // Post type
-    const type = properties["post-type"];
-    const typeConfig = getTypeConfig(postTypes, type);
-
-    // Post paths
-    const path = await renderPath(
-      typeConfig.post.path,
-      properties,
-      application,
-      publication,
-    );
+    // Check post type is configured
+    getTypeConfig(postTypes, properties["post-type"]);
 
     // Post status
     // Draft mode: Only restore post with a `draft` post-status
