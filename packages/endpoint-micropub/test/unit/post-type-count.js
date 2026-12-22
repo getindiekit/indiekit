@@ -139,4 +139,25 @@ describe("endpoint-micropub/lib/post-type-count", () => {
 
     assert.equal(result, 2);
   });
+
+  it("Doesn’t count posts with published dates that can’t be read", async () => {
+    await posts.insertOne({
+      properties: {
+        "post-type": "note",
+        published: "not a date",
+        url: "https://website.example/not-a-date",
+      },
+    });
+
+    const result = await postTypeCount.get(
+      posts,
+      {
+        published: "2027-01-01T12:00:00Z",
+        "post-type": "note",
+      },
+      "UTC",
+    );
+
+    assert.equal(result, 0);
+  });
 });
