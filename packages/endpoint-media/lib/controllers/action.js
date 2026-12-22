@@ -1,4 +1,5 @@
 import { IndiekitError } from "@indiekit/error";
+import { normaliseUrl } from "@indiekit/util";
 
 import { mediaContent } from "../media-content.js";
 import { mediaData } from "../media-data.js";
@@ -14,7 +15,7 @@ export const actionController = (imageProcessing) =>
   async function (request, response, next) {
     const { app, body, files, query, session } = request;
     const action = query.action || body?.action || "media";
-    const url = query.url || body?.url;
+    const url = normaliseUrl(query.url || body?.url);
     const { application, publication } = app.locals;
 
     try {

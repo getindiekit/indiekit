@@ -21,6 +21,17 @@ export const getCanonicalUrl = (string, baseUrl) => {
 };
 
 /**
+ * Normalise URL the same way as stored URLs, so the two can be compared
+ * Percent-encodes characters that need it, i.e. `/2026/一月/` becomes
+ * `/2026/%E4%B8%80%E6%9C%88/`, as `getCanonicalUrl` does.
+ * @template {string|undefined} T
+ * @param {T} url - URL
+ * @returns {T} Normalised URL, or value given if not a URL
+ */
+export const normaliseUrl = (url) =>
+  /** @type {T} */ ((url && URL.parse(url)?.href) || url);
+
+/**
  * Check if a redirect stays on this site
  *
  * Allows the characters a path may contain, and rejects a second leading slash

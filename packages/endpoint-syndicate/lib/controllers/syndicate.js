@@ -1,5 +1,5 @@
 import { IndiekitError } from "@indiekit/error";
-import { isValidRedirect } from "@indiekit/util";
+import { isValidRedirect, normaliseUrl } from "@indiekit/util";
 
 import { findBearerToken } from "../token.js";
 import {
@@ -81,8 +81,9 @@ export const syndicateController = {
     try {
       const { application, publication } = request.app.locals;
       const bearerToken = await findBearerToken(request);
-      const sourceUrl =
-        request.query.source_url || request.body?.syndication?.source_url;
+      const sourceUrl = normaliseUrl(
+        request.query.source_url || request.body?.syndication?.source_url,
+      );
       const redirectUri =
         request.query.redirect_uri || request.body?.syndication?.redirect_uri;
 

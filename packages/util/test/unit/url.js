@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 
 import {
   getCanonicalUrl,
+  normaliseUrl,
   isSameOrigin,
   isValidRedirect,
 } from "../../lib/url.js";
@@ -29,6 +30,29 @@ describe("util/lib/url", () => {
       "https://website.example/path3",
     );
     assert.equal(getCanonicalUrl("path5", "path4"), "path4/path5");
+  });
+
+  it("Normalises URL the same way as canonical URLs", () => {
+    const url = "https://website.example/2026/一月/foo";
+
+    assert.equal(
+      normaliseUrl(url),
+      "https://website.example/2026/%E4%B8%80%E6%9C%88/foo",
+    );
+    assert.equal(normaliseUrl(url), getCanonicalUrl("/2026/一月/foo", url));
+    assert.equal(
+      normaliseUrl("https://website.example/2026/%E4%B8%80%E6%9C%88/foo"),
+      "https://website.example/2026/%E4%B8%80%E6%9C%88/foo",
+    );
+    assert.equal(
+      normaliseUrl("HTTPS://Website.Example"),
+      "https://website.example/",
+    );
+  });
+
+  it("Returns value given if it can’t be normalised as a URL", () => {
+    assert.equal(normaliseUrl("not a url"), "not a url");
+    assert.equal(normaliseUrl(""), "");
   });
 
   it("Throws getting canonical URL from path without base URL", () => {
