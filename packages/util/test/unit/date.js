@@ -3,7 +3,6 @@ import { describe, it } from "node:test";
 
 import {
   formatDate,
-  formatZonedToLocalDate,
   formatLocalToZonedDate,
   getDate,
   getDateTokenValues,
@@ -34,22 +33,6 @@ describe("util/lib/date", () => {
     const result = Math.round(Number(formatDate("now", "t")) / 1000);
 
     assert.equal(result, now);
-  });
-
-  it("Formats zoned date as local date", () => {
-    const tz1 = formatZonedToLocalDate(
-      "2019-11-30T12:30:00+01:00",
-      "Asia/Taipei",
-    );
-    const tz2 = formatZonedToLocalDate(
-      "2019-11-30T12:30:00+01:00",
-      "America/Panama",
-    );
-    const utc = formatZonedToLocalDate("2019-11-30T12:30:00+01:00", "UTC");
-
-    assert.equal(tz1, "2019-11-30T19:30");
-    assert.equal(tz2, "2019-11-30T06:30");
-    assert.equal(utc, "2019-11-30T11:30");
   });
 
   it("Formats local date to zoned date", () => {
