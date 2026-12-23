@@ -156,14 +156,17 @@ export default class S3Store {
 
       const { ETag } = await this.client().send(putCommand);
 
-      if (ETag) {
-        const url = new URL(this.info.uid);
-        url.pathname = path.join(url.pathname, filePath);
-
-        return url.href;
+      // `false` tells a caller the file was already there and was left alone.
+      // A put that returned no ETag stored nothing, which is a different
+      // outcome and must not reach the caller as a file that already exists
+      if (!ETag) {
+        throw new Error(`No ETag returned for ${filePath}`);
       }
 
-      return false;
+      const url = new URL(this.info.uid);
+      url.pathname = path.join(url.pathname, filePath);
+
+      return url.href;
     } catch (error) {
       throw IndiekitError.fromCaught(error, { plugin: this.name });
     }
@@ -199,7 +202,7 @@ export default class S3Store {
    * @param {string} content - File content
    * @param {object} [options] - Options
    * @param {string} [options.newPath] - New path to file
-   * @returns {Promise<string|false>} Updated file URL
+   * @returns {Promise<string>} Updated file URL
    */
   async updateFile(filePath, content, options) {
     const putCommand = new PutObjectCommand({
@@ -212,7 +215,11 @@ export default class S3Store {
     try {
       const { ETag } = await this.client().send(putCommand);
 
-      if (ETag && options?.newPath) {
+      if (!ETag) {
+        throw new Error(`No ETag returned for ${filePath}`);
+      }
+
+      if (options?.newPath) {
         const copyCommand = new CopyObjectCommand({
           Bucket: this.options.bucket,
           CopySource: path.join(this.options.bucket, filePath),
@@ -228,15 +235,11 @@ export default class S3Store {
         await this.client().send(deleteCommand);
       }
 
-      if (ETag) {
-        const updatedFilePath = options?.newPath || filePath;
-        const url = new URL(this.info.uid);
-        url.pathname = path.join(url.pathname, updatedFilePath);
+      const updatedFilePath = options?.newPath || filePath;
+      const url = new URL(this.info.uid);
+      url.pathname = path.join(url.pathname, updatedFilePath);
 
-        return url.href;
-      }
-
-      return false;
+      return url.href;
     } catch (error) {
       throw IndiekitError.fromCaught(error, { plugin: this.name });
     }
