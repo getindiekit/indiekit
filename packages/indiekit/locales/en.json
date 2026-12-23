@@ -99,7 +99,9 @@
     },
     "user": {
       "summaryTitle": "Signed-in user",
-      "accessToken": "Access token"
+      "accessToken": "Access token",
+      "name": "Name",
+      "url": "Web address"
     }
   }
 }

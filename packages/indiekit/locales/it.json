@@ -102,7 +102,9 @@
     "title": "Status del server",
     "user": {
       "accessToken": "Token di accesso",
-      "summaryTitle": "Utente connesso"
+      "name": "Nome",
+      "summaryTitle": "Utente connesso",
+      "url": "Indirizzo Web"
     }
   }
 }

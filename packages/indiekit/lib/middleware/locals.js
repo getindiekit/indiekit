@@ -70,6 +70,7 @@ export const locals = (Indiekit) =>
       // hold whichever session set them first.
       response.locals.scope = request.session?.scope;
       response.locals.token = request.session?.access_token;
+      response.locals.profile = request.session?.profile;
 
       return next();
     } catch (error) {

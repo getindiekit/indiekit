@@ -102,7 +102,9 @@
     "title": "Status serwera",
     "user": {
       "accessToken": "Token dostępu",
-      "summaryTitle": "Zalogowany użytkownik"
+      "name": "Nazwa",
+      "summaryTitle": "Zalogowany użytkownik",
+      "url": "Adres sieci Web"
     }
   }
 }

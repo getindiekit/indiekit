@@ -102,7 +102,9 @@
     "title": "Status server",
     "user": {
       "accessToken": "Akses Token",
-      "summaryTitle": "Pengguna yang sudah masuk"
+      "name": "Nama",
+      "summaryTitle": "Pengguna yang sudah masuk",
+      "url": "Alamat web"
     }
   }
 }

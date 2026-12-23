@@ -102,7 +102,9 @@
     "title": "Status server",
     "user": {
       "accessToken": "Token voor toegang",
-      "summaryTitle": "Ingelogde gebruiker"
+      "name": "Naam",
+      "summaryTitle": "Ingelogde gebruiker",
+      "url": "Webadres"
     }
   }
 }

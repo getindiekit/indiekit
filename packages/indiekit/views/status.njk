@@ -213,6 +213,20 @@
     {{ summary({
       rows: [{
         key: {
+          text: __("status.user.name")
+        },
+        value: {
+          text: profile.name
+        }
+      } if profile.name, {
+        key: {
+          text: __("status.user.url")
+        },
+        value: {
+          text: profile.url | urlize
+        }
+      } if profile.url, {
+        key: {
           text: __("scope.label")
         },
         value: {

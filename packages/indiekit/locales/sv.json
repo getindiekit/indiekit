@@ -102,7 +102,9 @@
     "title": "Serverstatus",
     "user": {
       "accessToken": "Åtkomsttoken",
-      "summaryTitle": "Inloggad användare"
+      "name": "Namn",
+      "summaryTitle": "Inloggad användare",
+      "url": "Webbadress"
     }
   }
 }
