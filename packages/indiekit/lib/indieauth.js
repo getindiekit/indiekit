@@ -53,7 +53,10 @@ export const IndieAuth = class {
     authUrl.searchParams.append("me", this.me);
     authUrl.searchParams.append("redirect_uri", this.redirectUri);
     authUrl.searchParams.append("response_type", "code");
-    authUrl.searchParams.append("scope", "create update delete media");
+    // `profile` is asked for so the status page can say who is signed in. It
+    // is the one scope here a user can decline without losing any function,
+    // so nothing may assume the profile arrived
+    authUrl.searchParams.append("scope", "profile create update delete media");
     authUrl.searchParams.append("state", state);
 
     return authUrl.href;
@@ -185,6 +188,11 @@ export const IndieAuth = class {
         session.access_token = authorizedToken.access_token;
         if (authorizedToken.scope) {
           session.scope = authorizedToken.scope;
+        }
+
+        // Only present if the user granted the `profile` scope
+        if (authorizedToken.profile) {
+          session.profile = authorizedToken.profile;
         }
 
         // Redirect to requested resource
