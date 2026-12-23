@@ -134,7 +134,7 @@ This referenced Microformats data could then be used in the design of your websi
 
 ## `locale`
 
-A [ISO 639-1 language code](https://en.wikipedia.org/wiki/ISO_639-1) representing the language used by the publication. Used for month names in post and media paths.
+A [language tag](https://en.wikipedia.org/wiki/IETF_language_tag), for example `"de"` or `"pt-BR"`, representing the language used by the publication. Used for month names in post and media paths.
 
 Defaults to [`application.locale`](application.md#locale) if set, else `"en"` (English).
 

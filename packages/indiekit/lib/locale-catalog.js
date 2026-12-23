@@ -3,6 +3,8 @@ import path from "node:path";
 
 import deepmerge from "deepmerge";
 
+import { localeAliases } from "../config/locales.js";
+
 const require = createRequire(import.meta.url);
 
 /**
@@ -42,6 +44,13 @@ export const getLocaleCatalog = (Indiekit) => {
       locale,
       /** @type {LocaleCatalog} */ (deepmerge.all(translations)),
     );
+  }
+
+  for (const [alias, locale] of localeAliases) {
+    const translations = catalog.get(locale);
+    if (translations) {
+      catalog.set(alias, translations);
+    }
   }
 
   return catalog;

@@ -16,7 +16,7 @@ Defaults to `"[application.url]/auth/introspect"`.
 
 ## `locale`
 
-A [ISO 639-1 language code](https://en.wikipedia.org/wiki/ISO_639-1) representing the language to use in the application interface.
+A [language tag](https://en.wikipedia.org/wiki/IETF_language_tag), for example `"de"` or `"pt-BR"`, representing the language to use in the application interface.
 
 Defaults to system language if Indiekit has that localisation, else `"en"` (English).
 
