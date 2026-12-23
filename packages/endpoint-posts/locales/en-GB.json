@@ -1,0 +1,140 @@
+{
+  "posts": {
+    "create": {
+      "action": "New post",
+      "title": "Create a new %s post"
+    },
+    "delete": {
+      "action": "Delete post",
+      "cancel": "No – return to post",
+      "submit": "I’m sure – delete this post",
+      "title": "Are you sure you want to delete this post?"
+    },
+    "error": {
+      "content": {
+        "empty": "Enter some content"
+      },
+      "featured-alt": {
+        "empty": "Enter a description of this image"
+      },
+      "geo": {
+        "invalid": "Enter valid coordinates"
+      },
+      "media": {
+        "empty": "Enter a file path or web address like %s"
+      },
+      "name": {
+        "empty": "Enter a title"
+      },
+      "type": {
+        "empty": "Select a post type"
+      },
+      "url": {
+        "empty": "Enter a web address like %s"
+      }
+    },
+    "form": {
+      "advancedOptions": "Advanced options",
+      "back": "Change post type",
+      "cancel": "Cancel",
+      "category": {
+        "hint": "Separate each category with a comma",
+        "label": "Categories",
+        "tag": "category"
+      },
+      "content": {
+        "label": "Content"
+      },
+      "continue": "Continue",
+      "featured": {
+        "alt": "Accessible description",
+        "label": "Featured image"
+      },
+      "geo": {
+        "hint": "Latitude and longitude, for example %s",
+        "label": "Location coordinates"
+      },
+      "location": {
+        "country-name": "Country",
+        "label": "Location",
+        "locality": "City or town",
+        "name": "Venue",
+        "postal-code": "Postcode",
+        "street-address": "Street address"
+      },
+      "media": {
+        "label": "File path or URL"
+      },
+      "mp-channel": {
+        "label": "Channel"
+      },
+      "mp-slug": {
+        "label": "URL slug"
+      },
+      "mp-syndicate-to": {
+        "label": "Syndicate to"
+      },
+      "name": {
+        "label": "Title"
+      },
+      "publish": "Publish post",
+      "publishDraft": "Save draft",
+      "published": {
+        "label": "Publication date",
+        "now": "Now",
+        "scheduled": "Specific date and time"
+      },
+      "summary": {
+        "label": "Summary"
+      },
+      "update": "Update post",
+      "updateDraft": "Update draft",
+      "visibility": {
+        "label": "Visibility"
+      }
+    },
+    "new": {
+      "title": "What type of post do you want to create?"
+    },
+    "post": {
+      "properties": "Properties",
+      "syndicate": "Syndicate post"
+    },
+    "posts": {
+      "count": {
+        "one": "%s post",
+        "other": "%s posts"
+      },
+      "countMatching": {
+        "one": "%s post matching “{{{query}}}”",
+        "other": "%s posts matching “{{{query}}}”"
+      },
+      "filter": "Search",
+      "none": "No posts",
+      "noneMatching": "No posts matching “{{{query}}}”",
+      "postType": "Post type",
+      "submit": "Filter posts",
+      "title": "Published posts",
+      "titleFiltered": "{{{title}}}: {{{summary}}}"
+    },
+    "status": {
+      "deleted": "Deleted",
+      "draft": "Draft",
+      "private": "Private",
+      "public": "Public",
+      "published": "Published",
+      "syndicated": "Syndicated",
+      "unlisted": "Unlisted"
+    },
+    "title": "Posts",
+    "undelete": {
+      "action": "Restore post",
+      "submit": "I’m sure – restore this post",
+      "title": "Are you sure you want to restore this post?"
+    },
+    "update": {
+      "action": "Edit post",
+      "title": "Update %s post"
+    }
+  }
+}

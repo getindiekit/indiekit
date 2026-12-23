@@ -1,0 +1,40 @@
+{
+  "BadRequestError": {
+    "existingResource": "A %s already exists at this URL",
+    "invalid": "The request is missing a required parameter, includes an unsupported parameter or parameter value, repeats the same parameter, uses more than one method for including an access token, or is otherwise malformed",
+    "invalidValue": "Invalid value provided for: `%s`",
+    "missingParameter": "Missing parameter: `%s`",
+    "missingProperty": "No %s included in request",
+    "missingResource": "No %s was found at this URL",
+    "missingToken": "No bearer token provided by request",
+    "title": "Bad request"
+  },
+  "ForbiddenError": {
+    "insufficientScope": "The request requires higher privileges than provided by the access token",
+    "invalidMe": "Publication URL does not match that provided by access token",
+    "invalidRedirect": "Invalid redirect attempted",
+    "invalidState": "Invalid value for `state`",
+    "title": "Forbidden"
+  },
+  "NotFoundError": {
+    "page": "If you entered a web address please check it was correct",
+    "record": "No database record found for %s",
+    "title": "Not found"
+  },
+  "NotImplementedError": {
+    "database": "This feature requires a database",
+    "postType": "No configuration provided for %s post type",
+    "query": "Unsupported query for `{{key}}`: `{{value}}`",
+    "secret": "Missing `SECRET`",
+    "title": "Not implemented"
+  },
+  "UnauthorizedError": {
+    "invalidCode": "The authorisation code provided is expired, revoked, malformed, or invalid for other reasons",
+    "invalidToken": "The access token provided is expired, revoked, malformed, or invalid for other reasons",
+    "title": "Unauthorised"
+  },
+  "UnsupportedMediaTypeError": {
+    "title": "Unsupported media type",
+    "type": "The %s media type is not supported"
+  }
+}

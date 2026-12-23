@@ -1,0 +1,33 @@
+{
+  "share": {
+    "bookmark-of": {
+      "label": "URL"
+    },
+    "content": {
+      "label": "Content"
+    },
+    "error": {
+      "bookmark-of": {
+        "empty": "Enter a web address like %s"
+      },
+      "name": {
+        "empty": "Enter a title"
+      }
+    },
+    "name": {
+      "label": "Title"
+    },
+    "submit": "Publish",
+    "syndicate-to": {
+      "label": "Syndicate to"
+    },
+    "title": "Share"
+  },
+  "status": {
+    "bookmarklet": {
+      "guidance": "Drag this link to your bookmarks bar: %s",
+      "label": "Share page",
+      "title": "Share bookmarklet"
+    }
+  }
+}

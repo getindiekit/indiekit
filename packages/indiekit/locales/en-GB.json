@@ -1,0 +1,110 @@
+{
+  "guidance": {
+    "discovery": "Add this code to the `<head>` of your website. Apps can then find %s and ask for permission to post."
+  },
+  "homepage": {
+    "title": "Welcome!"
+  },
+  "offline": {
+    "description": "This page cannot be displayed because you are currently offline.",
+    "title": "Offline"
+  },
+  "plugin": {
+    "options": "Options"
+  },
+  "scope": {
+    "block": {
+      "label": "Block users"
+    },
+    "channels": {
+      "label": "Manage channels"
+    },
+    "create": {
+      "label": "Create posts"
+    },
+    "delete": {
+      "label": "Delete posts and media"
+    },
+    "draft": {
+      "label": "Create and update draft posts only"
+    },
+    "email": {
+      "label": "Email address"
+    },
+    "follow": {
+      "label": "Manage following list"
+    },
+    "label": "Requested permissions",
+    "media": {
+      "label": "Upload media"
+    },
+    "mute": {
+      "label": "Mute users"
+    },
+    "none": {
+      "label": "You don’t have any publishing permissions"
+    },
+    "notSupported": {
+      "hint": "Not supported"
+    },
+    "profile": {
+      "label": "Profile information"
+    },
+    "read": {
+      "label": "Read channels"
+    },
+    "update": {
+      "label": "Update posts"
+    }
+  },
+  "session": {
+    "login": {
+      "description": "Sign in to verify that you own %s",
+      "me": "Web address",
+      "submit": "Continue",
+      "title": "Sign in"
+    },
+    "logout": {
+      "title": "Sign out"
+    }
+  },
+  "status": {
+    "application": {
+      "authorizationEndpoint": "Authorisation endpoint",
+      "installedPlugins": "Installed plug-ins",
+      "locale": "Language",
+      "localeNotAvailable": "{{app}} has not been translated into {{locale}} yet",
+      "mediaEndpoint": "Media endpoint",
+      "micropubEndpoint": "Micropub endpoint",
+      "name": "Name",
+      "summaryTitle": "Application settings",
+      "themeColor": "Theme colour",
+      "themeColorScheme": "Theme",
+      "themeColorSchemeValue": {
+        "automatic": "Automatic",
+        "dark": "Dark",
+        "light": "Light"
+      },
+      "timeZone": "Time zone",
+      "version": "Version"
+    },
+    "publication": {
+      "channels": "Channels",
+      "locale": "Language",
+      "me": "Web address",
+      "mediaStore": "Media store",
+      "postTypes": "Post types",
+      "preset": "Preset",
+      "store": "Content store",
+      "summaryTitle": "Publication settings",
+      "syndicationTargets": "Syndication targets"
+    },
+    "title": "Server status",
+    "user": {
+      "accessToken": "Access token",
+      "name": "Name",
+      "summaryTitle": "Signed-in user",
+      "url": "Web address"
+    }
+  }
+}

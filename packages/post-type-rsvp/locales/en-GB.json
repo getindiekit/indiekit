@@ -1,0 +1,18 @@
+{
+  "posts": {
+    "error": {
+      "rsvp": {
+        "empty": "Select a response"
+      }
+    },
+    "form": {
+      "rsvp": {
+        "interested": "Interested",
+        "label": "RSVP",
+        "maybe": "Maybe",
+        "no": "No",
+        "yes": "Yes"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "posts": {
+    "error": {
+      "start": {
+        "empty": "Enter a start date"
+      }
+    },
+    "form": {
+      "event": {
+        "all-day": "All-day",
+        "end": "Ends",
+        "label": "Date and time",
+        "start": "Starts"
+      }
+    }
+  }
+}
