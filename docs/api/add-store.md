@@ -49,7 +49,8 @@ An async function that creates a file on the content store.
 
 #### Return value
 
-A string containing the file’s URL if successful, else [`IndiekitError`][].
+A string containing the file’s URL if successful, `false` if a file already
+exists at `filePath` and was left unchanged, else [`IndiekitError`][].
 
 ### `readFile()`
 

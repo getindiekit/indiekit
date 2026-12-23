@@ -1,5 +1,5 @@
 import { strict as assert } from "node:assert";
-import { describe, it } from "node:test";
+import { describe, it, mock } from "node:test";
 
 import { mockAgent } from "@indiekit-test/mock-agent";
 import { deletedPostData, postData } from "@indiekit-test/post-data";
@@ -31,6 +31,17 @@ describe("endpoint-micropub/lib/post-content", () => {
     // @ts-expect-error: Testing invalid input
     await assert.rejects(postContent.create(false, postData), {
       message: "postTemplate is not a function",
+    });
+  });
+
+  it("Throws error creating a post the store refuses to overwrite", async () => {
+    const publication = testPublication();
+    mock.method(publication.store, "createFile", async () => false);
+
+    await assert.rejects(postContent.create(publication, postData), {
+      name: "BadRequestError",
+      message: "https://website.example/foo",
+      cause: "fileExists",
     });
   });
 
@@ -90,6 +101,17 @@ describe("endpoint-micropub/lib/post-content", () => {
     // @ts-expect-error: Testing invalid input
     await assert.rejects(postContent.undelete(false, postData), {
       message: "postTemplate is not a function",
+    });
+  });
+
+  it("Throws error undeleting a post the store refuses to overwrite", async () => {
+    const publication = testPublication();
+    mock.method(publication.store, "createFile", async () => false);
+
+    await assert.rejects(postContent.undelete(publication, deletedPostData), {
+      name: "BadRequestError",
+      message: "https://website.example/foo",
+      cause: "fileExists",
     });
   });
 });

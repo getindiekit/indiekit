@@ -37,6 +37,17 @@ describe("endpoint-media/lib/media-content", () => {
     });
   });
 
+  it("Throws error uploading a file the store refuses to overwrite", async () => {
+    const publication = testPublication();
+    mock.method(publication.mediaStore, "createFile", async () => false);
+
+    await assert.rejects(mediaContent.upload(publication, mediaData, file), {
+      name: "BadRequestError",
+      message: "https://website.example/photo.jpg",
+      cause: "fileExists",
+    });
+  });
+
   it("Throws error uploading a file", async () => {
     // @ts-expect-error: Testing invalid input
     await assert.rejects(mediaContent.upload(false, mediaData, file), {

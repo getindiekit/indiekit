@@ -1,3 +1,4 @@
+import { IndiekitError } from "@indiekit/error";
 import makeDebug from "debug";
 
 import { getPostTemplateProperties } from "./utils.js";
@@ -26,7 +27,11 @@ export const postContent = {
     const content = await postTemplate(templateProperties);
     const message = storeMessageTemplate(metadata);
 
-    await store.createFile(path, content, { message });
+    // A store returns `false` rather than overwriting a file that already
+    // exists, so report the refusal instead of a creation that didn’t happen
+    if (!(await store.createFile(path, content, { message }))) {
+      throw IndiekitError.badRequest(properties.url, { cause: "fileExists" });
+    }
 
     return {
       location: properties.url,
@@ -133,7 +138,9 @@ export const postContent = {
     const content = await postTemplate(templateProperties);
     const message = storeMessageTemplate(metadata);
 
-    await store.createFile(path, content, { message });
+    if (!(await store.createFile(path, content, { message }))) {
+      throw IndiekitError.badRequest(properties.url, { cause: "fileExists" });
+    }
 
     return {
       location: properties.url,
