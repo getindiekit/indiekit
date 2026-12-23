@@ -26,6 +26,9 @@
       "name": {
         "empty": "输入标题"
       },
+      "published": {
+        "empty": "输入出版日期"
+      },
       "type": {
         "empty": "选择帖子类型"
       },

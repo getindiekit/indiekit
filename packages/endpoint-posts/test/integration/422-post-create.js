@@ -36,5 +36,24 @@ describe("endpoint-posts POST /posts/create", () => {
     assert.equal($geoError.textContent, "Enter valid coordinates");
   });
 
+  it("Returns 422 error scheduling a post without a date", async () => {
+    const response = await request
+      .post("/posts/create")
+      .set("cookie", await testCookie())
+      .send({ type: "entry" })
+      .send({ postType: "note" })
+      .send({ content: "Test note" })
+      .send({ "publication-date": "scheduled" })
+      .send({ published: "" });
+    const { document } = new JSDOM(response.text).window;
+    const $publishedError = document.querySelector(
+      "#published-error .error-message__text",
+    );
+
+    assert.equal(response.status, 422);
+    assert.ok($publishedError, "no error shown for the publication date");
+    assert.equal($publishedError.textContent, "Enter a publication date");
+  });
+
   after(() => server.close());
 });

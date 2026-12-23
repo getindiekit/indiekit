@@ -26,6 +26,9 @@
       "name": {
         "empty": "Introduza um título"
       },
+      "published": {
+        "empty": "Introduza uma data de publicação"
+      },
       "type": {
         "empty": "Selecione um tipo de publicação"
       },
