@@ -1,5 +1,6 @@
 {
   "BadRequestError": {
+    "existingResource": "En %s finns redan på denna URL",
     "invalid": "Begäran saknar en obligatorisk parameter, innehåller en parameter eller parametervärde som inte stöds, upprepar samma parameter, använder mer än en metod för att inkludera en åtkomst-token eller är på annat sätt felaktig",
     "invalidValue": "Ogiltigt värde angivet för: `%s`",
     "missingParameter": "Saknad parameter: `%s`",

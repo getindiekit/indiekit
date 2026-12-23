@@ -88,6 +88,16 @@ export const actionController = (imageProcessing) =>
       let nextError = error;
 
       switch (error.name) {
+        case "BadRequestError": {
+          if (error.cause === "fileExists") {
+            // Hoist a store’s refusal to overwrite a file to localise response
+            nextError = IndiekitError.badRequest(
+              response.locals.__("BadRequestError.existingResource", "file"),
+            );
+          }
+
+          break;
+        }
         case "NotFoundError": {
           // Hoist not found error to controller to localise response
           nextError = IndiekitError.notFound(

@@ -143,6 +143,14 @@ export const actionController = async (request, response, next) => {
       nextError = IndiekitError.badRequest(
         response.locals.__("BadRequestError.missingResource", "deleted post"),
       );
+    } else if (
+      error.name === "BadRequestError" &&
+      error.cause === "fileExists"
+    ) {
+      // Hoist a store’s refusal to overwrite a post to localise response
+      nextError = IndiekitError.badRequest(
+        response.locals.__("BadRequestError.existingResource", "post"),
+      );
     } else if (error.name === "NotFoundError") {
       // Hoist not found error to controller to localise response
       nextError = IndiekitError.notFound(

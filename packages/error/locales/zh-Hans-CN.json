@@ -1,5 +1,6 @@
 {
   "BadRequestError": {
+    "existingResource": "此 URL 上已存在 %s",
     "invalid": "请求缺少必需的参数、包含不支持的参数或参数值、重复相同的参数、使用多个方法来包含访问令牌，或者格式不正确",
     "invalidValue": "为 “%s” 提供的值无效",
     "missingParameter": "缺少参数：“%s”",

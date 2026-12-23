@@ -1,5 +1,6 @@
 {
   "BadRequestError": {
+    "existingResource": "Sebuah %s sudah ada di URL ini",
     "invalid": "Permintaan kehilangan parameter yang diperlukan, termasuk parameter atau nilai parameter yang tidak didukung, mengulangi parameter yang sama, menggunakan lebih dari satu metode untuk menyertakan token akses, atau salah bentuk",
     "invalidValue": "Nilai tidak valid disediakan untuk: `%s`",
     "missingParameter": "Parameter hilang: `%s`",

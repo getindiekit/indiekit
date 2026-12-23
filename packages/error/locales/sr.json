@@ -1,5 +1,6 @@
 {
   "BadRequestError": {
+    "existingResource": "Na ovoj URL adresi već postoji %s",
     "invalid": "Zahtevu nedostaje potreban parametar, sadrži nepodržavani parametar ili vrednost parametra, koristi više od jedne metode za uključivanje pristupnog tokena, ili je na drugi način neispravan",
     "invalidValue": "Neispravna vrednost predviđena za: `%s`",
     "missingParameter": "Nedostajući parametar: “%s”",

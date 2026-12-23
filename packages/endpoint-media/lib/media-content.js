@@ -1,3 +1,4 @@
+import { IndiekitError } from "@indiekit/error";
 import makeDebug from "debug";
 
 const debug = makeDebug("indiekit:endpoint-media:media-content");
@@ -23,7 +24,11 @@ export const mediaContent = {
     };
     const message = storeMessageTemplate(metadata);
 
-    await mediaStore.createFile(path, file.data, { message });
+    // A store returns `false` rather than overwriting a file that already
+    // exists, so report the refusal instead of an upload that didn’t happen
+    if (!(await mediaStore.createFile(path, file.data, { message }))) {
+      throw IndiekitError.badRequest(properties.url, { cause: "fileExists" });
+    }
 
     return {
       location: properties.url,

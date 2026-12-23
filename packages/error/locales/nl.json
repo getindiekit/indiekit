@@ -1,5 +1,6 @@
 {
   "BadRequestError": {
+    "existingResource": "Er bestaat al een %s op deze URL",
     "invalid": "De aanvraag mist een vereiste parameter, bevat een niet-ondersteunde parameter of parameterwaarde, herhaalt dezelfde parameter, gebruikt meer dan één methode voor het opnemen van een toegangstoken of is anderszins misvormd",
     "invalidValue": "Ongeldige waarde opgegeven voor: `%s`",
     "missingParameter": "Ontbrekende parameter: `%s`",

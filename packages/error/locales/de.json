@@ -1,5 +1,6 @@
 {
   "BadRequestError": {
+    "existingResource": "Ein %s existiert bereits unter dieser URL",
     "invalid": "In der Anforderung fehlt ein erforderlicher Parameter, sie enthält einen nicht unterstützten Parameter oder Parameterwert, wiederholt denselben Parameter, verwendet mehr als eine Methode zum Einbinden eines Zugriffstokens oder ist anderweitig fehlerhaft formatiert",
     "invalidValue": "Ungültiger Wert angegeben für: `%s`",
     "missingParameter": "Fehlender Parameter: `%s`",
