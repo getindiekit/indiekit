@@ -1,14 +1,14 @@
 {
   "addAnother": {
-    "add": "Adicionar outro %s",
-    "delete": "Apagar"
+    "add": "Adicione outro %s",
+    "delete": "Excluir"
   },
   "backLink": {
     "text": "Voltar"
   },
   "characterCount": {
     "char": {
-      "one": "%s caracter",
+      "one": "%s caractere",
       "other": "%s caracteres"
     },
     "word": {
@@ -18,51 +18,51 @@
   },
   "error": "Erro",
   "errorSummary": {
-    "title": "Há um problema"
+    "title": "Existe um problema"
   },
   "fileInput": {
-    "uploadFile": "Subir arquivo…",
-    "uploadingFile": "Carregando arquivo"
+    "uploadFile": "Carregar arquivo…",
+    "uploadingFile": "Enviando arquivo"
   },
   "geoInput": {
     "denied": "Não foi possível obter permissão para usar a localização atual",
-    "failed": "Não é possível obter a localização atual",
-    "getCurrentPosition": "Usar a localização actual"
+    "failed": "Não foi possível obter a localização atual",
+    "getCurrentPosition": "Usar localização atual"
   },
   "important": "Importante",
   "mediaBrowser": {
-    "browse": "Procurar multimédia…",
+    "browse": "Procurar mídia…",
     "cancel": "Cancelar",
-    "empty": "Ainda não foram carregados ficheiros",
-    "error": "Não foi possível carregar os ficheiros",
+    "empty": "Nenhum arquivo foi enviado ainda",
+    "error": "Não foi possível carregar os arquivos",
     "more": "Mostrar mais",
-    "title": "Escolher um ficheiro"
+    "title": "Escolher um arquivo"
   },
-  "noValue": "Não definido",
+  "noValue": "Indefinido",
   "optionalValue": "(opcional)",
   "pagination": {
     "defaultType": "resultados",
     "item": "Página %s",
-    "next": "Próximo %s",
+    "next": "Próxima %s",
     "page": "página",
-    "previous": "%s anterior"
+    "previous": "Anterior %s"
   },
   "skipLink": {
     "text": "Pular para o conteúdo"
   },
   "success": "Sucesso",
   "tagInput": {
-    "added": "{{tag}} {{name}} adicionado.",
-    "defaultTag": "etiqueta",
-    "defaultTags": "etiquetas",
-    "delete": "Exclua {{tag}} {{name}}.",
-    "deleted": "{{tag}} {{name}} excluído.",
+    "added": "{{tag}} {{name}} adicionada.",
+    "defaultTag": "tag",
+    "defaultTags": "tags",
+    "delete": "Excluir {{tag}} {{name}}.",
+    "deleted": "{{tag}} {{name}} excluída.",
     "edit": "Editar {{tag}}.",
-    "instruction": "{{list}} {{tags}}. Use as teclas de seta esquerda e direita para navegar, entrar ou teclar para criar, excluir para excluir {{tags}}.",
-    "noneSelected": "Nenhuma {{tags}} selecionada.",
+    "instruction": "{{list}} {{tags}}. Use as setas esquerda e direita para navegar, Enter ou Tab para criar e Delete para excluir {{tags}}.",
+    "noneSelected": "Sem {{tags}} selecionadas.",
     "placeholder": "Adicionar {{tags}}",
-    "selected": "{{tag}} {{name}} selecionado. Pressione enter para editar, excluir para excluir.",
-    "updated": "{{tag}} atualizado para {{name}}."
+    "selected": "{{tag}} {{name}} selecionada. Pressione Enter para editar, Delete para excluir.",
+    "updated": "{{tag}} atualizada para {{name}}."
   },
-  "warning": "Atenção"
+  "warning": "Aviso"
 }

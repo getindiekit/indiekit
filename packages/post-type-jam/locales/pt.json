@@ -6,7 +6,7 @@
           "empty": "Insira um artista"
         },
         "name": {
-          "empty": "Insira o título de uma música"
+          "empty": "Digite o título de uma música"
         }
       }
     },
@@ -14,7 +14,7 @@
       "jam-of": {
         "author": "Artista",
         "label": "Jam de",
-        "name": "Título da faixa",
+        "name": "Título da música",
         "url": "URL"
       }
     }

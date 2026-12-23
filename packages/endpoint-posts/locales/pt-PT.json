@@ -1,0 +1,140 @@
+{
+  "posts": {
+    "create": {
+      "action": "Nova publicação",
+      "title": "Criar uma nova publicação %s"
+    },
+    "delete": {
+      "action": "Eliminar publicação",
+      "cancel": "Não – voltar à publicação",
+      "submit": "Tenho a certeza – eliminar esta publicação",
+      "title": "Tem a certeza de que quer eliminar esta publicação?"
+    },
+    "error": {
+      "content": {
+        "empty": "Introduza algum conteúdo"
+      },
+      "featured-alt": {
+        "empty": "Introduza uma descrição desta imagem"
+      },
+      "geo": {
+        "invalid": "Introduza coordenadas válidas"
+      },
+      "media": {
+        "empty": "Introduza um caminho de ficheiro ou endereço web como %s"
+      },
+      "name": {
+        "empty": "Introduza um título"
+      },
+      "type": {
+        "empty": "Selecione um tipo de publicação"
+      },
+      "url": {
+        "empty": "Introduza um endereço web como %s"
+      }
+    },
+    "form": {
+      "advancedOptions": "Opções avançadas",
+      "back": "Alterar tipo de publicação",
+      "cancel": "Cancelar",
+      "category": {
+        "hint": "Separe cada categoria com uma vírgula",
+        "label": "Categorias",
+        "tag": "categoria"
+      },
+      "content": {
+        "label": "Conteúdo"
+      },
+      "continue": "Continuar",
+      "featured": {
+        "alt": "Descrição acessível",
+        "label": "Imagem de destaque"
+      },
+      "geo": {
+        "hint": "Latitude e longitude, por exemplo %s",
+        "label": "Coordenadas da localização"
+      },
+      "location": {
+        "country-name": "País",
+        "label": "Localização",
+        "locality": "Cidade ou vila",
+        "name": "Local",
+        "postal-code": "Código postal",
+        "street-address": "Morada"
+      },
+      "media": {
+        "label": "Caminho do ficheiro ou URL"
+      },
+      "mp-channel": {
+        "label": "Canal"
+      },
+      "mp-slug": {
+        "label": "Slug do URL"
+      },
+      "mp-syndicate-to": {
+        "label": "Distribuir para"
+      },
+      "name": {
+        "label": "Título"
+      },
+      "publish": "Publicar",
+      "publishDraft": "Guardar rascunho",
+      "published": {
+        "label": "Data de publicação",
+        "now": "Agora",
+        "scheduled": "Data e hora específicas"
+      },
+      "summary": {
+        "label": "Resumo"
+      },
+      "update": "Atualizar publicação",
+      "updateDraft": "Atualizar rascunho",
+      "visibility": {
+        "label": "Visibilidade"
+      }
+    },
+    "new": {
+      "title": "Que tipo de publicação quer criar?"
+    },
+    "post": {
+      "properties": "Propriedades",
+      "syndicate": "Distribuir publicação"
+    },
+    "posts": {
+      "count": {
+        "one": "%s publicação",
+        "other": "%s publicações"
+      },
+      "countMatching": {
+        "one": "%s publicação correspondente a “{{{query}}}”",
+        "other": "%s publicações correspondentes a “{{{query}}}”"
+      },
+      "filter": "Pesquisar",
+      "none": "Nenhuma publicação",
+      "noneMatching": "Nenhuma publicação correspondente a “{{{query}}}”",
+      "postType": "Tipo de publicação",
+      "submit": "Filtrar publicações",
+      "title": "Publicações publicadas",
+      "titleFiltered": "{{{title}}}: {{{summary}}}"
+    },
+    "status": {
+      "deleted": "Eliminada",
+      "draft": "Rascunho",
+      "private": "Privada",
+      "public": "Pública",
+      "published": "Publicada",
+      "syndicated": "Distribuída",
+      "unlisted": "Não listada"
+    },
+    "title": "Publicações",
+    "undelete": {
+      "action": "Restaurar publicação",
+      "submit": "Tenho a certeza – restaurar esta publicação",
+      "title": "Tem a certeza de que quer restaurar esta publicação?"
+    },
+    "update": {
+      "action": "Editar publicação",
+      "title": "Atualizar publicação %s"
+    }
+  }
+}

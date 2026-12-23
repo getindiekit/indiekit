@@ -1,13 +1,13 @@
 {
   "posts": {
     "create": {
-      "action": "Nova postagem",
-      "title": "Criar uma nova postagem %s"
+      "action": "Novo post",
+      "title": "Criar um novo post %s"
     },
     "delete": {
-      "action": "Excluir postagem",
+      "action": "Excluir post",
       "cancel": "Não – retornar ao post",
-      "submit": "Tenho certeza – exclua esta postagem",
+      "submit": "Tenho certeza – exclua este post",
       "title": "Tem certeza de que deseja excluir este post?"
     },
     "error": {
@@ -15,7 +15,7 @@
         "empty": "Insira algum conteúdo"
       },
       "featured-alt": {
-        "empty": "Insira uma descrição desta imagem"
+        "empty": "Insira uma descrição para esta imagem"
       },
       "geo": {
         "invalid": "Insira coordenadas válidas"
@@ -24,18 +24,18 @@
         "empty": "Insira um caminho de arquivo ou endereço da web como %s"
       },
       "name": {
-        "empty": "Introduza um título"
+        "empty": "Digite um título"
       },
       "type": {
-        "empty": "Selecione um tipo de publicação"
+        "empty": "Selecione um tipo de post"
       },
       "url": {
-        "empty": "Insira um endereço da web como %s"
+        "empty": "Digite um endereço da web como %s"
       }
     },
     "form": {
       "advancedOptions": "Opções avançadas",
-      "back": "Alterar tipo de postagem",
+      "back": "Alterar tipo de post",
       "cancel": "Cancelar",
       "category": {
         "hint": "Separe cada categoria com uma vírgula",
@@ -57,9 +57,9 @@
       "location": {
         "country-name": "País",
         "label": "Localização",
-        "locality": "Cidade ou vila",
+        "locality": "Cidade",
         "name": "Local",
-        "postal-code": "Código postal",
+        "postal-code": "CEP",
         "street-address": "Endereço"
       },
       "media": {
@@ -69,7 +69,7 @@
         "label": "Canal"
       },
       "mp-slug": {
-        "label": "Slug de URL"
+        "label": "Slug da URL"
       },
       "mp-syndicate-to": {
         "label": "Distribuir para"
@@ -77,7 +77,7 @@
       "name": {
         "label": "Título"
       },
-      "publish": "Publicar postagem",
+      "publish": "Publicar post",
       "publishDraft": "Salvar rascunho",
       "published": {
         "label": "Data de publicação",
@@ -87,38 +87,38 @@
       "summary": {
         "label": "Resumo"
       },
-      "update": "Atualizar postagem",
+      "update": "Atualizar post",
       "updateDraft": "Atualizar rascunho",
       "visibility": {
         "label": "Visibilidade"
       }
     },
     "new": {
-      "title": "Que tipo de postagem você quer criar?"
+      "title": "Que tipo de post você deseja criar?"
     },
     "post": {
       "properties": "Propriedades",
-      "syndicate": "Distribuir postagem"
+      "syndicate": "Distribuir post"
     },
     "posts": {
       "count": {
-        "one": "%s postagem",
+        "one": "%s post",
         "other": "%s posts"
       },
       "countMatching": {
-        "one": "%s postagem correspondente a “{{{query}}}”",
+        "one": "%s post correspondente a “{{{query}}}”",
         "other": "%s posts correspondentes a “{{{query}}}”"
       },
       "filter": "Procurar",
-      "none": "Nenhuma postagem",
-      "noneMatching": "Nenhuma publicação correspondente a “{{{query}}}”",
-      "postType": "Tipo de postagem",
-      "submit": "Filtrar publicações",
-      "title": "Postagens publicadas",
+      "none": "Nenhum post",
+      "noneMatching": "Nenhum post correspondente a “{{{query}}}”",
+      "postType": "Tipo de post",
+      "submit": "Filtrar posts",
+      "title": "Posts publicados",
       "titleFiltered": "{{{title}}}: {{{summary}}}"
     },
     "status": {
-      "deleted": "Eliminado",
+      "deleted": "Excluído",
       "draft": "Rascunho",
       "private": "Privado",
       "public": "Público",
@@ -126,15 +126,15 @@
       "syndicated": "Distribuído",
       "unlisted": "Não listado"
     },
-    "title": "Postagens",
+    "title": "Posts",
     "undelete": {
-      "action": "Restaurar postagem",
-      "submit": "Tenho certeza – restaure esta postagem",
-      "title": "Tem certeza de que deseja restaurar esta postagem?"
+      "action": "Restaurar post",
+      "submit": "Tenho certeza – restaure este post",
+      "title": "Tem certeza de que deseja restaurar este post?"
     },
     "update": {
-      "action": "Editar postagem",
-      "title": "Atualizar postagem %s"
+      "action": "Editar post",
+      "title": "Atualizar post %s"
     }
   }
 }

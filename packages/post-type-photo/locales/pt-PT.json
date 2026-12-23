@@ -2,7 +2,7 @@
   "posts": {
     "error": {
       "mp-photo-alt": {
-        "empty": "Insira uma descrição para esta foto."
+        "empty": "Introduza uma descrição desta fotografia"
       }
     },
     "form": {
@@ -10,8 +10,8 @@
         "label": "Descrição acessível"
       },
       "photo": {
-        "label": "Fotos",
-        "name": "foto"
+        "label": "Fotografias",
+        "name": "fotografia"
       }
     }
   }

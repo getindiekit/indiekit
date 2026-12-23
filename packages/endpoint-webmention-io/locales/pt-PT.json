@@ -1,0 +1,16 @@
+{
+  "webmention-io": {
+    "mention": {
+      "bookmark-of": "adicionou %s aos marcadores",
+      "in-reply-to": "respondeu a %s",
+      "like-of": "gostou de %s",
+      "mention-of": "mencionou %s",
+      "repost-of": "republicou %s",
+      "rsvp": "respondeu a %s"
+    },
+    "title": "Webmentions",
+    "webmentions": {
+      "none": "Nenhuma webmention"
+    }
+  }
+}

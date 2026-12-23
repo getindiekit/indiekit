@@ -119,6 +119,9 @@
     ]
   },
   "download": {
-    "files": "packages/${module}/locales/${lang}.json"
+    "files": "packages/${module}/locales/${lang}.json",
+    "langAliases": {
+      "pt-BR": "pt"
+    }
   }
 }

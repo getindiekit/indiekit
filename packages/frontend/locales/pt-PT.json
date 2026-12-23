@@ -1,0 +1,68 @@
+{
+  "addAnother": {
+    "add": "Adicionar outro %s",
+    "delete": "Eliminar"
+  },
+  "backLink": {
+    "text": "Voltar"
+  },
+  "characterCount": {
+    "char": {
+      "one": "%s carácter",
+      "other": "%s caracteres"
+    },
+    "word": {
+      "one": "%s palavra",
+      "other": "%s palavras"
+    }
+  },
+  "error": "Erro",
+  "errorSummary": {
+    "title": "Existe um problema"
+  },
+  "fileInput": {
+    "uploadFile": "Carregar ficheiro…",
+    "uploadingFile": "A carregar ficheiro"
+  },
+  "geoInput": {
+    "denied": "Não foi possível obter permissão para utilizar a localização atual",
+    "failed": "Não foi possível obter a localização atual",
+    "getCurrentPosition": "Utilizar localização atual"
+  },
+  "important": "Importante",
+  "mediaBrowser": {
+    "browse": "Procurar multimédia…",
+    "cancel": "Cancelar",
+    "empty": "Ainda não foram carregados ficheiros",
+    "error": "Não foi possível carregar os ficheiros",
+    "more": "Mostrar mais",
+    "title": "Escolher um ficheiro"
+  },
+  "noValue": "Não definido",
+  "optionalValue": "(opcional)",
+  "pagination": {
+    "defaultType": "resultados",
+    "item": "Página %s",
+    "next": "Próxima %s",
+    "page": "página",
+    "previous": "Anterior %s"
+  },
+  "skipLink": {
+    "text": "Saltar para o conteúdo"
+  },
+  "success": "Sucesso",
+  "tagInput": {
+    "added": "{{tag}} {{name}} adicionada.",
+    "defaultTag": "etiqueta",
+    "defaultTags": "etiquetas",
+    "delete": "Eliminar {{tag}} {{name}}.",
+    "deleted": "{{tag}} {{name}} eliminada.",
+    "edit": "Editar {{tag}}.",
+    "instruction": "{{list}} {{tags}}. Utilize as teclas de seta esquerda e direita para navegar, Enter ou Tab para criar e Delete para eliminar {{tags}}.",
+    "noneSelected": "Sem {{tags}} selecionadas.",
+    "placeholder": "Adicionar {{tags}}",
+    "selected": "{{tag}} {{name}} selecionada. Prima Enter para editar, Delete para eliminar.",
+    "updated": "{{tag}} atualizada para {{name}}."
+  },
+  "warning": "Aviso"
+}

@@ -43,13 +43,14 @@ describe("indiekit/lib/middleware/internationalisation", () => {
   it("Uses configured locale", async () => {
     assert.equal(await getLocaleUsed({ locale: "de" }), "de");
     assert.equal(await getLocaleUsed({ locale: "en-GB" }), "en-GB");
-    assert.equal(await getLocaleUsed({ locale: "pt-BR" }), "pt-BR");
     assert.equal(await getLocaleUsed({ locale: "es-419" }), "es-419");
+    assert.equal(await getLocaleUsed({ locale: "pt-PT" }), "pt-PT");
   });
 
   it("Uses alias of a locale", async () => {
     assert.equal(await getLocaleUsed({ locale: "en-US" }), "en-US");
     assert.equal(await getLocaleUsed({ locale: "es-ES" }), "es-ES");
+    assert.equal(await getLocaleUsed({ locale: "pt-BR" }), "pt-BR");
     assert.equal(await getLocaleUsed({ locale: "zh-CN" }), "zh-CN");
   });
 
@@ -57,7 +58,7 @@ describe("indiekit/lib/middleware/internationalisation", () => {
     assert.equal(await getLocaleUsed({ locale: "de-AT" }), "de");
     assert.equal(await getLocaleUsed({ locale: "en-AU" }), "en-GB");
     assert.equal(await getLocaleUsed({ locale: "es-MX" }), "es-419");
-    assert.equal(await getLocaleUsed({ locale: "pt-PT" }), "pt");
+    assert.equal(await getLocaleUsed({ locale: "pt-AO" }), "pt-PT");
   });
 
   it("Uses English if language has no translations", async () => {

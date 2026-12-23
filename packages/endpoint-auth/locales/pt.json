@@ -2,9 +2,9 @@
   "auth": {
     "consent": {
       "authenticate": {
-        "submit": "Fazer login",
+        "submit": "Entrar",
         "text": "Faça login em {{client}} como {{me}}",
-        "title": "Fazer login"
+        "title": "Entrar"
       },
       "authorize": {
         "submit": "Permitir",
@@ -15,43 +15,43 @@
         "label": "Senha"
       },
       "pkce": {
-        "text": "{{client}} não está usando o Proof of Key Code Exchange (PKCE), que é mais seguro."
+        "text": "{{client}} não utiliza o método Proof of Key Code Exchange (PKCE), que é mais seguro."
       },
-      "redirect": "Depois de autorizar você será redirecionado para %s"
+      "redirect": "Após a autorização, você será redirecionado para %s"
     },
     "error": {
       "password": {
         "invalid": "Digite uma senha válida",
-        "missing": "Digite a senha"
+        "missing": "Digite uma senha"
       }
     },
     "guidance": {
       "authentication": {
-        "redeemCode": "Resgate um código de autorização por um token de acesso",
-        "title": "Obtenha as permissões de acesso de um usuário",
+        "redeemCode": "Resgatar um código de autorização para obter um token de acesso",
+        "title": "Obter as permissões de acesso de um usuário",
         "verifyToken": "Verificar um token de acesso"
       },
       "authorization": {
-        "redeemCode": "Resgate um código de autorização para o URL do perfil de um usuário",
-        "requestCode": "Solicite um código de autorização",
-        "requestCodeResponse": "Se o usuário aprovar a solicitação, o endpoint gerar um código de autorização e redirecionará de volta para o cliente:",
-        "title": "Obtenha a identidade de um usuário"
+        "redeemCode": "Resgatar um código de autorização para obter a URL do perfil de um usuário",
+        "requestCode": "Solicitar um código de autorização",
+        "requestCodeResponse": "Se o usuário aprovar a solicitação, o endpoint gerará um código de autorização e redirecionará de volta para o cliente:",
+        "title": "Obter a identidade de um usuário"
       },
       "discovery": "Para usar este endpoint de autenticação, adicione os seguintes valores ao `<head>` do seu site:",
-      "title": "Usando este endpoint IndieAuth"
+      "title": "Utilizando este endpoint do IndieAuth"
     },
     "newPassword": {
       "password": {
-        "hint": "Digite uma senha para usar para autenticação de solicitações"
+        "hint": "Digite uma senha para usar na autenticação das solicitações"
       },
       "secret": {
-        "hint": "Use o seguinte valor para %s em suas variáveis de ambiente",
-        "label": "Senha secreta"
+        "hint": "Utilize o seguinte valor para %s em suas variáveis de ambiente",
+        "label": "Segredo da senha"
       },
       "setup": {
-        "text": "É necessário um segredo de senha antes que {{app}} posso autenticar as solicitações do IndieAuth."
+        "text": "É necessário um segredo da senha para que {{app}} possa autenticar as solicitações do IndieAuth."
       },
-      "submit": "Gerar senha secreta",
+      "submit": "Gerar segredo da senha",
       "title": "Nova senha"
     }
   }

@@ -1,0 +1,38 @@
+{
+  "files": {
+    "delete": {
+      "action": "Eliminar ficheiro",
+      "cancel": "Não – voltar ao ficheiro",
+      "note": "Poderá continuar acessível ou ser recuperável a partir do seu repositório de conteúdos (%s).",
+      "submit": "Tenho a certeza – eliminar este ficheiro",
+      "title": "Tem a certeza de que quer eliminar este ficheiro?"
+    },
+    "error": {
+      "file": {
+        "empty": "Escolha um ficheiro para carregar"
+      }
+    },
+    "file": {
+      "download": "Transferir ficheiro",
+      "properties": "Propriedades"
+    },
+    "files": {
+      "none": "Nenhum ficheiro",
+      "title": "Ficheiros carregados"
+    },
+    "form": {
+      "cancel": "Cancelar",
+      "file": {
+        "label": "Ficheiro"
+      },
+      "submit": "Carregar"
+    },
+    "title": "Ficheiros",
+    "upload": {
+      "action": "Carregar ficheiro",
+      "partial": "%s de %s ficheiros carregados",
+      "success": "%s ficheiros carregados",
+      "title": "Carregar um novo ficheiro"
+    }
+  }
+}

@@ -3,10 +3,10 @@
     "error": {
       "jam": {
         "author": {
-          "empty": "Insira um artista"
+          "empty": "Introduza um artista"
         },
         "name": {
-          "empty": "Digite o título de uma música"
+          "empty": "Introduza o título de uma música"
         }
       }
     },
