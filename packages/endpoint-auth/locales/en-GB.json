@@ -1,0 +1,58 @@
+{
+  "auth": {
+    "consent": {
+      "authenticate": {
+        "submit": "Sign in",
+        "text": "Sign in to {{client}} as {{me}}",
+        "title": "Sign in"
+      },
+      "authorize": {
+        "submit": "Allow",
+        "text": "{{client}} is requesting permission to access {{me}}",
+        "title": "Authorise application"
+      },
+      "password": {
+        "label": "Password"
+      },
+      "pkce": {
+        "text": "{{client}} is not using Proof of Key Code Exchange (PKCE), which is more secure."
+      },
+      "redirect": "After authorising you will be redirected to %s"
+    },
+    "error": {
+      "password": {
+        "invalid": "Enter a valid password",
+        "missing": "Enter a password"
+      }
+    },
+    "guidance": {
+      "authentication": {
+        "redeemCode": "Redeem an authorisation code for an access token",
+        "title": "Get a user’s access permissions",
+        "verifyToken": "Verify an access token"
+      },
+      "authorization": {
+        "redeemCode": "Redeem an authorisation code for a user’s profile URL",
+        "requestCode": "Request an authorisation code",
+        "requestCodeResponse": "If the user approves the request, the endpoint will generate an authorisation code and redirect back to the client:",
+        "title": "Get a user’s identity"
+      },
+      "discovery": "To use this authentication endpoint, add the following values to your website’s `<head>`:",
+      "title": "Using this IndieAuth endpoint"
+    },
+    "newPassword": {
+      "password": {
+        "hint": "Enter a password to use for authenticating requests"
+      },
+      "secret": {
+        "hint": "Use the following value for %s in your environment variables",
+        "label": "Password secret"
+      },
+      "setup": {
+        "text": "A password secret is needed before {{app}} can authenticate IndieAuth requests."
+      },
+      "submit": "Generate password secret",
+      "title": "New password"
+    }
+  }
+}

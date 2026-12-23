@@ -5,6 +5,7 @@
 Indiekit has been localised into the following languages:
 
 - `en`: US English
+- `en-GB`: British English
 - `de`: Deutsch (with contributions from [Andreas Fink](https://github.com/AFink))
 - `es`: Español (with contributions from [Anthony Ciccarello](https://github.com/aciccarello))
 - `es-419`: Español (Latin American Spanish, with contributions from Claudia Botero)

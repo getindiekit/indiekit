@@ -1,0 +1,22 @@
+{
+  "posts": {
+    "error": {
+      "jam": {
+        "author": {
+          "empty": "Enter an artist"
+        },
+        "name": {
+          "empty": "Enter a song title"
+        }
+      }
+    },
+    "form": {
+      "jam-of": {
+        "author": "Artist",
+        "label": "Jam of",
+        "name": "Song title",
+        "url": "URL"
+      }
+    }
+  }
+}

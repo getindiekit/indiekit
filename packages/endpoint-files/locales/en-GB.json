@@ -1,0 +1,38 @@
+{
+  "files": {
+    "delete": {
+      "action": "Delete file",
+      "cancel": "No – return to file",
+      "note": "It may still be accessible or recoverable from your content store (%s).",
+      "submit": "I’m sure – delete this file",
+      "title": "Are you sure you want to delete this file?"
+    },
+    "error": {
+      "file": {
+        "empty": "Choose a file to upload"
+      }
+    },
+    "file": {
+      "download": "Download file",
+      "properties": "Properties"
+    },
+    "files": {
+      "none": "No files",
+      "title": "Uploaded files"
+    },
+    "form": {
+      "cancel": "Cancel",
+      "file": {
+        "label": "File"
+      },
+      "submit": "Upload"
+    },
+    "title": "Files",
+    "upload": {
+      "action": "Upload file",
+      "partial": "%s of %s files uploaded",
+      "success": "%s files uploaded",
+      "title": "Upload a new file"
+    }
+  }
+}

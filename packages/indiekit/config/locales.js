@@ -1,6 +1,7 @@
 export const locales = new Set([
   "de",
   "en",
+  "en-GB",
   "es",
   "es-419",
   "fr",
@@ -31,7 +32,7 @@ export const localeAliases = new Map([
  */
 export const localeFallbacks = {
   "de-*": "de",
-  "en-*": "en",
+  "en-*": "en-GB",
   "es-*": "es-419",
   "fr-*": "fr",
   "hi-*": "hi",
