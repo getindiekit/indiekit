@@ -70,7 +70,6 @@
   },
   "status": {
     "application": {
-      "accessToken": "Token de acesso",
       "authorizationEndpoint": "Endpoint de autorização",
       "installedPlugins": "Plugins instalados",
       "locale": "Idioma",
@@ -100,6 +99,9 @@
       "summaryTitle": "Configurações de publicação",
       "syndicationTargets": "Alvos de sindicação"
     },
-    "title": "Status do servidor"
+    "title": "Status do servidor",
+    "user": {
+      "accessToken": "Token de acesso"
+    }
   }
 }

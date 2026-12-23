@@ -70,7 +70,6 @@
   },
   "status": {
     "application": {
-      "accessToken": "Token voor toegang",
       "authorizationEndpoint": "Autorisatie eindpunt",
       "installedPlugins": "Geïnstalleerde plug-ins",
       "locale": "Taal",
@@ -100,6 +99,9 @@
       "summaryTitle": "Publicatie-instellingen",
       "syndicationTargets": "Syndicatiedoelen"
     },
-    "title": "Status server"
+    "title": "Status server",
+    "user": {
+      "accessToken": "Token voor toegang"
+    }
   }
 }

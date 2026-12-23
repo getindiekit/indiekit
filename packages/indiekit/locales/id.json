@@ -70,7 +70,6 @@
   },
   "status": {
     "application": {
-      "accessToken": "Akses Token",
       "authorizationEndpoint": "Titik akhir Otorisasi",
       "installedPlugins": "Plug-in yang terpasang",
       "locale": "Bahasa",
@@ -100,6 +99,9 @@
       "summaryTitle": "Pengaturan publikasi",
       "syndicationTargets": "Sasaran sindikasi"
     },
-    "title": "Status server"
+    "title": "Status server",
+    "user": {
+      "accessToken": "Akses Token"
+    }
   }
 }

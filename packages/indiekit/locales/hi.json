@@ -70,7 +70,6 @@
   },
   "status": {
     "application": {
-      "accessToken": "ऐक्सेस टोकन",
       "authorizationEndpoint": "ऑथराइज़ेशन एंडपॉइंट",
       "installedPlugins": "इंस्टॉल किए गए प्लग-इन",
       "locale": "भाषा",
@@ -100,6 +99,9 @@
       "summaryTitle": "प्रकाशन सेटिंग",
       "syndicationTargets": "सिंडिकेशन टारगेट"
     },
-    "title": "सर्वर की स्थिति"
+    "title": "सर्वर की स्थिति",
+    "user": {
+      "accessToken": "ऐक्सेस टोकन"
+    }
   }
 }
