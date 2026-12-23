@@ -84,6 +84,15 @@ describe("store-s3", () => {
     });
   });
 
+  it("Throws error creating file the bucket didn’t confirm", async () => {
+    mockS3Client.on(GetObjectCommand).rejects("Couldn’t get object");
+    mockS3Client.on(PutObjectCommand).resolves({});
+
+    await assert.rejects(s3.createFile("foo.md", "foobar"), {
+      message: "S3 store: No ETag returned for foo.md",
+    });
+  });
+
   it("Reads file", async () => {
     mockS3Client.on(GetObjectCommand).resolves({
       // @ts-expect-error: mock only implements `transformToString()`
@@ -115,6 +124,14 @@ describe("store-s3", () => {
 
     await assert.rejects(s3.updateFile("foo.md", ""), {
       message: "S3 store: Couldn’t put object",
+    });
+  });
+
+  it("Throws error updating file the bucket didn’t confirm", async () => {
+    mockS3Client.on(PutObjectCommand).resolves({});
+
+    await assert.rejects(s3.updateFile("foo.md", "foobar"), {
+      message: "S3 store: No ETag returned for foo.md",
     });
   });
 
