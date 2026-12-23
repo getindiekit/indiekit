@@ -1,5 +1,7 @@
 import i18n from "i18n";
 
+import { localeFallbacks } from "../../config/locales.js";
+
 /**
  * Set locale
  * @param {IndiekitInstance} Indiekit - Indiekit instance
@@ -13,6 +15,8 @@ export const internationalisation = (Indiekit) =>
       i18n.configure({
         cookie: "locale",
         defaultLocale: "en",
+        // A region without its own translations uses the closest locale
+        fallbacks: localeFallbacks,
         indent: "  ",
         objectNotation: true,
         queryParameter: "lang",

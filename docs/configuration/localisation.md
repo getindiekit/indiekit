@@ -42,6 +42,10 @@ export default {
 
 :::
 
+### Regional locales
+
+You can include a region in the locale. If Indiekit hasn’t been localised for that region, the closest localisation is used instead. For example, `de-AT` uses `de`, and `es-MX` uses `es-419`. Dates are still formatted for the region you choose.
+
 ## Contribute a new localisation
 
 Localisations are managed using Localazy. If you see a translation that is not quite right, or would like to add support for a new language, create an account and [contribute to the project](https://localazy.com/p/indiekit).

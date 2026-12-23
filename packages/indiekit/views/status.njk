@@ -43,11 +43,11 @@
 {% endset -%}
 
 {%- set localeHtml %}
-  <p>{{ application.localeUsed.split("-") | first | languageName({ capitalize: true }) }}</p>
+  <p>{{ application.localeUsed | languageName({ capitalize: true }) }}</p>
   {% if application.locale and (application.locale !== application.localeUsed) %}
     <p class="summary__note">{{ __("status.application.localeNotAvailable", {
       app: application.name,
-      locale: application.locale.split("-") | first | languageName
+      locale: application.locale | languageName
     }) }}</p>
   {% endif %}
 {% endset -%}
@@ -76,7 +76,7 @@
           text: __("status.publication.locale")
         },
         value: {
-          text: publication.locale.split("-") | first | languageName({ capitalize: true })
+          text: publication.locale | languageName({ capitalize: true })
         }
       }, {
         key: {
