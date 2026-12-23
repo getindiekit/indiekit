@@ -13,6 +13,9 @@ export const jsonFeedController = async (request, response) => {
   const postsCollection = application?.collections?.get("posts");
   const posts = await postsCollection
     .find({
+      "properties.deleted": {
+        $exists: false,
+      },
       "properties.post-status": {
         $ne: "draft",
       },

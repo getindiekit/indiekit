@@ -17,6 +17,9 @@ export const jf2 = async (request, response) => {
   if (postsCollection) {
     posts = await postsCollection
       .find({
+        "properties.deleted": {
+          $exists: false,
+        },
         "properties.post-status": {
           $ne: "draft",
         },
