@@ -70,7 +70,6 @@
   },
   "status": {
     "application": {
-      "accessToken": "Jeton d’accès",
       "authorizationEndpoint": "Endpoint d’autorisation",
       "installedPlugins": "Plug-ins installés",
       "locale": "Langue",
@@ -100,6 +99,10 @@
       "summaryTitle": "Paramètres de publication",
       "syndicationTargets": "Cibles de syndication"
     },
-    "title": "Statut du serveur"
+    "title": "Statut du serveur",
+    "user": {
+      "accessToken": "Jeton d'accès",
+      "summaryTitle": "Utilisateur connecté"
+    }
   }
 }

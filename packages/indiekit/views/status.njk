@@ -191,29 +191,6 @@
         }
       }, {
         key: {
-          text: __("scope.label")
-        },
-        value: {
-          text: permissionsHtml if scope else __("scope.none.label")
-        }
-      }, {
-        key: {
-          id: "access-token",
-          text: __("status.application.accessToken")
-        },
-        value: {
-          text: textarea({
-            classes: "textarea--monospace",
-            describedBy: "access-token",
-            value: token,
-            attributes: {
-              readonly: true,
-              onclick: "this.select();"
-            }
-          })
-        }
-      } if token, {
-        key: {
           text: __("status.application.themeColorScheme")
         },
         value: {
@@ -227,6 +204,37 @@
           text: '<span style="color:' + application.themeColor + '" aria-hidden="true">●</span> ' + application.themeColor
         }
       }]
+    }) }}
+  {% endcall %}
+
+  {% call section({
+    title: __("status.user.summaryTitle")
+  }) %}
+    {{ summary({
+      rows: [{
+        key: {
+          text: __("scope.label")
+        },
+        value: {
+          text: permissionsHtml if scope else __("scope.none.label")
+        }
+      }, {
+        key: {
+          id: "access-token",
+          text: __("status.user.accessToken")
+        },
+        value: {
+          text: textarea({
+            classes: "textarea--monospace",
+            describedBy: "access-token",
+            value: token,
+            attributes: {
+              readonly: true,
+              onclick: "this.select();"
+            }
+          })
+        }
+      } if token]
     }) }}
   {% endcall %}
 {% endblock %}

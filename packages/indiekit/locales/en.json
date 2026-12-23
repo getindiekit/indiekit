@@ -72,7 +72,6 @@
     "title": "Server status",
     "application": {
       "summaryTitle": "Application settings",
-      "accessToken": "Access token",
       "name": "Name",
       "installedPlugins": "Installed plug-ins",
       "locale": "Language",
@@ -97,6 +96,10 @@
       "postTypes": "Post types",
       "store": "Content store",
       "syndicationTargets": "Syndication targets"
+    },
+    "user": {
+      "summaryTitle": "Signed-in user",
+      "accessToken": "Access token"
     }
   }
 }

@@ -70,7 +70,6 @@
   },
   "status": {
     "application": {
-      "accessToken": "访问令牌",
       "authorizationEndpoint": "授权终端节点",
       "installedPlugins": "已安装的插件",
       "locale": "语言",
@@ -100,6 +99,10 @@
       "summaryTitle": "发布设置",
       "syndicationTargets": "内容联合目标"
     },
-    "title": "服务器状态"
+    "title": "服务器状态",
+    "user": {
+      "accessToken": "访问令牌",
+      "summaryTitle": "已登录用户"
+    }
   }
 }

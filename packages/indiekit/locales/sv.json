@@ -70,7 +70,6 @@
   },
   "status": {
     "application": {
-      "accessToken": "Åtkomsttoken",
       "authorizationEndpoint": "Auktoriserings-slutpunkt",
       "installedPlugins": "Installerade plugins",
       "locale": "Språk",
@@ -100,6 +99,10 @@
       "summaryTitle": "Publikationsinställningar",
       "syndicationTargets": "Syndikeringsmål"
     },
-    "title": "Serverstatus"
+    "title": "Serverstatus",
+    "user": {
+      "accessToken": "Åtkomsttoken",
+      "summaryTitle": "Inloggad användare"
+    }
   }
 }
