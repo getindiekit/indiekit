@@ -8,10 +8,10 @@
     },
     "error": {
       "bookmark-of": {
-        "empty": "Insira um endereço da web como %s"
+        "empty": "Digite um endereço da web como %s"
       },
       "name": {
-        "empty": "Introduza um título"
+        "empty": "Digite um título"
       }
     },
     "name": {
@@ -25,9 +25,9 @@
   },
   "status": {
     "bookmarklet": {
-      "guidance": "Arraste este link para a barra de favoritos: %s",
+      "guidance": "Arraste este link para a sua barra de favoritos: %s",
       "label": "Compartilhar página",
-      "title": "Compartilhar bookmarklet"
+      "title": "Bookmarklet de compartilhamento"
     }
   }
 }

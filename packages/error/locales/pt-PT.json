@@ -1,0 +1,40 @@
+{
+  "BadRequestError": {
+    "existingResource": "Já existe um %s neste URL",
+    "invalid": "O pedido não contém um parâmetro obrigatório, inclui um parâmetro ou valor de parâmetro não suportado, repete o mesmo parâmetro, utiliza mais do que um método para incluir um token de acesso ou está malformado de outra forma",
+    "invalidValue": "Valor inválido fornecido para: `%s`",
+    "missingParameter": "Parâmetro em falta: `%s`",
+    "missingProperty": "Nenhum %s incluído no pedido",
+    "missingResource": "Nenhum %s foi encontrado neste URL",
+    "missingToken": "Nenhum bearer token fornecido no pedido",
+    "title": "Pedido incorreto"
+  },
+  "ForbiddenError": {
+    "insufficientScope": "O pedido requer privilégios superiores aos fornecidos pelo token de acesso",
+    "invalidMe": "O URL da publicação não corresponde ao fornecido pelo token de acesso",
+    "invalidRedirect": "Tentativa de redirecionamento inválida",
+    "invalidState": "Valor inválido para `state`",
+    "title": "Proibido"
+  },
+  "NotFoundError": {
+    "page": "Se introduziu um endereço web, verifique se está correto",
+    "record": "Nenhum registo encontrado na base de dados para %s",
+    "title": "Não encontrado"
+  },
+  "NotImplementedError": {
+    "database": "Esta funcionalidade requer uma base de dados",
+    "postType": "Nenhuma configuração fornecida para o tipo de publicação %s",
+    "query": "Consulta não suportada para `{{key}}`: `{{value}}`",
+    "secret": "`SECRET` em falta",
+    "title": "Não implementado"
+  },
+  "UnauthorizedError": {
+    "invalidCode": "O código de autorização fornecido expirou, foi revogado, está malformado ou é inválido por outros motivos",
+    "invalidToken": "O token de acesso fornecido expirou, foi revogado, está malformado ou é inválido por outros motivos",
+    "title": "Não autorizado"
+  },
+  "UnsupportedMediaTypeError": {
+    "title": "Tipo de multimédia não suportado",
+    "type": "O tipo de multimédia %s não é suportado"
+  }
+}

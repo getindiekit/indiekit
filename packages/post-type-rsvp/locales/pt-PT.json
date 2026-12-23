@@ -2,13 +2,13 @@
   "posts": {
     "error": {
       "rsvp": {
-        "empty": "Selecionar resposta"
+        "empty": "Selecione uma resposta"
       }
     },
     "form": {
       "rsvp": {
-        "interested": "Interessado",
-        "label": "Confirmar presença",
+        "interested": "Tenho interesse",
+        "label": "RSVP",
         "maybe": "Talvez",
         "no": "Não",
         "yes": "Sim"

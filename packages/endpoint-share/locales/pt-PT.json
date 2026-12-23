@@ -8,10 +8,10 @@
     },
     "error": {
       "bookmark-of": {
-        "empty": "Digite um endereço da web como %s"
+        "empty": "Introduza um endereço web como %s"
       },
       "name": {
-        "empty": "Digite um título"
+        "empty": "Introduza um título"
       }
     },
     "name": {
@@ -21,13 +21,13 @@
     "syndicate-to": {
       "label": "Distribuir para"
     },
-    "title": "Compartilhar"
+    "title": "Partilhar"
   },
   "status": {
     "bookmarklet": {
-      "guidance": "Arraste este link para a sua barra de favoritos: %s",
-      "label": "Compartilhar página",
-      "title": "Compartilhar marcador"
+      "guidance": "Arraste esta ligação para a sua barra de marcadores: %s",
+      "label": "Partilhar página",
+      "title": "Bookmarklet de partilha"
     }
   }
 }

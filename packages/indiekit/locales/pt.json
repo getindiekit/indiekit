@@ -1,13 +1,13 @@
 {
   "guidance": {
-    "discovery": "Adicione este código ao `<head>` do seu site. As aplicações podem então encontrar o %s e pedir autorização para publicar."
+    "discovery": "Adicione esse código ao `<head>` do seu site. Os aplicativos podem então encontrar o %s e pedir permissão para postar."
   },
   "homepage": {
     "title": "Bem-vindo!"
   },
   "offline": {
-    "description": "Esta página não pode ser exibida porque você está offline no momento.",
-    "title": "Off-line"
+    "description": "Esta página não pode ser exibida porque você está offline.",
+    "title": "Offline"
   },
   "plugin": {
     "options": "Opções"
@@ -20,19 +20,19 @@
       "label": "Gerenciar canais"
     },
     "create": {
-      "label": "Crie postagens"
+      "label": "Criar posts"
     },
     "delete": {
-      "label": "Excluir postagens e mídia"
+      "label": "Excluir posts e mídias"
     },
     "draft": {
-      "label": "Crie e atualize somente rascunhos de publicações"
+      "label": "Criar e atualizar apenas rascunhos de posts"
     },
     "email": {
       "label": "Endereço de e-mail"
     },
     "follow": {
-      "label": "Gerenciar a lista a seguir"
+      "label": "Gerenciar lista de perfis seguidos"
     },
     "label": "Permissões solicitadas",
     "media": {
@@ -42,27 +42,27 @@
       "label": "Silenciar usuários"
     },
     "none": {
-      "label": "Você não tem nenhuma permissão de publicação"
+      "label": "Você não tem permissão para publicar"
     },
     "notSupported": {
       "hint": "Não suportado"
     },
     "profile": {
-      "label": "Informação de Perfil"
+      "label": "Informações do perfil"
     },
     "read": {
-      "label": "Leia canais"
+      "label": "Ler canais"
     },
     "update": {
-      "label": "Atualizar postagens"
+      "label": "Atualizar posts"
     }
   },
   "session": {
     "login": {
       "description": "Faça login para verificar se você possui %s",
-      "me": "Endereço Web",
+      "me": "Endereço web",
       "submit": "Continuar",
-      "title": "Fazer login"
+      "title": "Entrar"
     },
     "logout": {
       "title": "Sair"
@@ -71,19 +71,19 @@
   "status": {
     "application": {
       "authorizationEndpoint": "Endpoint de autorização",
-      "installedPlugins": "Plug-ins instalados",
+      "installedPlugins": "Plugins instalados",
       "locale": "Idioma",
-      "localeNotAvailable": "{{app}} ainda não foi traduzido para {{locale}}",
-      "mediaEndpoint": "Endpoint de mídia",
-      "micropubEndpoint": "Endpoint de Micropub",
+      "localeNotAvailable": "{{app}} não foi traduzido para {{locale}} ainda",
+      "mediaEndpoint": "Media endpoint",
+      "micropubEndpoint": "Endpoint para Micropub ",
       "name": "Nome",
-      "summaryTitle": "Configurações de aplicação",
+      "summaryTitle": "Configurações do aplicativo",
       "themeColor": "Cor do tema",
       "themeColorScheme": "Tema",
       "themeColorSchemeValue": {
-        "automatic": "Automática",
+        "automatic": "Automático",
         "dark": "Escuro",
-        "light": "Luz"
+        "light": "Claro"
       },
       "timeZone": "Fuso horário",
       "version": "Versão"
@@ -91,20 +91,20 @@
     "publication": {
       "channels": "Canais",
       "locale": "Idioma",
-      "me": "Endereço Web",
-      "mediaStore": "Loja de mídia",
-      "postTypes": "Tipos de postagem",
-      "preset": "Pré-ajuste",
-      "store": "Loja de conteúdo",
+      "me": "Endereço web",
+      "mediaStore": "Repositório de mídia",
+      "postTypes": "Tipos de post",
+      "preset": "Predefinição",
+      "store": "Repositório de conteúdo",
       "summaryTitle": "Configurações de publicação",
-      "syndicationTargets": "Locais de distribuição"
+      "syndicationTargets": "Destinos de distribuição"
     },
     "title": "Status do servidor",
     "user": {
       "accessToken": "Token de acesso",
       "name": "Nome",
-      "summaryTitle": "Utilizador conectado",
-      "url": "Endereço Web"
+      "summaryTitle": "Usuário conectado",
+      "url": "Endereço web"
     }
   }
 }

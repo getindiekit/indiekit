@@ -8,9 +8,9 @@
     "form": {
       "event": {
         "all-day": "Todo o dia",
-        "end": "Termina",
+        "end": "Fim",
         "label": "Data e hora",
-        "start": "Começa"
+        "start": "Início"
       }
     }
   }

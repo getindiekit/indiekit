@@ -1,0 +1,110 @@
+{
+  "guidance": {
+    "discovery": "Adicione este código ao `<head>` do seu site. As aplicações poderão então encontrar %s e pedir autorização para publicar."
+  },
+  "homepage": {
+    "title": "Bem-vindo!"
+  },
+  "offline": {
+    "description": "Não é possível apresentar esta página porque está offline.",
+    "title": "Offline"
+  },
+  "plugin": {
+    "options": "Opções"
+  },
+  "scope": {
+    "block": {
+      "label": "Bloquear utilizadores"
+    },
+    "channels": {
+      "label": "Gerir canais"
+    },
+    "create": {
+      "label": "Criar publicações"
+    },
+    "delete": {
+      "label": "Eliminar publicações e multimédia"
+    },
+    "draft": {
+      "label": "Criar e atualizar apenas rascunhos de publicações"
+    },
+    "email": {
+      "label": "Endereço de e-mail"
+    },
+    "follow": {
+      "label": "Gerir lista de perfis seguidos"
+    },
+    "label": "Permissões pedidas",
+    "media": {
+      "label": "Carregar multimédia"
+    },
+    "mute": {
+      "label": "Silenciar utilizadores"
+    },
+    "none": {
+      "label": "Não tem quaisquer permissões de publicação"
+    },
+    "notSupported": {
+      "hint": "Não suportado"
+    },
+    "profile": {
+      "label": "Informações do perfil"
+    },
+    "read": {
+      "label": "Ler canais"
+    },
+    "update": {
+      "label": "Atualizar publicações"
+    }
+  },
+  "session": {
+    "login": {
+      "description": "Inicie sessão para confirmar que %s lhe pertence",
+      "me": "Endereço web",
+      "submit": "Continuar",
+      "title": "Iniciar sessão"
+    },
+    "logout": {
+      "title": "Terminar sessão"
+    }
+  },
+  "status": {
+    "application": {
+      "authorizationEndpoint": "Endpoint de autorização",
+      "installedPlugins": "Plug-ins instalados",
+      "locale": "Idioma",
+      "localeNotAvailable": "{{app}} ainda não foi traduzido para {{locale}}",
+      "mediaEndpoint": "Endpoint de multimédia",
+      "micropubEndpoint": "Endpoint Micropub",
+      "name": "Nome",
+      "summaryTitle": "Definições da aplicação",
+      "themeColor": "Cor do tema",
+      "themeColorScheme": "Tema",
+      "themeColorSchemeValue": {
+        "automatic": "Automático",
+        "dark": "Escuro",
+        "light": "Claro"
+      },
+      "timeZone": "Fuso horário",
+      "version": "Versão"
+    },
+    "publication": {
+      "channels": "Canais",
+      "locale": "Idioma",
+      "me": "Endereço web",
+      "mediaStore": "Repositório de multimédia",
+      "postTypes": "Tipos de publicação",
+      "preset": "Predefinição",
+      "store": "Repositório de conteúdos",
+      "summaryTitle": "Definições da publicação",
+      "syndicationTargets": "Destinos de distribuição"
+    },
+    "title": "Estado do servidor",
+    "user": {
+      "accessToken": "Token de acesso",
+      "name": "Nome",
+      "summaryTitle": "Utilizador com sessão iniciada",
+      "url": "Endereço web"
+    }
+  }
+}

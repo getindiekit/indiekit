@@ -11,7 +11,7 @@ export const locales = new Set([
   "nl",
   "pl",
   "pt",
-  "pt-BR",
+  "pt-PT",
   "sr",
   "sv",
   "zh-Hans-CN",
@@ -24,6 +24,7 @@ export const locales = new Set([
 export const localeAliases = new Map([
   ["en-US", "en"],
   ["es-ES", "es"],
+  ["pt-BR", "pt"],
   ["zh-CN", "zh-Hans-CN"],
 ]);
 
@@ -40,7 +41,7 @@ export const localeFallbacks = {
   "it-*": "it",
   "nl-*": "nl",
   "pl-*": "pl",
-  "pt-*": "pt",
+  "pt-*": "pt-PT",
   "sr-*": "sr",
   "sv-*": "sv",
 };

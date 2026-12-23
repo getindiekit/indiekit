@@ -1,0 +1,58 @@
+{
+  "auth": {
+    "consent": {
+      "authenticate": {
+        "submit": "Iniciar sessão",
+        "text": "Iniciar sessão em {{client}} como {{me}}",
+        "title": "Iniciar sessão"
+      },
+      "authorize": {
+        "submit": "Permitir",
+        "text": "{{client}} está a pedir autorização para aceder a {{me}}",
+        "title": "Autorizar aplicação"
+      },
+      "password": {
+        "label": "Palavra-passe"
+      },
+      "pkce": {
+        "text": "{{client}} não está a utilizar Proof of Key Code Exchange (PKCE), que é mais seguro."
+      },
+      "redirect": "Após a autorização, será redirecionado para %s"
+    },
+    "error": {
+      "password": {
+        "invalid": "Introduza uma palavra-passe válida",
+        "missing": "Introduza uma palavra-passe"
+      }
+    },
+    "guidance": {
+      "authentication": {
+        "redeemCode": "Trocar um código de autorização por um token de acesso",
+        "title": "Obter as permissões de acesso de um utilizador",
+        "verifyToken": "Verificar um token de acesso"
+      },
+      "authorization": {
+        "redeemCode": "Trocar um código de autorização pelo URL do perfil de um utilizador",
+        "requestCode": "Pedir um código de autorização",
+        "requestCodeResponse": "Se o utilizador aprovar o pedido, o endpoint irá gerar um código de autorização e redirecionar de volta para o cliente:",
+        "title": "Obter a identidade de um utilizador"
+      },
+      "discovery": "Para utilizar este endpoint de autenticação, adicione os seguintes valores ao `<head>` do seu site:",
+      "title": "Utilizar este endpoint IndieAuth"
+    },
+    "newPassword": {
+      "password": {
+        "hint": "Introduza uma palavra-passe para autenticar pedidos"
+      },
+      "secret": {
+        "hint": "Utilize o seguinte valor para %s nas suas variáveis de ambiente",
+        "label": "Segredo da palavra-passe"
+      },
+      "setup": {
+        "text": "É necessário um segredo da palavra-passe para que {{app}} possa autenticar pedidos IndieAuth."
+      },
+      "submit": "Gerar segredo da palavra-passe",
+      "title": "Nova palavra-passe"
+    }
+  }
+}
