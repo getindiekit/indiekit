@@ -5,37 +5,42 @@
 const formatters = Object.create(null);
 
 /**
- * Get a capitalized language name in a given locale
- * @param {string} code - ISO 639-1 language code
- * @param {string} locale - Locale to display the name in
- * @returns {string} Language name, or an empty string if the code is invalid
- * @example displayName("de", "fr") => Allemand
+ * Options for displaying a language name
+ * @typedef {object} LanguageNameOptions
+ * @property {boolean} [capitalize] - Capitalize name, for use on its own
+ * @property {string} [locale] - Locale to display the name in
  */
-const displayName = (code, locale) => {
+
+/**
+ * Get a language name
+ *
+ * Names are written as they would be within a sentence, which in many
+ * languages is without a capital letter. Locale defaults to that of the
+ * interface.
+ * @this {{ctx?: {locale?: string}}|void}
+ * @param {string} code - Language tag, i.e. `de` or `pt-BR`
+ * @param {LanguageNameOptions} [options] - Options
+ * @returns {string} Language name, or empty string if code is invalid
+ * @example {{ "de" | languageName }} => German
+ * @example {{ "de" | languageName({ locale: "fr" }) }} => allemand
+ * @example {{ "de" | languageName({ locale: "fr", capitalize: true }) }} => Allemand
+ */
+export function languageName(code, options = {}) {
+  // Nunjucks calls filters with its context as `this`
+  // eslint-disable-next-line unicorn/no-this-outside-of-class
+  const { capitalize, locale = this?.ctx?.locale ?? "en" } = options;
+
   try {
     const formatter = (formatters[locale] ??= new Intl.DisplayNames([locale], {
       type: "language",
       fallback: "none",
     }));
     const name = formatter.of(code) ?? "";
-    return name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
+
+    return capitalize
+      ? name.charAt(0).toLocaleUpperCase(locale) + name.slice(1)
+      : name;
   } catch {
     return "";
   }
-};
-
-/**
- * Get a language name in English
- * @param {string} code - ISO 639-1 language code
- * @returns {string} Language name, or empty string if code is invalid
- * @example languageName("de") => German
- */
-export const languageName = (code) => displayName(code, "en");
-
-/**
- * Get a language’s native name
- * @param {string} code - ISO 639-1 language code
- * @returns {string} Native language name, or empty string if code is invalid
- * @example languageNativeName("de") => Deutsch
- */
-export const languageNativeName = (code) => displayName(code, code);
+}
