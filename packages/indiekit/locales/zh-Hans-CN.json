@@ -70,12 +70,9 @@
   },
   "status": {
     "application": {
-      "authorizationEndpoint": "授权终端节点",
       "installedPlugins": "已安装的插件",
       "locale": "语言",
       "localeNotAvailable": "{{app}} 尚未翻译成 {{locale}}",
-      "mediaEndpoint": "媒体终端节点",
-      "micropubEndpoint": "Micropub 终端节点",
       "name": "名字",
       "summaryTitle": "应用设置",
       "themeColor": "主题颜色",

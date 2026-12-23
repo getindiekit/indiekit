@@ -70,12 +70,9 @@
   },
   "status": {
     "application": {
-      "authorizationEndpoint": "Autorizaciona krajnja tačka",
       "installedPlugins": "Instalirani dodaci",
       "locale": "Jezik",
       "localeNotAvailable": "{{app}} još uvek nije prevedeno u {{locale}}",
-      "mediaEndpoint": "Medijska krajnja tačka",
-      "micropubEndpoint": "Micropub krajnja tačka",
       "name": "Ime",
       "summaryTitle": "Podešavanja aplikacije",
       "themeColor": "Boja teme",

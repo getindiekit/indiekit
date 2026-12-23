@@ -70,12 +70,9 @@
   },
   "status": {
     "application": {
-      "authorizationEndpoint": "Autorisatie eindpunt",
       "installedPlugins": "Geïnstalleerde plug-ins",
       "locale": "Taal",
       "localeNotAvailable": "{{app}} is nog niet vertaald in {{locale}}",
-      "mediaEndpoint": "Media-endpoint",
-      "micropubEndpoint": "Micropub-eindpunt",
       "name": "Naam",
       "summaryTitle": "Applicatie-instellingen",
       "themeColor": "Themakleur",

@@ -70,12 +70,9 @@
   },
   "status": {
     "application": {
-      "authorizationEndpoint": "Titik akhir Otorisasi",
       "installedPlugins": "Plug-in yang terpasang",
       "locale": "Bahasa",
       "localeNotAvailable": "{{app}} belum diterjemahkan ke {{locale}}",
-      "mediaEndpoint": "Titik akhir media",
-      "micropubEndpoint": "Titik akhir Micropub",
       "name": "Nama",
       "summaryTitle": "Pengaturan aplikasi",
       "themeColor": "Warna tema",

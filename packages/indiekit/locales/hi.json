@@ -70,12 +70,9 @@
   },
   "status": {
     "application": {
-      "authorizationEndpoint": "ऑथराइज़ेशन एंडपॉइंट",
       "installedPlugins": "इंस्टॉल किए गए प्लग-इन",
       "locale": "भाषा",
       "localeNotAvailable": "{{app}} का अभी तक {{locale}} में अनुवाद नहीं किया गया है",
-      "mediaEndpoint": "मीडिया एंडपॉइंट",
-      "micropubEndpoint": "Micropub एंडपॉइंट",
       "name": "नाम",
       "summaryTitle": "एप्लिकेशन सेटिंग",
       "themeColor": "थीम का रंग",

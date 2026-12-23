@@ -70,12 +70,9 @@
   },
   "status": {
     "application": {
-      "authorizationEndpoint": "Auktoriserings-slutpunkt",
       "installedPlugins": "Installerade plugins",
       "locale": "Språk",
       "localeNotAvailable": "{{app}} har inte översatts till {{locale}} än",
-      "mediaEndpoint": "Medie-slutpunkt",
-      "micropubEndpoint": "Micropub-slutpunkt",
       "name": "Namn",
       "summaryTitle": "Applikationsinställningar",
       "themeColor": "Temafärg",

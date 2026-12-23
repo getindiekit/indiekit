@@ -70,12 +70,9 @@
   },
   "status": {
     "application": {
-      "authorizationEndpoint": "Punto final de autorización",
       "installedPlugins": "Plug-ins instalados",
       "locale": "Idioma",
       "localeNotAvailable": "{{app}} aún no se ha traducido a {{locale}}",
-      "mediaEndpoint": "Punto final de medios",
-      "micropubEndpoint": "Punto final de Micropub",
       "name": "Nombre",
       "summaryTitle": "Ajustes de la aplicación",
       "themeColor": "Color del tema",
