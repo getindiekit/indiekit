@@ -21,6 +21,9 @@
       },
       "media": {
         "empty": "Enter a file path or web address like %s"
+      },
+      "published": {
+        "empty": "Enter a publication date"
       }
     },
     "status": {

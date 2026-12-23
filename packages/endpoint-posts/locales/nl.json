@@ -26,6 +26,9 @@
       "name": {
         "empty": "Geef een titel in"
       },
+      "published": {
+        "empty": "Voer de publicatiedatum in"
+      },
       "type": {
         "empty": "Selecteer een berichttype"
       },

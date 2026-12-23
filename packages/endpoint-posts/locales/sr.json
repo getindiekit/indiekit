@@ -26,6 +26,9 @@
       "name": {
         "empty": "Unesite naslov"
       },
+      "published": {
+        "empty": "Unesite datum objavljivanja"
+      },
       "type": {
         "empty": "Izaberite vrstu posta"
       },

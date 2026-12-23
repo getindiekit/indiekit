@@ -108,6 +108,15 @@ export default class PostsEndpoint {
         exists: { if: isRequiredField("name") },
         notEmpty: true,
       },
+      published: {
+        errorMessage: localisedMessage("posts.error.published.empty"),
+        exists: {
+          if: /** @type {CustomValidator} */ (
+            (value, { req }) => req.body["publication-date"] === "scheduled"
+          ),
+        },
+        notEmpty: true,
+      },
     };
   }
 

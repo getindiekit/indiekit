@@ -63,8 +63,10 @@ export const formController = {
 
     try {
       const values = request.body;
-      if (values["publication-date"] === "now") {
-        // Remove empty local date value and let server set date
+      if (values["publication-date"] === "now" || !values.published) {
+        // Remove empty local date value and let server set date. A request
+        // that sends no date at all is treated the same way: `Temporal` throws
+        // on an absent or empty value, which would be a 500 rather than a post
         delete values.published;
       } else {
         // Add timezone designator to local date value

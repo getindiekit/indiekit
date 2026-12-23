@@ -26,6 +26,9 @@
       "name": {
         "empty": "Digite um título"
       },
+      "published": {
+        "empty": "Insira uma data de publicação"
+      },
       "type": {
         "empty": "Selecione um tipo de post"
       },

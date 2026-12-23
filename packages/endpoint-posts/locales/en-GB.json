@@ -26,6 +26,9 @@
       "name": {
         "empty": "Enter a title"
       },
+      "published": {
+        "empty": "Enter a publication date"
+      },
       "type": {
         "empty": "Select a post type"
       },

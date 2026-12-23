@@ -26,6 +26,9 @@
       "name": {
         "empty": "Masukkan judul"
       },
+      "published": {
+        "empty": "Masukkan tanggal terbit"
+      },
       "type": {
         "empty": "Pilih Jenis Postingan"
       },

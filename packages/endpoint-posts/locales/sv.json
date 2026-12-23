@@ -26,6 +26,9 @@
       "name": {
         "empty": "Ange en titel"
       },
+      "published": {
+        "empty": "Ange publiceringsdatum"
+      },
       "type": {
         "empty": "Välj en inläggstyp"
       },
