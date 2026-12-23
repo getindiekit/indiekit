@@ -14,4 +14,15 @@ describe("frontend/lib/sanitizer", () => {
       "bar",
     ]);
   });
+
+  it("Splits comma-separated values submitted as a single tag", () => {
+    assert.deepEqual(
+      tagInputSanitizer.customSanitizer(`["foo, bar","baz","bar"]`),
+      ["foo", "bar", "baz"],
+    );
+  });
+
+  it("Keeps a value that is also valid JSON as text", () => {
+    assert.deepEqual(tagInputSanitizer.customSanitizer("2026"), ["2026"]);
+  });
 });
