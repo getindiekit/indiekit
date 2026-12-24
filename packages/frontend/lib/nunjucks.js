@@ -6,7 +6,7 @@ import * as filters from "./filters/index.js";
 import * as globals from "./globals/index.js";
 
 /**
- * @param {Application} app - Express
+ * @param {Application} [app] - Express
  * @returns {Environment} Nunjucks environment
  */
 export const templates = (app) => {
