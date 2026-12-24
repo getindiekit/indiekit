@@ -50,7 +50,7 @@ describe("endpoint-microsub POST /microsub?action=channels (order)", () => {
       response.body.channels.map(
         (/** @type {MicrosubChannel} */ channel) => channel.name,
       ),
-      ["Third", "First", "Second"],
+      ["Notifications", "Third", "First", "Second"],
     );
   });
 
@@ -63,7 +63,7 @@ describe("endpoint-microsub POST /microsub?action=channels (order)", () => {
       response.body.channels.map(
         (/** @type {MicrosubChannel} */ channel) => channel.name,
       ),
-      ["Third", "First", "Second"],
+      ["Notifications", "Third", "First", "Second"],
     );
   });
 

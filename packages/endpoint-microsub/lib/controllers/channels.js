@@ -10,6 +10,7 @@ import {
   createChannel,
   updateChannel,
   deleteChannel,
+  ensureNotificationsChannel,
   reorderChannels,
 } from "../storage/channels.js";
 import {
@@ -27,6 +28,7 @@ import {
 export async function list(request, response) {
   const { application, publication } = request.app.locals;
 
+  await ensureNotificationsChannel(application, publication.me);
   const channels = await getChannels(application, publication.me);
 
   response.json({ channels });
@@ -68,6 +70,7 @@ export async function action(request, response) {
 
     await reorderChannels(application, channelUids, userId);
 
+    await ensureNotificationsChannel(application, userId);
     const channels = await getChannels(application, userId);
     return void response.json({ channels });
   }
