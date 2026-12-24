@@ -43,7 +43,7 @@ export async function action(request, response) {
   const { application, publication } = request.app.locals;
   const { __ } = response.locals;
   const userId = publication.me;
-  const { method, name, uid } = request.body;
+  const { channel: uid, method, name } = request.body;
 
   // Delete channel
   if (method === "delete") {
