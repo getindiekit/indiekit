@@ -16,6 +16,11 @@
       "other": "%s parole"
     }
   },
+  "colorInput": {
+    "none": "Nessun colore",
+    "pick": "Scegli colore",
+    "use": "Usa colore"
+  },
   "error": "Errore",
   "errorSummary": {
     "title": "C'è un problema"

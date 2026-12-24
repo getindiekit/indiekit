@@ -16,6 +16,11 @@
       "other": "%s woorden"
     }
   },
+  "colorInput": {
+    "none": "Geen kleur",
+    "pick": "Kleur kiezen",
+    "use": "Kleur gebruiken"
+  },
   "error": "Fout",
   "errorSummary": {
     "title": "Er is een probleem"

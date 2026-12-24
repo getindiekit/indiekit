@@ -1,0 +1,50 @@
+{% from "../error-message/macro.njk" import errorMessage with context %}
+{% from "../field/macro.njk" import field with context %}
+{% from "../fieldset/macro.njk" import fieldset with context %}
+{% from "../hint/macro.njk" import hint with context %}
+{% set id = opts.id or opts.name | slugify({ decamelize: true }) %}
+{% set hintId = id + "-hint" if opts.hint else "" %}
+{% set errorId = id + "-error" if opts.errorMessage else "" %}
+{% set describedBy = (hintId + " " + errorId) | trim %}
+{% call field({
+  element: "color-input-field",
+  classes: opts.field.classes,
+  attributes: {
+    "default-color": opts.defaultColor,
+    "i18n-none": __("colorInput.none")
+  },
+  errorMessage: opts.errorMessage
+}) %}
+{% call fieldset({
+  describedBy: describedBy,
+  legend: opts.label,
+  optional: opts.optional
+}) %}
+  {{ hint({
+    id: hintId,
+    text: opts.hint
+  }) if opts.hint }}
+  {{ errorMessage({
+    id: errorId,
+    classes: opts.errorMessage.classes,
+    attributes: opts.errorMessage.attributes,
+    text: opts.errorMessage.text,
+    visuallyHiddenText: opts.errorMessage.visuallyHiddenText
+  }) if opts.errorMessage }}
+  <input class="{{ classes("input", opts) }} color-input" id="{{ id }}" name="{{ opts.name }}" type="text"
+    {%- if opts.value %} value="{{ opts.value }}"{% endif %}
+    {%- if opts.label %} aria-label="{{ opts.label }}"{% endif %} autocapitalize="none" autocomplete="off" placeholder="#rrggbb" spellcheck="false"
+    {{- attributes(opts.attributes) }}>
+  <template id="color-input-button">
+    <button class="color-input__button" type="button">
+      <span class="color-input__swatch"></span>
+      <span class="-!-visually-hidden">{{ __("colorInput.pick") }}</span>
+    </button>
+  </template>
+  <template id="color-input-controls">
+    <label class="color-input__value" for="{{ id }}-picker"></label>
+    <input class="color-input__switch" id="{{ id }}-switch" type="checkbox" role="switch" switch>
+    <label class="-!-visually-hidden" for="{{ id }}-switch">{{ __("colorInput.use") }}</label>
+  </template>
+{% endcall %}
+{% endcall %}

@@ -16,6 +16,11 @@
       "other": "Liczba słów: %s"
     }
   },
+  "colorInput": {
+    "none": "Brak koloru",
+    "pick": "Wybierz kolor",
+    "use": "Użyj koloru"
+  },
   "error": "Błąd",
   "errorSummary": {
     "title": "Wystąpił problem"
