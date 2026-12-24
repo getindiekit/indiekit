@@ -6,7 +6,7 @@
     "missingParameter": "Fehlender Parameter: `%s`",
     "missingProperty": "Kein %s in der Anfrage enthalten",
     "missingResource": "Unter dieser URL wurde kein %s gefunden",
-    "missingToken": "Auf Anfrage wurde kein Inhaber-Token bereitgestellt",
+    "missingToken": "Die Anfrage enthält kein Bearer-Token",
     "title": "Schlechte Anfrage"
   },
   "ForbiddenError": {
@@ -17,15 +17,15 @@
     "title": "Verboten"
   },
   "NotFoundError": {
-    "page": "Wenn Sie eine Webadresse eingegeben haben, überprüfen Sie bitte, ob sie korrekt war",
+    "page": "Wenn du eine Webadresse eingegeben hast, überprüfe bitte, ob sie korrekt ist",
     "record": "Kein Datenbankeintrag für %s gefunden",
     "title": "Nicht gefunden"
   },
   "NotImplementedError": {
     "database": "Für diese Funktion ist eine Datenbank erforderlich",
-    "postType": "Keine Konfiguration für den Posttyp %s bereitgestellt",
+    "postType": "Keine Konfiguration für den Beitragstyp %s bereitgestellt",
     "query": "Nicht unterstützte Abfrage für `{{key}}`: `{{value}}`",
-    "secret": "Fehlt `SECRET`",
+    "secret": "`SECRET` fehlt",
     "title": "Nicht implementiert"
   },
   "UnauthorizedError": {

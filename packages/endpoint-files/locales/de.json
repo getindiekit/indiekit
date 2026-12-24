@@ -3,17 +3,17 @@
     "delete": {
       "action": "Datei löschen",
       "cancel": "Nein – zurück zur Datei",
-      "note": "Möglicherweise ist es weiterhin in Ihrem Inhaltsspeicher (%s) zugänglich oder wiederherstellbar.",
+      "note": "Möglicherweise ist sie weiterhin in deinem Inhaltsspeicher (%s) zugänglich oder wiederherstellbar.",
       "submit": "Ja – lösche diese Datei",
-      "title": "Möchten Sie diese Datei wirklich löschen?"
+      "title": "Möchtest du diese Datei wirklich löschen?"
     },
     "error": {
       "file": {
-        "empty": "Wählen Sie eine Datei zum Hochladen aus"
+        "empty": "Datei zum Hochladen auswählen"
       }
     },
     "file": {
-      "download": "Download-Datei",
+      "download": "Datei herunterladen",
       "properties": "Eigenschaften"
     },
     "files": {
@@ -32,7 +32,7 @@
       "action": "Datei hochladen",
       "partial": "%s von %s Dateien hochgeladen",
       "success": "%s Dateien hochgeladen",
-      "title": "Laden Sie eine neue Datei hoch"
+      "title": "Neue Datei hochladen"
     }
   }
 }

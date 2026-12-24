@@ -3,7 +3,7 @@
     "consent": {
       "authenticate": {
         "submit": "Anmelden",
-        "text": "Melden Sie sich bei {{client}} als {{me}} an",
+        "text": "Melde dich bei {{client}} als {{me}} an",
         "title": "Anmelden"
       },
       "authorize": {
@@ -17,36 +17,36 @@
       "pkce": {
         "text": "{{client}} verwendet keinen Proof of Key Code Exchange (PKCE), der sicherer ist."
       },
-      "redirect": "Nach der Autorisierung werden Sie zu %s weitergeleitet"
+      "redirect": "Nach der Autorisierung wirst du zu %s weitergeleitet"
     },
     "error": {
       "password": {
-        "invalid": "Geben Sie ein gültiges passwort ein",
-        "missing": "Geben Sie ein Passwort ein"
+        "invalid": "Gültiges Passwort eingeben",
+        "missing": "Passwort eingeben"
       }
     },
     "guidance": {
       "authentication": {
         "redeemCode": "Einen Autorisierungscode gegen ein Zugriffstoken einlösen",
-        "title": "Holen Sie sich die Zugriffsberechtigungen eines Benutzers",
+        "title": "Zugriffsberechtigungen eines Benutzers abrufen",
         "verifyToken": "Ein Zugriffstoken verifizieren"
       },
       "authorization": {
         "redeemCode": "Einen Autorisierungscode für die Profil-URL eines Benutzers einlösen",
-        "requestCode": "Fordern Sie einen Autorisierungscode an",
+        "requestCode": "Autorisierungscode anfordern",
         "requestCodeResponse": "Wenn der Benutzer die Anfrage genehmigt, generiert der Endpunkt einen Autorisierungscode und leitet ihn zurück zum Client:",
-        "title": "Holen Sie sich die Identität eines Benutzers"
+        "title": "Identität eines Benutzers abrufen"
       },
-      "discovery": "Um diesen Authentifizierungsendpunkt zu verwenden, fügen Sie die folgenden Werte zum `<head>` Ihrer Website hinzu:",
+      "discovery": "Um diesen Authentifizierungsendpunkt zu verwenden, füge die folgenden Werte zum `<head>` deiner Website hinzu:",
       "title": "Verwenden dieses IndieAuth-Endpunkts"
     },
     "newPassword": {
       "password": {
-        "hint": "Geben Sie ein Passwort ein, das für die Authentifizierung von Anfragen verwendet werden soll"
+        "hint": "Passwort zum Authentifizieren von Anfragen eingeben"
       },
       "secret": {
-        "hint": "Verwenden Sie den folgenden Wert für %s in Ihren Umgebungsvariablen",
-        "label": "Passwort geheim"
+        "hint": "Verwende den folgenden Wert für %s in deinen Umgebungsvariablen",
+        "label": "Geheimes Passwort"
       },
       "setup": {
         "text": "Ein geheimes Passwort ist erforderlich, bevor {{app}} IndieAuth-Anfragen authentifizieren kann."

@@ -2,7 +2,7 @@
   "posts": {
     "error": {
       "mp-photo-alt": {
-        "empty": "Geben Sie eine Beschreibung dieses Fotos ein"
+        "empty": "Fotobeschreibung eingeben"
       }
     },
     "form": {
@@ -11,7 +11,7 @@
       },
       "photo": {
         "label": "Fotos",
-        "name": "foto"
+        "name": "Foto"
       }
     }
   }

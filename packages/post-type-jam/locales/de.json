@@ -3,10 +3,10 @@
     "error": {
       "jam": {
         "author": {
-          "empty": "Tragen Sie einen Künstler ein"
+          "empty": "Künstler eingeben"
         },
         "name": {
-          "empty": "Gib einen Songtitel ein"
+          "empty": "Songtitel eingeben"
         }
       }
     },
@@ -14,7 +14,7 @@
       "jam-of": {
         "author": "Künstler",
         "label": "Jam von",
-        "name": "Song Titel",
+        "name": "Songtitel",
         "url": "URL"
       }
     }

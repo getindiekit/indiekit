@@ -1,6 +1,6 @@
 {
   "addAnother": {
-    "add": "Füge ein weiteres %s hinzu",
+    "add": "%s hinzufügen",
     "delete": "Löschen"
   },
   "backLink": {
@@ -8,12 +8,12 @@
   },
   "characterCount": {
     "char": {
-      "one": "%s Charakter",
-      "other": "%s Charaktere"
+      "one": "%s Zeichen",
+      "other": "%s Zeichen"
     },
     "word": {
       "one": "%s Wort",
-      "other": "%s Worte"
+      "other": "%s Wörter"
     }
   },
   "error": "Fehler",
@@ -39,13 +39,13 @@
     "title": "Datei auswählen"
   },
   "noValue": "Nicht festgelegt",
-  "optionalValue": "(fakultativ)",
+  "optionalValue": "(optional)",
   "pagination": {
     "defaultType": "Ergebnisse",
     "item": "Seite %s",
     "next": "Weiter %s",
-    "page": "seite",
-    "previous": "Frühere %s"
+    "page": "Seite",
+    "previous": "Zurück %s"
   },
   "skipLink": {
     "text": "Zum Inhalt springen"
@@ -53,15 +53,15 @@
   "success": "Erfolgreich",
   "tagInput": {
     "added": "{{tag}} {{name}} hinzugefügt.",
-    "defaultTag": "Etikett",
+    "defaultTag": "Schlagwort",
     "defaultTags": "Schlagwörter",
     "delete": "{{tag}} {{name}} löschen.",
     "deleted": "{{tag}} {{name}} gelöscht.",
-    "edit": "Bearbeiten {{tag}}.",
-    "instruction": "{{list}} {{tags}}. Benutze die linke und rechte Pfeiltaste, um zu navigieren, Eingabe oder Tabulator, um {{tags}} zu erstellen, und lösche, um {{tags}} zu löschen.",
+    "edit": "{{tag}} bearbeiten.",
+    "instruction": "{{list}} {{tags}}. Verwende die linke und rechte Pfeiltaste zum Navigieren, Eingabe oder Tab zum Erstellen und Entf zum Löschen von {{tags}}.",
     "noneSelected": "Keine {{tags}} ausgewählt.",
-    "placeholder": "Hinzufügen {{tags}}",
-    "selected": "{{tag}} {{name}} ausgewählt. Drücken Sie die Eingabetaste, um zu bearbeiten, und löschen Sie, um zu löschen.",
+    "placeholder": "{{tags}} hinzufügen",
+    "selected": "{{tag}} {{name}} ausgewählt. Drücke die Eingabetaste zum Bearbeiten oder Entf zum Löschen.",
     "updated": "{{tag}} wurde auf {{name}} aktualisiert."
   },
   "timeZoneInput": {

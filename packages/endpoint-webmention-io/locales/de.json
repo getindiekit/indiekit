@@ -1,11 +1,11 @@
 {
   "webmention-io": {
     "mention": {
-      "bookmark-of": "mit einem Lesezeichen versehen %s",
+      "bookmark-of": "hat %s als Lesezeichen gespeichert",
       "in-reply-to": "antwortete auf %s",
-      "like-of": "gemocht %s",
-      "mention-of": "erwähnt %s",
-      "repost-of": "neu gepostet %s",
+      "like-of": "hat %s gelikt",
+      "mention-of": "hat %s erwähnt",
+      "repost-of": "hat %s repostet",
       "rsvp": "antwortete auf %s"
     },
     "title": "Webmentions",

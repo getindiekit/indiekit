@@ -8,7 +8,7 @@
     },
     "error": {
       "bookmark-of": {
-        "empty": "Geben Sie eine Webadresse wie %s"
+        "empty": "Webadresse wie %s eingeben"
       },
       "name": {
         "empty": "Titel eingeben"
@@ -19,15 +19,15 @@
     },
     "submit": "Veröffentlichen",
     "syndicate-to": {
-      "label": "Syndikat zu"
+      "label": "Syndizieren an"
     },
     "title": "Teilen"
   },
   "status": {
     "bookmarklet": {
-      "guidance": "Ziehen Sie diesen Link in Ihre Lesezeichenleiste: %s",
+      "guidance": "Ziehe diesen Link in deine Lesezeichenleiste: %s",
       "label": "Seite teilen",
-      "title": "Teilen bookmarklet"
+      "title": "Bookmarklet zum Teilen"
     }
   }
 }

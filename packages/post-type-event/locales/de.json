@@ -2,7 +2,7 @@
   "posts": {
     "error": {
       "start": {
-        "empty": "Geben Sie ein Startdatum ein"
+        "empty": "Startdatum eingeben"
       }
     },
     "form": {

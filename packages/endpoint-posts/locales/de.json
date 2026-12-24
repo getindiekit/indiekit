@@ -6,34 +6,34 @@
     },
     "delete": {
       "action": "Beitrag löschen",
-      "cancel": "Nein — zurück zur Post",
+      "cancel": "Nein – zurück zum Beitrag",
       "submit": "Ich bin mir sicher — lösche diesen Beitrag",
       "title": "Möchtest du diesen Beitrag wirklich löschen?"
     },
     "error": {
       "content": {
-        "empty": "Geben Sie einige Inhalte ein"
+        "empty": "Inhalt eingeben"
       },
       "featured-alt": {
-        "empty": "Geben Sie eine Beschreibung dieses Bildes ein"
+        "empty": "Bildbeschreibung eingeben"
       },
       "geo": {
-        "invalid": "Geben Sie gültige Koordinaten ein"
+        "invalid": "Gültige Koordinaten eingeben"
       },
       "media": {
-        "empty": "Geben Sie einen Dateipfad oder eine Webadresse wie %s ein"
+        "empty": "Dateipfad oder Webadresse wie %s eingeben"
       },
       "name": {
         "empty": "Titel eingeben"
       },
       "published": {
-        "empty": "Geben Sie ein Veröffentlichungsdatum ein"
+        "empty": "Veröffentlichungsdatum eingeben"
       },
       "type": {
-        "empty": "Wählen Sie einen Beitragstyp"
+        "empty": "Beitragstyp auswählen"
       },
       "url": {
-        "empty": "Geben Sie eine Webadresse wie %s"
+        "empty": "Webadresse wie %s eingeben"
       }
     },
     "form": {
@@ -41,7 +41,7 @@
       "back": "Beitragstyp ändern",
       "cancel": "Abbrechen",
       "category": {
-        "hint": "Trennen Sie jede Kategorie durch ein Komma",
+        "hint": "Kategorien durch Kommas trennen",
         "label": "Kategorien",
         "tag": "Kategorie"
       },
@@ -51,7 +51,7 @@
       "continue": "Fortsetzen",
       "featured": {
         "alt": "Barrierefreie Beschreibung",
-        "label": "Ausgewähltes Bild"
+        "label": "Beitragsbild"
       },
       "geo": {
         "hint": "Breitengrad und Längengrad, zum Beispiel %s",
@@ -75,7 +75,7 @@
         "label": "Slug"
       },
       "mp-syndicate-to": {
-        "label": "Syndikat zu"
+        "label": "Syndizieren an"
       },
       "name": {
         "label": "Titel"
@@ -88,7 +88,7 @@
         "scheduled": "Bestimmtes Datum und Uhrzeit"
       },
       "summary": {
-        "label": "Übersicht"
+        "label": "Zusammenfassung"
       },
       "update": "Beitrag aktualisieren",
       "updateDraft": "Entwurf aktualisieren",
@@ -101,7 +101,7 @@
     },
     "post": {
       "properties": "Eigenschaften",
-      "syndicate": "Syndikatsposten"
+      "syndicate": "Beitrag syndizieren"
     },
     "posts": {
       "count": {
@@ -127,13 +127,13 @@
       "public": "Öffentlich",
       "published": "Veröffentlicht",
       "syndicated": "Syndiziert",
-      "unlisted": "Nicht gelistete"
+      "unlisted": "Nicht gelistet"
     },
     "title": "Beiträge",
     "undelete": {
       "action": "Beitrag wiederherstellen",
       "submit": "Ich bin sicher – diesen Beitrag wiederherstellen",
-      "title": "Möchten Sie diesen Beitrag wirklich wiederherstellen?"
+      "title": "Möchtest du diesen Beitrag wirklich wiederherstellen?"
     },
     "update": {
       "action": "Beitrag bearbeiten",

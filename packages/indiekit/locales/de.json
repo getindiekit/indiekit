@@ -1,12 +1,12 @@
 {
   "guidance": {
-    "discovery": "Fügen Sie diesen Code in den `<head>` Ihrer Website ein. Apps können dann %s finden und um Erlaubnis zum Veröffentlichen bitten."
+    "discovery": "Füge diesen Code in den `<head>` deiner Website ein. Apps können dann %s finden und um Erlaubnis zum Veröffentlichen bitten."
   },
   "homepage": {
     "title": "Willkommen!"
   },
   "offline": {
-    "description": "Diese Seite kann nicht angezeigt werden, da Sie derzeit offline sind.",
+    "description": "Diese Seite kann nicht angezeigt werden, da du derzeit offline bist.",
     "title": "Offline"
   },
   "plugin": {
@@ -14,7 +14,7 @@
   },
   "scope": {
     "block": {
-      "label": "Nutzer blockieren"
+      "label": "Benutzer blockieren"
     },
     "channels": {
       "label": "Kanäle verwalten"
@@ -32,7 +32,7 @@
       "label": "E-Mail-Adresse"
     },
     "follow": {
-      "label": "Verwalten Sie folgende Liste"
+      "label": "Abonnements verwalten"
     },
     "label": "Angeforderte Berechtigungen",
     "media": {
@@ -42,7 +42,7 @@
       "label": "Benutzer stummschalten"
     },
     "none": {
-      "label": "Sie haben keine Veröffentlichungsberechtigungen"
+      "label": "Du hast keine Veröffentlichungsberechtigungen"
     },
     "notSupported": {
       "hint": "Nicht unterstützt"
@@ -59,7 +59,7 @@
   },
   "session": {
     "login": {
-      "description": "Melden Sie sich an, um zu überprüfen, ob Sie Eigentümer sind %s",
+      "description": "Melde dich an, um zu bestätigen, dass %s dir gehört",
       "me": "Webadresse",
       "submit": "Fortsetzen",
       "title": "Anmelden"
@@ -75,12 +75,12 @@
       "localeNotAvailable": "{{app}} wurde noch nicht in {{locale}} übersetzt",
       "name": "Name",
       "summaryTitle": "Anwendungseinstellungen",
-      "themeColor": "Themenfarbe",
-      "themeColorScheme": "Thema",
+      "themeColor": "Designfarbe",
+      "themeColorScheme": "Design",
       "themeColorSchemeValue": {
         "automatic": "Automatisch",
         "dark": "Dunkel",
-        "light": "Licht"
+        "light": "Hell"
       },
       "timeZone": "Zeitzone",
       "version": "Version"
@@ -96,9 +96,9 @@
       "summaryTitle": "Veröffentlichungseinstellungen",
       "syndicationTargets": "Syndikationsziele"
     },
-    "title": "Server Status",
+    "title": "Serverstatus",
     "user": {
-      "accessToken": "Zugangstoken",
+      "accessToken": "Zugriffstoken",
       "name": "Name",
       "summaryTitle": "Angemeldeter Benutzer",
       "url": "Webadresse"
