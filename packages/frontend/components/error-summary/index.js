@@ -76,6 +76,15 @@ export const ErrorSummaryComponent = class extends HTMLElement {
       return false;
     }
 
+    // Following the link would have revealed a target inside a closed
+    // disclosure. Cancelling that navigation leaves the target hidden, where it
+    // can be neither focused nor measured, so reveal it the same way
+    for (const $details of document.querySelectorAll("details")) {
+      if ($details.contains($input)) {
+        $details.open = true;
+      }
+    }
+
     const legendOrLabel = this.getAssociatedLegendOrLabel($input);
     if (!legendOrLabel) {
       return false;
