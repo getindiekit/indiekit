@@ -1,11 +1,11 @@
 {
   "webmention-io": {
     "mention": {
-      "bookmark-of": "gemarkeerd als bladwijzer %s",
+      "bookmark-of": "heeft %s als bladwijzer opgeslagen",
       "in-reply-to": "antwoordde op %s",
-      "like-of": "vond leuk %s",
-      "mention-of": "genoemd %s",
-      "repost-of": "opnieuw gepost %s",
+      "like-of": "heeft %s geliket",
+      "mention-of": "heeft %s genoemd",
+      "repost-of": "heeft %s gerepost",
       "rsvp": "reageerde op %s"
     },
     "title": "Webmentions",

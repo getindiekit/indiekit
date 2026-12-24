@@ -20,10 +20,10 @@
       "label": "Kanalen beheren"
     },
     "create": {
-      "label": "Posten maken"
+      "label": "Posts maken"
     },
     "delete": {
-      "label": "Verwijder posten en media"
+      "label": "Posts en media verwijderen"
     },
     "draft": {
       "label": "Maak en update alleen conceptposts"
@@ -32,7 +32,7 @@
       "label": "Emailadres"
     },
     "follow": {
-      "label": "De volgende lijst beheren"
+      "label": "Volglijst beheren"
     },
     "label": "Permissies gevraagd",
     "media": {
@@ -54,12 +54,12 @@
       "label": "Kanalen lezen"
     },
     "update": {
-      "label": "Posten updaten"
+      "label": "Posts bijwerken"
     }
   },
   "session": {
     "login": {
-      "description": "Meld je aan om te verifiëren dat je de eigenaar bent %s",
+      "description": "Meld je aan om te verifiëren dat je de eigenaar bent van %s",
       "me": "Webadres",
       "submit": "Doorgaan",
       "title": "Inloggen"
@@ -89,16 +89,16 @@
       "channels": "Kanalen",
       "locale": "Taal",
       "me": "Webadres",
-      "mediaStore": "Mediawinkel",
-      "postTypes": "Artikeltype",
+      "mediaStore": "Mediaopslag",
+      "postTypes": "Posttypen",
       "preset": "Vooringestelde",
-      "store": "Content store",
+      "store": "Inhoudsopslag",
       "summaryTitle": "Publicatie-instellingen",
       "syndicationTargets": "Syndicatiedoelen"
     },
     "title": "Status server",
     "user": {
-      "accessToken": "Token voor toegang",
+      "accessToken": "Toegangstoken",
       "name": "Naam",
       "summaryTitle": "Ingelogde gebruiker",
       "url": "Webadres"

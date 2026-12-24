@@ -6,7 +6,7 @@
     "missingParameter": "Ontbrekende parameter: `%s`",
     "missingProperty": "Geen %s opgenomen in verzoek",
     "missingResource": "Er is geen %s gevonden op deze URL",
-    "missingToken": "Geen token aan toonder verstrekt op verzoek",
+    "missingToken": "Geen bearer-token meegestuurd met het verzoek",
     "title": "Slecht verzoek"
   },
   "ForbiddenError": {
@@ -29,7 +29,7 @@
     "title": "Niet geïmplementeerd"
   },
   "UnauthorizedError": {
-    "invalidCode": "De verstrekte autorisatie code is verlopen, intrekken, onjuist gevormd of om andere redenen ongeldig",
+    "invalidCode": "De verstrekte autorisatiecode is verlopen, ingetrokken, misvormd of om andere redenen ongeldig",
     "invalidToken": "Het verstrekte toegangstoken is verlopen, ingetrokken, misvormd of ongeldig",
     "title": "Ongeautoriseerd"
   },

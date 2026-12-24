@@ -18,7 +18,7 @@
   },
   "error": "Fout",
   "errorSummary": {
-    "title": "Er is een Probleem"
+    "title": "Er is een probleem"
   },
   "fileInput": {
     "uploadFile": "Upload bestand…",
@@ -48,7 +48,7 @@
     "previous": "Vorige %s"
   },
   "skipLink": {
-    "text": "Skip naar content"
+    "text": "Naar inhoud"
   },
   "success": "Succes",
   "tagInput": {
@@ -58,10 +58,10 @@
     "delete": "{{tag}} {{name}} verwijderen.",
     "deleted": "{{tag}} {{name}} verwijderd.",
     "edit": "{{tag}} bewerken.",
-    "instruction": "{{list}} {{tags}}. Gebruik de linker- en rechterpijltoetsen om te navigeren, enter of tab om te creëren, verwijder om {{tags}} te verwijderen.",
+    "instruction": "{{list}} {{tags}}. Gebruik de pijltoetsen links en rechts om te navigeren, Enter of Tab om toe te voegen en Delete om {{tags}} te verwijderen.",
     "noneSelected": "Geen {{tags}} geselecteerd.",
     "placeholder": "{{tags}} toevoegen",
-    "selected": "{{tag}} {{name}} geselecteerd. Druk op enter om te bewerken, verwijder om te verwijderen.",
+    "selected": "{{tag}} {{name}} geselecteerd. Druk op Enter om te bewerken of op Delete om te verwijderen.",
     "updated": "{{tag}} geüpdatet naar {{name}}."
   },
   "timeZoneInput": {

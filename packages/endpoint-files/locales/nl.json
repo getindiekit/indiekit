@@ -3,9 +3,9 @@
     "delete": {
       "action": "Verwijder bestand",
       "cancel": "Nee – terug naar bestand",
-      "note": "Het is mogelijk nog steeds toegankelijk of kan worden hersteld in uw inhoudswinkel (%s).",
+      "note": "Het is mogelijk nog steeds toegankelijk of kan worden hersteld vanuit je inhoudsopslag (%s).",
       "submit": "Ja – verwijder dit bestand",
-      "title": "Weet u zeker dat u dit bestand wilt verwijderen?"
+      "title": "Weet je zeker dat je dit bestand wilt verwijderen?"
     },
     "error": {
       "file": {

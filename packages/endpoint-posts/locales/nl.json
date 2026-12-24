@@ -2,13 +2,13 @@
   "posts": {
     "create": {
       "action": "Nieuwe post",
-      "title": "Maak een nieuw %s post"
+      "title": "Nieuwe %s post maken"
     },
     "delete": {
       "action": "Post verwijderen",
       "cancel": "Nee — ga terug naar de post",
-      "submit": "Ik weet het zeker — verwijder dit post",
-      "title": "Bent u zeker dat u dit post wilt verwijderen?"
+      "submit": "Ik weet het zeker – verwijder deze post",
+      "title": "Weet je zeker dat je deze post wilt verwijderen?"
     },
     "error": {
       "content": {
@@ -30,7 +30,7 @@
         "empty": "Voer de publicatiedatum in"
       },
       "type": {
-        "empty": "Selecteer een berichttype"
+        "empty": "Selecteer een posttype"
       },
       "url": {
         "empty": "Voer een webadres in zoals %s"
@@ -38,7 +38,7 @@
     },
     "form": {
       "advancedOptions": "Geavanceerde opties",
-      "back": "Berichttype wijzigen",
+      "back": "Posttype wijzigen",
       "cancel": "Annuleren",
       "category": {
         "hint": "Scheid elke categorie van elkaar met een komma",
@@ -54,7 +54,7 @@
         "label": "Uitgelichte afbeelding"
       },
       "geo": {
-        "hint": "Lengte- en breedtegraad, bijvoorbeeld %s",
+        "hint": "Breedte- en lengtegraad, bijvoorbeeld %s",
         "label": "Locatiecoördinaten"
       },
       "location": {
@@ -75,7 +75,7 @@
         "label": "URL-slug"
       },
       "mp-syndicate-to": {
-        "label": "Syndicaat voor"
+        "label": "Syndiceren naar"
       },
       "name": {
         "label": "Titel"
@@ -83,7 +83,7 @@
       "publish": "Post publiceren",
       "publishDraft": "Concept opslaan",
       "published": {
-        "label": "Publicatie datum",
+        "label": "Publicatiedatum",
         "now": "Nu",
         "scheduled": "Specifieke datum en tijd"
       },
@@ -101,23 +101,23 @@
     },
     "post": {
       "properties": "Eigenschappen",
-      "syndicate": "Syndicaatspost"
+      "syndicate": "Post syndiceren"
     },
     "posts": {
       "count": {
-        "one": "%s bericht",
-        "other": "%s berichten"
+        "one": "%s post",
+        "other": "%s posts"
       },
       "countMatching": {
-        "one": "%s bericht dat overeenkomt met “{{{query}}}”",
-        "other": "%s berichten die overeenkomen met “{{{query}}}”"
+        "one": "%s post die overeenkomt met “{{{query}}}”",
+        "other": "%s posts die overeenkomen met “{{{query}}}”"
       },
-      "filter": "Zoekopdracht",
-      "none": "Geen posten",
-      "noneMatching": "Geen berichten gevonden die overeenkomen met “{{{query}}}”",
-      "postType": "Berichttype",
-      "submit": "Filter berichten",
-      "title": "Gepubliceerde posten",
+      "filter": "Zoeken",
+      "none": "Geen posts",
+      "noneMatching": "Geen posts gevonden die overeenkomen met “{{{query}}}”",
+      "postType": "Posttype",
+      "submit": "Filter posts",
+      "title": "Gepubliceerde posts",
       "titleFiltered": "{{{title}}}: {{{summary}}}"
     },
     "status": {
@@ -129,11 +129,11 @@
       "syndicated": "Gesyndiceerd",
       "unlisted": "Niet vermeld"
     },
-    "title": "Posten",
+    "title": "Posts",
     "undelete": {
       "action": "Post herstellen",
-      "submit": "Ik weet het zeker — herstel dit post",
-      "title": "Weet je zeker dat je dit post wilt herstellen?"
+      "submit": "Ik weet het zeker – herstel deze post",
+      "title": "Weet je zeker dat je deze post wilt herstellen?"
     },
     "update": {
       "action": "Post bewerken",

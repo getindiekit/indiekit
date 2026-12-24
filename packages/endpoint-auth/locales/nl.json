@@ -17,7 +17,7 @@
       "pkce": {
         "text": "{{client}} gebruikt niet Proof of Key Code Exchange (PKCE), wat veiliger is."
       },
-      "redirect": "Na het autoriseren wordt u omgeleid naar %s"
+      "redirect": "Na het autoriseren word je omgeleid naar %s"
     },
     "error": {
       "password": {
@@ -37,16 +37,16 @@
         "requestCodeResponse": "Als de gebruiker het verzoek goedkeurt, genereert het eindpunt een autorisatiecode en wordt deze teruggestuurd naar de client:",
         "title": "De identiteit van een gebruiker opvragen"
       },
-      "discovery": "Om dit authenticatie-eindpunt te gebruiken, voegt u de volgende waarden toe aan de `<head>` van uw website:",
+      "discovery": "Om dit authenticatie-eindpunt te gebruiken, voeg je de volgende waarden toe aan de `<head>` van je website:",
       "title": "Met behulp van dit IndieAuth-eindpunt"
     },
     "newPassword": {
       "password": {
-        "hint": "Voer een wachtwoord in om te gebruiken voor authenticatieverzoeken"
+        "hint": "Voer een wachtwoord in om verzoeken te verifiëren"
       },
       "secret": {
         "hint": "Gebruik de volgende waarde voor %s in je omgevingsvariabelen",
-        "label": "Wachtwoord geheim"
+        "label": "Wachtwoordgeheim"
       },
       "setup": {
         "text": "Er is een wachtwoordgeheim nodig voordat {{app}} IndieAuth-aanvragen kan verifiëren."
