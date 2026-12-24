@@ -48,16 +48,22 @@ export const formController = {
    */
   async post(request, response) {
     const { micropubEndpoint, timeZone } = request.app.locals.application;
-    const { accessToken, action, name, properties } = response.locals;
+    const { accessToken, action, name, properties, showAdvancedOptions } =
+      response.locals;
 
     const errors = validationResult(request);
     if (!errors.isEmpty()) {
+      const mappedErrors = errors.mapped();
+
       return response.status(422).render("post-form", {
         title: response.locals.__(
           `posts.${action}.title`,
           name.toLowerCase().replace("rsvp", "RSVP"),
         ),
-        errors: errors.mapped(),
+        errors: mappedErrors,
+        // Don’t hide publication date error inside closed advanced options
+        showAdvancedOptions:
+          showAdvancedOptions || Boolean(mappedErrors.published),
       });
     }
 

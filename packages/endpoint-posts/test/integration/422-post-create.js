@@ -55,5 +55,24 @@ describe("endpoint-posts POST /posts/create", () => {
     assert.equal($publishedError.textContent, "Enter a publication date");
   });
 
+  it("Opens advanced options to show the publication date error", async () => {
+    const response = await request
+      .post("/posts/create")
+      .set("cookie", await testCookie())
+      .send({ type: "entry" })
+      .send({ postType: "note" })
+      .send({ content: "Test note" })
+      .send({ "publication-date": "scheduled" })
+      .send({ published: "" });
+    const { document } = new JSDOM(response.text).window;
+    const $published = document.querySelector("#published");
+
+    assert.equal(response.status, 422);
+    assert.ok($published, "publication date field not found");
+    const $details = $published.closest("details");
+    assert.ok($details, "publication date not shown within a disclosure");
+    assert.equal($details.open, true);
+  });
+
   after(() => server.close());
 });
