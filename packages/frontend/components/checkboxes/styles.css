@@ -3,6 +3,12 @@ checkboxes-field {
   --checkbox-space: var(--space-s);
   --checkbox-padding-inline: calc(var(--checkbox-size) + var(--checkbox-space));
   display: block;
+
+  &:has(.checkboxes__input[switch]) {
+    --checkbox-padding-inline: calc(
+      var(--switch-inline-size) + var(--checkbox-space)
+    );
+  }
 }
 
 .checkboxes {
@@ -62,7 +68,13 @@ checkboxes-field {
     }
   }
 
-  &:checked {
+  &[switch] {
+    inset-block-start: calc(
+      (var(--checkbox-size) - var(--switch-block-size)) / 2
+    );
+  }
+
+  &:checked:not([switch]) {
     background: var(--color-background)
       url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.5 13 2 8.5 3.5 7l3 3 6-6L14 5.5z"/></svg>')
       center center / 100% auto no-repeat;

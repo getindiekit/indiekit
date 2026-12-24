@@ -1,0 +1,66 @@
+/*
+ * Show checkbox with `switch` attribute as a switch
+ * https://webkit.org/blog/15054/an-html-switch-control/
+ *
+ * The border is only seen when focused, or when a forced colour scheme replaces
+ * the background colours.
+ */
+input[type="checkbox"][switch] {
+  --switch-thumb-size: calc(
+    var(--switch-block-size) - var(--border-width-thickest) * 2
+  );
+  align-items: center;
+  appearance: none;
+  background-color: var(--color-outline-variant); /* Match input border */
+  block-size: var(--switch-block-size);
+  border: var(--input-border-width) solid transparent;
+  border-radius: var(--border-radius-control);
+  cursor: pointer;
+  display: inline-grid;
+  flex: none;
+  inline-size: var(--switch-inline-size);
+  padding: calc(var(--border-width-thickest) - var(--input-border-width));
+
+  /* Thumb */
+  &::before {
+    background-color: var(--color-background);
+    block-size: var(--switch-thumb-size);
+    border-radius: calc(
+      var(--border-radius-control) - var(--border-width-thickest)
+    );
+    content: "";
+    grid-area: 1 / 1;
+    inline-size: var(--switch-thumb-size);
+
+    @media (forced-colors: active) {
+      background-color: CanvasText;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: translate 0.15s ease-out;
+    }
+  }
+
+  &:checked {
+    background-color: var(--color-primary-on-background);
+
+    &::before {
+      translate: calc(var(--switch-inline-size) - var(--switch-block-size));
+    }
+  }
+
+  &:focus-visible {
+    border-color: var(--color-on-background);
+    box-shadow: 0 0 0
+      calc(var(--input-border-width-focus-offset) + var(--focus-width))
+      var(--color-focus);
+    outline: var(--input-border-width-focus) solid var(--color-on-background);
+    outline-offset: calc(var(--input-border-width) * -1);
+  }
+
+  &:disabled {
+    background-color: var(--color-disabled);
+    border-color: var(--color-disabled);
+    cursor: default;
+  }
+}

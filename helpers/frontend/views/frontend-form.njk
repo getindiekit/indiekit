@@ -203,6 +203,35 @@
 }) }}
 
 {{ checkboxes({
+  errorMessage: { text: "Switch checkboxes error" } if errors,
+  fieldset: {
+    legend: "Switch checkboxes"
+  },
+  hint: "Switch checkboxes hint text",
+  name: "switch-checkboxes",
+  attributes: {
+    role: "switch",
+    switch: true
+  },
+  items: [{
+    label: "Internet Archive",
+    value: "https://web.archive.org/",
+    hint: "https://web.archive.org/"
+  }, {
+    label: "Mastodon",
+    value: "https://mastodon.example/@username",
+    hint: "https://mastodon.example/@username",
+    checked: true
+  }, {
+    label: "Bluesky",
+    value: "https://bsky.app/@username",
+    hint: "https://bsky.app/@username",
+    checked: true,
+    disabled: true
+  }]
+}) }}
+
+{{ checkboxes({
   errorMessage: { text: "Conditional checkboxes error" } if errors,
   fieldset: {
     legend: "Conditional checkboxes"

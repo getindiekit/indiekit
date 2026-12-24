@@ -155,6 +155,10 @@ html {
   --input-border-width-focus: var(--border-width-thickest);
   --input-border-width-focus-offset: 2px;
 
+  /* Switches */
+  --switch-block-size: 2rem;
+  --switch-inline-size: 3.5rem;
+
   /* Box shadows */
   --focus-width: 0.25rem;
 
