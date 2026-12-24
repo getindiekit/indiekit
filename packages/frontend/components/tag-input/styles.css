@@ -139,14 +139,14 @@ tag-input-field {
 
 /* Disabled */
 .tag-input--disabled {
-  background: var(--color-offset);
-  border-color: var(--color-offset);
-  color: var(--color-on-offset);
+  background: var(--color-disabled);
+  border-color: var(--color-disabled);
+  color: var(--color-on-disabled);
   gap: 0;
 
   & .tag-input__tag {
     background-color: transparent;
-    color: var(--color-on-offset);
+    color: var(--color-on-disabled);
   }
 }
 

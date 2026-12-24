@@ -21,9 +21,9 @@
 
   &:disabled,
   &[readonly] {
-    background: var(--color-offset);
-    border-color: var(--color-offset);
-    color: var(--color-on-offset);
+    background: var(--color-disabled);
+    border-color: var(--color-disabled);
+    color: var(--color-on-disabled);
   }
 
   &[type="color"] {

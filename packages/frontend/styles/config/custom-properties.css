@@ -82,6 +82,8 @@ html {
   --color-primary-on-background: var(--color-primary-on-background-light);
 
   /* Common color assignments */
+  --color-disabled: var(--color-offset);
+  --color-on-disabled: var(--color-on-offset);
   --color-error: var(--color-red45);
   --color-error-variant: var(--color-red30);
   --color-on-error: var(--color-neutral99);

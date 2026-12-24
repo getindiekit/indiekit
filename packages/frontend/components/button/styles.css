@@ -37,8 +37,8 @@
 }
 
 .button:disabled {
-  --button-background-color: var(--color-offset);
-  --button-color: var(--color-on-offset);
+  --button-background-color: var(--color-disabled);
+  --button-color: var(--color-on-disabled);
   border-block-end-color: transparent;
 }
 
