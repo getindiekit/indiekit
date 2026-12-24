@@ -4,9 +4,9 @@
     "invalid": "Nella richiesta manca un parametro obbligatorio, include un parametro o un valore di parametro non supportato, ripete lo stesso parametro, utilizza più di un metodo per includere un token di accesso o è altrimenti malformata",
     "invalidValue": "Valore non valido fornito per: `%s`",
     "missingParameter": "Parametro mancante: `%s`",
-    "missingProperty": "Non %s incluso nella richiesta",
+    "missingProperty": "Nessun %s incluso nella richiesta",
     "missingResource": "Nessun %s trovato a questo URL",
-    "missingToken": "Nessun token al portatore fornito su richiesta",
+    "missingToken": "Nessun bearer token fornito nella richiesta",
     "title": "Richiesta errata"
   },
   "ForbiddenError": {

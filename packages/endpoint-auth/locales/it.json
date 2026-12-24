@@ -3,11 +3,11 @@
     "consent": {
       "authenticate": {
         "submit": "Accedi",
-        "text": "Accedi {{client}} come {{me}}",
+        "text": "Accedi a {{client}} come {{me}}",
         "title": "Accedi"
       },
       "authorize": {
-        "submit": "Consentire",
+        "submit": "Consenti",
         "text": "{{client}} sta richiedendo l'autorizzazione per accedere a {{me}}",
         "title": "Autorizza l'applicazione"
       },

@@ -1,6 +1,6 @@
 {
   "addAnother": {
-    "add": "Aggiungine un altro %s",
+    "add": "Aggiungi un altro %s",
     "delete": "Elimina"
   },
   "backLink": {
@@ -55,11 +55,11 @@
     "added": "{{tag}} {{name}} aggiunto.",
     "defaultTag": "etichetta",
     "defaultTags": "etichette",
-    "delete": "Elimina {{tag}}{{name}}.",
+    "delete": "Elimina {{tag}} {{name}}.",
     "deleted": "{{tag}} {{name}} eliminato.",
     "edit": "Modifica {{tag}}.",
     "instruction": "{{list}} {{tags}}. Usa i tasti freccia sinistra e destra per navigare, Invio o Tab per creare, Canc per eliminare {{tags}}.",
-    "noneSelected": "Non {{tags}} selezionato.",
+    "noneSelected": "Nessuna selezione di {{tags}}.",
     "placeholder": "Aggiungi {{tags}}",
     "selected": "{{tag}} {{name}} selezionato. Premi Invio per modificare, Canc per eliminare.",
     "updated": "{{tag}} aggiornato a {{name}}."

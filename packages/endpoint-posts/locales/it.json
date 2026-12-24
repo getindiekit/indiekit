@@ -2,7 +2,7 @@
   "posts": {
     "create": {
       "action": "Nuovo post",
-      "title": "Crea un nuovo %s post"
+      "title": "Crea un nuovo post %s"
     },
     "delete": {
       "action": "Elimina post",
@@ -105,11 +105,11 @@
     },
     "posts": {
       "count": {
-        "one": "post %s",
+        "one": "%s post",
         "other": "%s post"
       },
       "countMatching": {
-        "one": "%s post corrispondente “{{{query}}}”",
+        "one": "%s post corrispondente a “{{{query}}}”",
         "other": "%s post corrispondenti a “{{{query}}}”"
       },
       "filter": "Ricerca",

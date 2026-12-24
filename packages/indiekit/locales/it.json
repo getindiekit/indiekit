@@ -32,7 +32,7 @@
       "label": "Indirizzo email"
     },
     "follow": {
-      "label": "Gestisci l'elenco seguente"
+      "label": "Gestisci i profili seguiti"
     },
     "label": "Permessi richiesti",
     "media": {
@@ -80,7 +80,7 @@
       "themeColorSchemeValue": {
         "automatic": "Automatico",
         "dark": "Scuro",
-        "light": "Luce"
+        "light": "Chiaro"
       },
       "timeZone": "Zona oraria",
       "version": "Versione"
