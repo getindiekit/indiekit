@@ -2,7 +2,7 @@
   "posts": {
     "error": {
       "rsvp": {
-        "empty": "Seleccione una respuesta"
+        "empty": "Selecciona una respuesta"
       }
     },
     "form": {

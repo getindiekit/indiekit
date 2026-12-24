@@ -17,7 +17,7 @@
     "title": "Prohibido"
   },
   "NotFoundError": {
-    "page": "Si ha ingresido una dirección web, compruebe que es correcta",
+    "page": "Si has introducido una dirección web, comprueba que es correcta",
     "record": "No se encontró ningún registro en la base de datos para %s",
     "title": "No encontrado"
   },

@@ -15,7 +15,7 @@
         "empty": "Introducir algún contenido"
       },
       "featured-alt": {
-        "empty": "Introduzca una descripción de esta imagen"
+        "empty": "Introduce una descripción de esta imagen"
       },
       "geo": {
         "invalid": "Introduce coordenadas válidas"
@@ -27,7 +27,7 @@
         "empty": "Pon un título"
       },
       "published": {
-        "empty": "Introduzca una fecha de publicación"
+        "empty": "Introduce una fecha de publicación"
       },
       "type": {
         "empty": "Seleccionar tipo de publicación"
@@ -41,7 +41,7 @@
       "back": "Cambiar tipo de publicación",
       "cancel": "Cancelar",
       "category": {
-        "hint": "Separe cada categoría con una coma",
+        "hint": "Separa cada categoría con una coma",
         "label": "Categorías",
         "tag": "categoría"
       },
@@ -61,7 +61,7 @@
         "country-name": "País",
         "label": "Ubicación",
         "locality": "Ciudad o pueblo",
-        "name": "Campo",
+        "name": "Lugar",
         "postal-code": "Código postal",
         "street-address": "Dirección"
       },
@@ -72,7 +72,7 @@
         "label": "Canal"
       },
       "mp-slug": {
-        "label": "URL slug"
+        "label": "Slug de la URL"
       },
       "mp-syndicate-to": {
         "label": "Sindicar a"
@@ -127,7 +127,7 @@
       "public": "Público",
       "published": "Publicado",
       "syndicated": "Sindicado",
-      "unlisted": "No enlistado"
+      "unlisted": "No listado"
     },
     "title": "Publicaciones",
     "undelete": {

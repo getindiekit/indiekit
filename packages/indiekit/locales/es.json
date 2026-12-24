@@ -89,7 +89,7 @@
       "channels": "Canales",
       "locale": "Idioma",
       "me": "Dirección web",
-      "mediaStore": "Tienda multimedia",
+      "mediaStore": "Almacén multimedia",
       "postTypes": "Tipos de publicaciones",
       "preset": "Preestablecido",
       "store": "Almacén de contenido",
@@ -100,7 +100,7 @@
     "user": {
       "accessToken": "Token de acceso",
       "name": "Nombre",
-      "summaryTitle": "Usuario registrado",
+      "summaryTitle": "Usuario conectado",
       "url": "Dirección web"
     }
   }

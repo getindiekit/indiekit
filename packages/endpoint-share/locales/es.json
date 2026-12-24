@@ -8,7 +8,7 @@
     },
     "error": {
       "bookmark-of": {
-        "empty": "Ingrese una dirección web como %s"
+        "empty": "Introduce una dirección web como %s"
       },
       "name": {
         "empty": "Pon un título"

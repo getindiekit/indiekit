@@ -1,6 +1,6 @@
 {
   "addAnother": {
-    "add": "Agregar otro %s",
+    "add": "Añadir otro %s",
     "delete": "Eliminar"
   },
   "backLink": {
@@ -22,7 +22,7 @@
   },
   "fileInput": {
     "uploadFile": "Cargar archivo…",
-    "uploadingFile": "Subiendo archivo"
+    "uploadingFile": "Cargando archivo"
   },
   "geoInput": {
     "denied": "No se puede obtener el permiso para usar la ubicación actual",
@@ -45,7 +45,7 @@
     "item": "Página %s",
     "next": "Siguiente %s",
     "page": "página",
-    "previous": "%s anteriores"
+    "previous": "%s anterior"
   },
   "skipLink": {
     "text": "Saltar al contenido"
@@ -58,10 +58,10 @@
     "delete": "Eliminar {{tag}} {{name}}.",
     "deleted": "{{tag}} {{name}} eliminado.",
     "edit": "Editar {{tag}}.",
-    "instruction": "{{list}} {{tags}}. Usa las teclas de flecha izquierda y derecha para navegar, ingresar o tabular para crear, eliminar para eliminar {{tags}}.",
+    "instruction": "{{list}} {{tags}}. Usa las teclas de flecha izquierda y derecha para navegar, Intro o Tabulador para crear y Suprimir para eliminar {{tags}}.",
     "noneSelected": "No se ha seleccionado ninguna {{tags}}.",
     "placeholder": "Añadir {{tags}}",
-    "selected": "{{tag}} {{name}} seleccionado. Pulsa enter para editar y borrar para borrar.",
+    "selected": "{{tag}} {{name}} seleccionado. Pulsa Intro para editar o Suprimir para eliminar.",
     "updated": "{{tag}} actualizado a {{name}}."
   },
   "timeZoneInput": {

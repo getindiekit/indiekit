@@ -3,13 +3,13 @@
     "delete": {
       "action": "Eliminar archivo",
       "cancel": "No – volver al archivo",
-      "note": "Todavía puede ser accesible o recuperable desde su almacén de contenido (%s).",
+      "note": "Todavía puede ser accesible o recuperable desde tu almacén de contenido (%s).",
       "submit": "Sí – borra este archivo",
       "title": "¿Estás seguro de que este archivo debe eliminarse?"
     },
     "error": {
       "file": {
-        "empty": "Elija un archivo para cargar"
+        "empty": "Elige un archivo para cargar"
       }
     },
     "file": {
@@ -30,8 +30,8 @@
     "title": "Archivos",
     "upload": {
       "action": "Cargar archivo",
-      "partial": "%s de %s archivos subidos",
-      "success": "%s archivos subidos",
+      "partial": "%s de %s archivos cargados",
+      "success": "%s archivos cargados",
       "title": "Cargar un archivo nuevo"
     }
   }
