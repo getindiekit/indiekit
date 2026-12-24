@@ -30,7 +30,7 @@
   },
   "UnauthorizedError": {
     "invalidCode": "Den angivna auktoriserings-koden har upphört att gälla, återkallats, missformad eller ogiltigt av andra skäl",
-    "invalidToken": "Åtkomsttoken som försågs har löpt ut, återkallats, missbildats eller är ogiltigt av andra skäl",
+    "invalidToken": "Den angivna åtkomsttoken har upphört att gälla, har återkallats, är felaktigt utformad eller är ogiltig av andra skäl",
     "title": "Obehörig"
   },
   "UnsupportedMediaTypeError": {

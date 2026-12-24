@@ -112,7 +112,7 @@
         "one": "%s inlägg som matchar “{{{query}}}”",
         "other": "%s inlägg som matchar “{{{query}}}”"
       },
-      "filter": "Söka",
+      "filter": "Sök",
       "none": "Inga inlägg",
       "noneMatching": "Inga inlägg som matchar “{{{query}}}”",
       "postType": "Inläggstyp",

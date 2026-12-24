@@ -1,11 +1,11 @@
 {
   "webmention-io": {
     "mention": {
-      "bookmark-of": "bokmärkt %s",
+      "bookmark-of": "bokmärkte %s",
       "in-reply-to": "svarade på %s",
       "like-of": "gillade %s",
-      "mention-of": "nämns %s",
-      "repost-of": "ompostat %s",
+      "mention-of": "nämnde %s",
+      "repost-of": "återpostade %s",
       "rsvp": "svarade på %s"
     },
     "title": "Webmentions",

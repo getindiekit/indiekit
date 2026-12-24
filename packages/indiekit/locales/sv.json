@@ -32,14 +32,14 @@
       "label": "E-postadress"
     },
     "follow": {
-      "label": "Hantera följande lista"
+      "label": "Hantera listan över följda"
     },
     "label": "Begärde behörigheter",
     "media": {
       "label": "Ladda upp mediefiler"
     },
     "mute": {
-      "label": "Stäng av användare"
+      "label": "Tysta användare"
     },
     "none": {
       "label": "Du har inga publiceringsbehörigheter"
@@ -48,7 +48,7 @@
       "hint": "Stöds inte"
     },
     "profile": {
-      "label": "Profil information"
+      "label": "Profilinformation"
     },
     "read": {
       "label": "Läs kanaler"
@@ -89,7 +89,7 @@
       "channels": "Kanaler",
       "locale": "Språk",
       "me": "Webbadress",
-      "mediaStore": "Mediebutik",
+      "mediaStore": "Mediebank",
       "postTypes": "Inläggstyper",
       "preset": "Förval",
       "store": "Innehållsbank",

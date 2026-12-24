@@ -49,7 +49,7 @@
         "label": "Lösenordshemlighet"
       },
       "setup": {
-        "text": "En lösenordshemlighet behövs innan du {{app}} kan autentisera IndieAuth-förfrågningar."
+        "text": "En lösenordshemlighet behövs innan {{app}} kan autentisera IndieAuth-förfrågningar."
       },
       "submit": "Generera lösenordshemlighet",
       "title": "Nytt lösenord"
