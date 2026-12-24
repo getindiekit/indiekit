@@ -20,8 +20,8 @@ import { getItemsCollection } from "./collections.js";
  * @property {string} [name] - Item name
  * @property {unknown} [content] - Item content
  * @property {string} [summary] - Item summary
- * @property {Date} [published] - Date published
- * @property {Date} [updated] - Date updated
+ * @property {string} [published] - Date published (ISO 8601)
+ * @property {string} [updated] - Date updated (ISO 8601)
  * @property {unknown} [author] - Item author
  * @property {string[]} [category] - Categories
  * @property {unknown[]} [photo] - Photos
@@ -94,7 +94,7 @@ function transformToJf2(item, userId) {
     type: item.type,
     uid: item.uid,
     url: item.url,
-    published: item.published?.toISOString(),
+    published: item.published,
     _id: item.id,
     _is_read: userId ? item.readBy?.includes(userId) : false,
   };
@@ -103,7 +103,7 @@ function transformToJf2(item, userId) {
   if (item.name) jf2.name = item.name;
   if (item.content) jf2.content = item.content;
   if (item.summary) jf2.summary = item.summary;
-  if (item.updated) jf2.updated = item.updated.toISOString();
+  if (item.updated) jf2.updated = item.updated;
   if (item.author) jf2.author = item.author;
   if (item.category?.length) jf2.category = item.category;
   if (item.photo?.length) jf2.photo = item.photo;

@@ -47,7 +47,14 @@ describe("endpoint-microsub/lib/storage/channels", () => {
       assert.match(channel.uid, /^[\w-]{24}$/);
       assert.equal(channel.name, "Tech News");
       assert.equal(channel.userId, "user-1");
-      assert.ok(channel.createdAt instanceof Date);
+      assert.equal(
+        channel.createdAt,
+        new Date(channel.createdAt).toISOString(),
+      );
+      assert.equal(
+        channel.updatedAt,
+        new Date(channel.updatedAt).toISOString(),
+      );
     });
 
     it("Persists the channel", async () => {
@@ -216,6 +223,7 @@ describe("endpoint-microsub/lib/storage/channels", () => {
 
       assert.ok(result);
       assert.equal(result.name, "New name");
+      assert.equal(result.updatedAt, new Date(result.updatedAt).toISOString());
     });
 
     it("Returns null for an unknown UID", async () => {
