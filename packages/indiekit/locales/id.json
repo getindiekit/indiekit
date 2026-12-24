@@ -20,19 +20,19 @@
       "label": "Kelola saluran"
     },
     "create": {
-      "label": "Membuat pos"
+      "label": "Buat postingan"
     },
     "delete": {
       "label": "Hapus postingan dan media"
     },
     "draft": {
-      "label": "Membuat dan memperbarui draft posting saja"
+      "label": "Hanya buat dan perbarui draf postingan"
     },
     "email": {
       "label": "Alamat Email"
     },
     "follow": {
-      "label": "Kelola daftar berikut"
+      "label": "Kelola daftar yang diikuti"
     },
     "label": "Izin yang diminta",
     "media": {
@@ -54,7 +54,7 @@
       "label": "Baca saluran"
     },
     "update": {
-      "label": "Perbarui pos"
+      "label": "Perbarui postingan"
     }
   },
   "session": {
@@ -89,7 +89,7 @@
       "channels": "Saluran",
       "locale": "Bahasa",
       "me": "Alamat web",
-      "mediaStore": "Toko media",
+      "mediaStore": "Penyimpanan media",
       "postTypes": "Jenis postingan",
       "preset": "Prasetel",
       "store": "Penyimpanan Konten",

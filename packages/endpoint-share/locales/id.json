@@ -19,7 +19,7 @@
     },
     "submit": "Terbitkan",
     "syndicate-to": {
-      "label": "Sindikat ke"
+      "label": "Sindikasikan ke"
     },
     "title": "Bagikan"
   },
@@ -27,7 +27,7 @@
     "bookmarklet": {
       "guidance": "Seret tautan ini ke bar bookmark Anda: %s",
       "label": "Bagikan halaman",
-      "title": "Bagikan penanda\n"
+      "title": "Bookmarklet untuk berbagi"
     }
   }
 }

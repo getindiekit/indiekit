@@ -6,8 +6,8 @@
     },
     "delete": {
       "action": "Hapus postingan",
-      "cancel": "Tidak – kembali ke pos",
-      "submit": "Saya yakin – hapus posting ini",
+      "cancel": "Tidak – kembali ke postingan",
+      "submit": "Saya yakin – hapus postingan ini",
       "title": "Yakin ingin menghapus postingan ini?"
     },
     "error": {
@@ -38,7 +38,7 @@
     },
     "form": {
       "advancedOptions": "Opsi lanjutan",
-      "back": "Ubah jenis posting",
+      "back": "Ubah jenis postingan",
       "cancel": "Batal",
       "category": {
         "hint": "Pisahkan setiap kategori dengan koma",
@@ -72,10 +72,10 @@
         "label": "Saluran"
       },
       "mp-slug": {
-        "label": "URL siput"
+        "label": "Slug URL"
       },
       "mp-syndicate-to": {
-        "label": "Sindikat ke"
+        "label": "Sindikasikan ke"
       },
       "name": {
         "label": "Judul"
@@ -90,29 +90,29 @@
       "summary": {
         "label": "Ringkasan"
       },
-      "update": "Perbarui pos",
+      "update": "Perbarui postingan",
       "updateDraft": "Perbarui draf",
       "visibility": {
         "label": "Visibilitas"
       }
     },
     "new": {
-      "title": "Jenis posting apa yang ingin Anda buat?"
+      "title": "Jenis postingan apa yang ingin Anda buat?"
     },
     "post": {
       "properties": "Properti",
-      "syndicate": "Pos sindikat"
+      "syndicate": "Sindikasikan postingan"
     },
     "posts": {
       "count": {
-        "one": "%s posting",
+        "one": "%s postingan",
         "other": "%s postingan"
       },
       "countMatching": {
         "one": "%s postingan yang cocok dengan “{{{query}}}”",
         "other": "%s postingan yang cocok dengan “{{{query}}}”"
       },
-      "filter": "Mencari",
+      "filter": "Cari",
       "none": "Tidak ada postingan",
       "noneMatching": "Tidak ada postingan yang cocok dengan “{{{query}}}”",
       "postType": "Jenis postingan",
@@ -123,7 +123,7 @@
     "status": {
       "deleted": "Dihapus",
       "draft": "Draf",
-      "private": "Swasta",
+      "private": "Pribadi",
       "public": "Publik",
       "published": "Diterbitkan",
       "syndicated": "Bersindikasi",
@@ -131,13 +131,13 @@
     },
     "title": "Postingan",
     "undelete": {
-      "action": "Pulihkan pos",
+      "action": "Pulihkan postingan",
       "submit": "Saya yakin – mengembalikan postingan ini",
       "title": "Yakin ingin memulihkan postingan ini?"
     },
     "update": {
-      "action": "Sunting pos",
-      "title": "Perbarui %s pos"
+      "action": "Sunting postingan",
+      "title": "Perbarui postingan %s"
     }
   }
 }

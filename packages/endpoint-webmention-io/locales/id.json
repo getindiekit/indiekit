@@ -1,11 +1,11 @@
 {
   "webmention-io": {
     "mention": {
-      "bookmark-of": "ditandai %s",
+      "bookmark-of": "menandai %s",
       "in-reply-to": "menjawab %s",
       "like-of": "suka %s",
-      "mention-of": "disebutkan %s",
-      "repost-of": "diposting ulang %s",
+      "mention-of": "menyebutkan %s",
+      "repost-of": "memposting ulang %s",
       "rsvp": "menanggapi %s"
     },
     "title": "Webmentions",

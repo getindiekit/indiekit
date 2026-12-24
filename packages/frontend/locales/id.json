@@ -50,18 +50,18 @@
   "skipLink": {
     "text": "Langsung ke konten"
   },
-  "success": "Keberhasilan",
+  "success": "Berhasil",
   "tagInput": {
     "added": "{{tag}} {{name}} ditambahkan.",
-    "defaultTag": "menandai",
+    "defaultTag": "tag",
     "defaultTags": "tag",
     "delete": "Hapus {{tag}} {{name}}.",
     "deleted": "{{tag}} {{name}} dihapus.",
     "edit": "Edit {{tag}}.",
-    "instruction": "{{list}} {{tags}}. Gunakan tombol panah kiri dan kanan untuk menavigasi, masuk atau tab untuk membuat, menghapus untuk menghapus {{tags}}.",
+    "instruction": "{{list}} {{tags}}. Gunakan tombol panah kiri dan kanan untuk menavigasi, Enter atau Tab untuk membuat, dan Delete untuk menghapus {{tags}}.",
     "noneSelected": "Tidak ada {{tags}} yang dipilih.",
     "placeholder": "Tambahkan {{tags}}",
-    "selected": "{{tag}} {{name}} dipilih. Tekan enter untuk mengedit, hapus untuk menghapus.",
+    "selected": "{{tag}} {{name}} dipilih. Tekan Enter untuk mengedit atau Delete untuk menghapus.",
     "updated": "{{tag}} diperbarui ke {{name}}."
   },
   "timeZoneInput": {
