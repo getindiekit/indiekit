@@ -1,12 +1,12 @@
 {
   "BadRequestError": {
     "existingResource": "Un %s existe déjà à cette URL",
-    "invalid": "La requête ne contient pas un paramètre obligatoire, contient un paramètre ou une valeur de paramètre non pris en charge, répète le même paramètre, utilise plusieurs méthodes pour inclure un jeton d'accès, ou présente une autre anomalie de format.",
+    "invalid": "La requête ne contient pas un paramètre obligatoire, contient un paramètre ou une valeur de paramètre non pris en charge, répète le même paramètre, utilise plusieurs méthodes pour inclure un jeton d’accès, ou présente une autre anomalie de format.",
     "invalidValue": "Valeur non valide fournie pour : `%s`",
     "missingParameter": "Paramètre manquant : `%s`",
     "missingProperty": "Aucun %s inclus dans la demande",
     "missingResource": "Aucun %s n’a été trouvé à cette URL",
-    "missingToken": "Aucun jeton au porteur fourni sur demande",
+    "missingToken": "Aucun jeton « bearer » fourni dans la requête",
     "title": "Mauvaise Requête"
   },
   "ForbiddenError": {

@@ -22,7 +22,7 @@
   },
   "fileInput": {
     "uploadFile": "Téléverser un fichier…",
-    "uploadingFile": "Téléchargement de fichiers"
+    "uploadingFile": "Téléversement du fichier"
   },
   "geoInput": {
     "denied": "Impossible d’obtenir l’autorisation d’utiliser la position actuelle",
@@ -52,17 +52,17 @@
   },
   "success": "Réussite",
   "tagInput": {
-    "added": "{{tag}} {{name}} ajouté.",
-    "defaultTag": "étiqueter",
+    "added": "{{tag}} {{name}} ajoutée.",
+    "defaultTag": "étiquette",
     "defaultTags": "étiquettes",
     "delete": "Supprimer {{tag}} {{name}}.",
     "deleted": "{{tag}} {{name}} supprimée.",
     "edit": "Modifier {{tag}}.",
-    "instruction": "{{list}} {{tags}}. Utilisez les flèches gauche et droite pour naviguer, entrez ou tapez la touche de tabulation pour créer, supprimez pour supprimer {{tags}}.",
-    "noneSelected": "Aucun {{tags}} sélectionné.",
+    "instruction": "{{list}} {{tags}}. Utilisez les flèches gauche et droite pour naviguer, Entrée ou Tab pour créer et Suppr pour supprimer des {{tags}}.",
+    "noneSelected": "Pas de {{tags}} sélectionnées.",
     "placeholder": "Ajouter {{tags}}",
-    "selected": "{{tag}} {{name}} sélectionné. Appuyez sur Entrée pour modifier, sur Supprimer pour supprimer.",
-    "updated": "{{tag}} mise à jour à {{name}}."
+    "selected": "{{tag}} {{name}} sélectionnée. Appuyez sur Entrée pour modifier ou sur Suppr pour supprimer.",
+    "updated": "{{tag}} mise à jour en {{name}}."
   },
   "timeZoneInput": {
     "getCurrentTimeZone": "Utilisez le fuseau horaire local"

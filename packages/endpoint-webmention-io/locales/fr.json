@@ -1,11 +1,11 @@
 {
   "webmention-io": {
     "mention": {
-      "bookmark-of": "mis en signet %s",
+      "bookmark-of": "a mis %s en signet",
       "in-reply-to": "a répondu à %s",
-      "like-of": "aimé %s",
-      "mention-of": "mentionné %s",
-      "repost-of": "republié %s",
+      "like-of": "a aimé %s",
+      "mention-of": "a mentionné %s",
+      "repost-of": "a republié %s",
       "rsvp": "a répondu à %s"
     },
     "title": "Webmentions",

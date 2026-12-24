@@ -69,7 +69,7 @@
         "label": "Chemin du fichier ou URL"
       },
       "mp-channel": {
-        "label": "Canal"
+        "label": "Chaîne"
       },
       "mp-slug": {
         "label": "Identifiant unique d’URL (slug)"
@@ -114,17 +114,17 @@
       },
       "filter": "Recherche",
       "none": "Aucune publication",
-      "noneMatching": "Aucun article ne correspond à « {{{query}}} »",
+      "noneMatching": "Aucune publication ne correspond à « {{{query}}} »",
       "postType": "Type de publication",
       "submit": "Filtrer les publications",
-      "title": "Articles publiés",
+      "title": "Publications publiées",
       "titleFiltered": "{{{title}}}: {{{summary}}}"
     },
     "status": {
       "deleted": "Supprimé",
       "draft": "Brouillon",
       "private": "Privé",
-      "public": "Publique",
+      "public": "Public",
       "published": "Publié",
       "syndicated": "Distribué",
       "unlisted": "Non listé"

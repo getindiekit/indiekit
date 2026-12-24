@@ -27,7 +27,7 @@
     "bookmarklet": {
       "guidance": "Faites glisser ce lien vers votre barre de favoris : %s",
       "label": "Partager la page",
-      "title": "Partager bookmarklet"
+      "title": "Bookmarklet de partage"
     }
   }
 }

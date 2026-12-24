@@ -1,8 +1,8 @@
 {
   "microsub": {
     "error": {
-      "channelNotFound": "Canal non trouvé",
-      "nameTooLong": "Le nom du canal doit être composé de %s caractères ou moins"
+      "channelNotFound": "Chaîne non trouvée",
+      "nameTooLong": "Le nom de la chaîne doit être composé de %s caractères ou moins"
     }
   }
 }

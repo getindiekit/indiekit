@@ -7,8 +7,8 @@
         "title": "Se connecter"
       },
       "authorize": {
-        "submit": "Permettre",
-        "text": "{{client}} demander l’autorisation d’accéder {{me}}",
+        "submit": "Autoriser",
+        "text": "{{client}} demande l’autorisation d’accéder à {{me}}",
         "title": "Autoriser l’application"
       },
       "password": {

@@ -29,17 +29,17 @@
       "label": "Créer et mettre à jour des brouillons de publications uniquement"
     },
     "email": {
-      "label": "Addresse email"
+      "label": "Adresse email"
     },
     "follow": {
-      "label": "Gérer la liste suivante"
+      "label": "Gérer les abonnements"
     },
     "label": "Autorisations demandées",
     "media": {
       "label": "Téléverser des médias"
     },
     "mute": {
-      "label": "Désactiver les utilisateurs"
+      "label": "Masquer les utilisateurs"
     },
     "none": {
       "label": "Vous n’avez aucune autorisation pour publier"
@@ -80,7 +80,7 @@
       "themeColorSchemeValue": {
         "automatic": "Automatique",
         "dark": "Sombre",
-        "light": "Lumière"
+        "light": "Clair"
       },
       "timeZone": "Fuseau horaire",
       "version": "Version"
@@ -98,10 +98,10 @@
     },
     "title": "Statut du serveur",
     "user": {
-      "accessToken": "Jeton d'accès",
+      "accessToken": "Jeton d’accès",
       "name": "Nom",
       "summaryTitle": "Utilisateur connecté",
-      "url": "Adresse Internet"
+      "url": "Adresse Web"
     }
   }
 }
