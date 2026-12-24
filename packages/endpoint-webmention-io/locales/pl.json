@@ -1,16 +1,16 @@
 {
   "webmention-io": {
     "mention": {
-      "bookmark-of": "dodany do zakładek %s",
-      "in-reply-to": "odpowiedział %s",
-      "like-of": "podobał się %s",
-      "mention-of": "wspomniany %s",
-      "repost-of": "ponownie opublikowane %s",
-      "rsvp": "odpowiedział na %s"
+      "bookmark-of": "dodaje %s do zakładek",
+      "in-reply-to": "odpowiada na %s",
+      "like-of": "lubi %s",
+      "mention-of": "wspomina o %s",
+      "repost-of": "udostępnia ponownie %s",
+      "rsvp": "odpowiada na zaproszenie %s"
     },
     "title": "Webmentions",
     "webmentions": {
-      "none": "Nie webmentions"
+      "none": "Brak webmentions"
     }
   }
 }

@@ -72,10 +72,10 @@
         "label": "Kanał"
       },
       "mp-slug": {
-        "label": "Ślimak URL"
+        "label": "Slug adresu URL"
       },
       "mp-syndicate-to": {
-        "label": "Syndykat do"
+        "label": "Syndykuj do"
       },
       "name": {
         "label": "Tytuł"
@@ -101,16 +101,16 @@
     },
     "post": {
       "properties": "Właściwości",
-      "syndicate": "Post syndykatu"
+      "syndicate": "Syndykuj post"
     },
     "posts": {
       "count": {
         "one": "%s post",
-        "other": "%s postów"
+        "other": "Liczba postów: %s"
       },
       "countMatching": {
-        "one": "%s wpis pasujący do „{{{query}}}”",
-        "other": "%s postów pasujących do „{{{query}}}”"
+        "one": "%s post pasujący do „{{{query}}}”",
+        "other": "Liczba postów pasujących do „{{{query}}}”: %s"
       },
       "filter": "Szukaj",
       "none": "Brak postów",
@@ -137,7 +137,7 @@
     },
     "update": {
       "action": "Edytuj post",
-      "title": "Zaktualizuj %s posta"
+      "title": "Zaktualizuj post %s"
     }
   }
 }

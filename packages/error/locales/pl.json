@@ -29,7 +29,7 @@
     "title": "Nie zaimplementowano"
   },
   "UnauthorizedError": {
-    "invalidCode": "Podany kod autoryzacji wygasł, cofnął, zniekształcił się lub został nieważny z innych powodów",
+    "invalidCode": "Podany kod autoryzacyjny wygasł, został cofnięty, jest zniekształcony lub nieważny z innych powodów",
     "invalidToken": "Dostarczony token dostępu jest wygasły, odwołany, zniekształcony lub nieważny z innych powodów",
     "title": "Nieautoryzowany"
   },

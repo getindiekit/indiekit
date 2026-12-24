@@ -3,7 +3,7 @@
     "delete": {
       "action": "Usuń plik",
       "cancel": "Nie – wróć do pliku",
-      "note": "Może być nadal dostępny lub możliwy do odzyskania ze sklepu z treściami (%s).",
+      "note": "Może być nadal dostępny lub możliwy do odzyskania z magazynu treści (%s).",
       "submit": "Tak – usuń ten plik",
       "title": "Czy na pewno chcesz usunąć ten plik?"
     },
@@ -25,7 +25,7 @@
       "file": {
         "label": "Plik"
       },
-      "submit": "Przekazać plik"
+      "submit": "Prześlij"
     },
     "title": "Pliki",
     "upload": {
