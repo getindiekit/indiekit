@@ -59,7 +59,7 @@
   },
   "session": {
     "login": {
-      "description": "Faça login para verificar se você possui %s",
+      "description": "Faça login para confirmar que %s é seu",
       "me": "Endereço web",
       "submit": "Continuar",
       "title": "Entrar"
