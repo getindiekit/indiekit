@@ -16,6 +16,11 @@
       "other": "%s ord"
     }
   },
+  "colorInput": {
+    "none": "Ingen färg",
+    "pick": "Välj färg",
+    "use": "Använd färg"
+  },
   "error": "Fel",
   "errorSummary": {
     "title": "Det finns ett problem"

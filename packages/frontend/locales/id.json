@@ -16,6 +16,11 @@
       "other": "%s kata"
     }
   },
+  "colorInput": {
+    "none": "Tanpa warna",
+    "pick": "Pilih warna",
+    "use": "Gunakan warna"
+  },
   "error": "Kesalahan",
   "errorSummary": {
     "title": "Ada masalah"

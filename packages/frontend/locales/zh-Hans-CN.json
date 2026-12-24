@@ -16,6 +16,11 @@
       "other": "%s字"
     }
   },
+  "colorInput": {
+    "none": "无颜色",
+    "pick": "选择颜色",
+    "use": "使用颜色"
+  },
   "error": "错误",
   "errorSummary": {
     "title": "有一个问题"

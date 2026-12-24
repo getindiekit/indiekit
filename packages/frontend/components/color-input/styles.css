@@ -1,0 +1,94 @@
+color-input-field {
+  display: block;
+}
+
+.color-input {
+  max-inline-size: 12ch;
+
+  /* Hide without using `display: none`, as browsers show the colour picker
+     next to this input. It’s placed behind the swatch, including when focused */
+  .color-input__control &[type="color"] {
+    block-size: var(--switch-block-size);
+    inline-size: var(--switch-block-size);
+    inset-inline-start: calc(var(--space-s) / 2);
+    opacity: 0;
+    padding: 0;
+    pointer-events: none;
+    position: absolute;
+  }
+}
+
+.color-input__button {
+  background: none;
+  border-radius: var(--border-radius-control);
+  cursor: pointer;
+  flex: none;
+
+  &:focus-visible {
+    box-shadow: 0 0 0
+      calc(var(--input-border-width-focus-offset) + var(--focus-width))
+      var(--color-focus);
+    outline: var(--input-border-width-focus) solid var(--color-on-background);
+    outline-offset: calc(var(--input-border-width) * -1);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.color-input__swatch {
+  background-color: var(--color-input-value);
+  block-size: var(--switch-block-size);
+  border: var(--input-border-width) solid var(--color-outline-variant);
+  border-radius: var(--border-radius-control);
+  display: block;
+  forced-color-adjust: none;
+  inline-size: var(--switch-block-size);
+
+  /* Strike through swatch if no colour is chosen */
+  .color-input__control:has(.color-input__switch:not(:checked)) & {
+    background-image: linear-gradient(
+      to bottom right,
+      var(--color-background) calc(50% - 1.5px),
+      var(--color-error) calc(50% - 1px) calc(50% + 1px),
+      var(--color-background) calc(50% + 1.5px)
+    );
+  }
+}
+
+.color-input__value {
+  flex: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.color-input__control {
+  align-items: center;
+  background-color: var(--color-offset);
+  border: var(--input-border-width) solid transparent;
+  border-radius: calc(var(--border-radius-control) * 1.5);
+  display: flex;
+  font: var(--font-body);
+  gap: var(--space-s);
+  max-inline-size: 14.5em;
+  padding: calc(var(--space-s) / 2);
+  position: relative;
+
+  &:has(:disabled) {
+    background-color: var(--color-disabled);
+    color: var(--color-on-disabled);
+
+    .color-input__switch {
+      visibility: hidden;
+    }
+  }
+
+  color-input-field.field--error & {
+    border-color: var(--color-error);
+  }
+
+  /* Reset spacing added to siblings within a fieldset */
+  color-input-field & * {
+    margin: 0;
+  }
+}

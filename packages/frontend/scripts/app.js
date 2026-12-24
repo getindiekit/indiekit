@@ -3,6 +3,7 @@ import { highlightAll } from "microlighter";
 import { AddAnotherComponent } from "../components/add-another/index.js";
 import { CharacterCountComponent } from "../components/character-count/index.js";
 import { CheckboxesFieldComponent } from "../components/checkboxes/index.js";
+import { ColorInputFieldComponent } from "../components/color-input/index.js";
 import { ErrorSummaryComponent } from "../components/error-summary/index.js";
 import { EventDurationComponent } from "../components/event-duration/index.js";
 import { FileInputFieldController } from "../components/file-input/index.js";
@@ -17,6 +18,7 @@ import { TimeZoneInputFieldComponent } from "../components/time-zone-input/index
 customElements.define("add-another", AddAnotherComponent);
 customElements.define("character-count", CharacterCountComponent);
 customElements.define("checkboxes-field", CheckboxesFieldComponent);
+customElements.define("color-input-field", ColorInputFieldComponent);
 customElements.define("error-summary", ErrorSummaryComponent);
 customElements.define("file-input-field", FileInputFieldController);
 customElements.define("event-duration", EventDurationComponent);

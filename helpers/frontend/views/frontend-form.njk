@@ -43,14 +43,6 @@
 }) }}
 
 {{ input({
-  errorMessage: { text: "Color input error" } if errors,
-  type: "color",
-  name: "input-color",
-  label: "Color input",
-  hint: "Color input hint text"
-}) }}
-
-{{ input({
   errorMessage: { text: "Date input error" } if errors,
   type: "datetime-local",
   name: "input-datetime",
@@ -93,6 +85,40 @@
   name: "character-count",
   label: "Character count",
   hint: "Character count hint text"
+}) }}
+
+{{ input({
+  errorMessage: { text: "Color input error" } if errors,
+  type: "color",
+  name: "input-color",
+  label: "Color input",
+  hint: "Color input hint text"
+}) }}
+
+{{ colorInput({
+  errorMessage: { text: "Optional color input error" } if errors,
+  name: "optional-color-input",
+  label: "Optional color input",
+  hint: "Optional color input hint text",
+  defaultColor: "#04f"
+}) }}
+
+{{ colorInput({
+  errorMessage: { text: "Optional color input with value error" } if errors,
+  name: "optional-color-input-value",
+  label: "Optional color input with value",
+  hint: "Optional color input with value hint text",
+  value: "#c0392b"
+}) }}
+
+{{ colorInput({
+  errorMessage: { text: "Disabled optional color input error" } if errors,
+  name: "optional-color-input-disabled",
+  label: "Disabled optional color input",
+  hint: "Disabled optional color input hint text",
+  attributes: {
+    disabled: true
+  }
 }) }}
 
 {{ fileInput({

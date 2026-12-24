@@ -16,6 +16,11 @@
       "other": "%s reči"
     }
   },
+  "colorInput": {
+    "none": "Bez boje",
+    "pick": "Izaberi boju",
+    "use": "Koristi boju"
+  },
   "error": "Greška",
   "errorSummary": {
     "title": "Postoji problem"
