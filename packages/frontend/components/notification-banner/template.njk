@@ -1,6 +1,7 @@
 {% from "../prose/macro.njk" import prose with context %}
 {% from "../details/macro.njk" import details with context %}
 <notification-banner class="{{ classes("notification-banner", opts) }}" type="{{ opts.type or "message" }}" aria-labelledby="notification-banner-title" role="{{ "alert" if opts.type === "success" else "region" }}"
+  {%- if opts.disableAutoFocus %} disable-auto-focus="true"{% endif %}
   {{- attributes(opts.attributes) }}>
   <div class="notification-banner__container -!-container">
     <h2 class="notification-banner__title" id="notification-banner-title">{{
