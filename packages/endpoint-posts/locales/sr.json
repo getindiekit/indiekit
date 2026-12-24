@@ -75,7 +75,7 @@
         "label": "URL slag"
       },
       "mp-syndicate-to": {
-        "label": "Sindicate to"
+        "label": "Podeli na"
       },
       "name": {
         "label": "Naslov"
@@ -101,7 +101,7 @@
     },
     "post": {
       "properties": "Svojstva",
-      "syndicate": "Sindikat post"
+      "syndicate": "Podeli objavu"
     },
     "posts": {
       "count": {
@@ -126,7 +126,7 @@
       "private": "Privatni",
       "public": "Javnosti",
       "published": "Objavljeno",
-      "syndicated": "Sindicirano",
+      "syndicated": "Podeljeno",
       "unlisted": "Nije na listi"
     },
     "title": "Postova",
@@ -136,7 +136,7 @@
       "title": "Da li ste sigurni da želite da vratite ovaj post?"
     },
     "update": {
-      "action": "Uredi post",
+      "action": "Izmeni objavu",
       "title": "Ažuriraj %s post"
     }
   }

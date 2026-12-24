@@ -10,7 +10,7 @@
     },
     "title": "Webmentions",
     "webmentions": {
-      "none": "%s webmentions"
+      "none": "कोई वेब उल्लेख नहीं"
     }
   }
 }

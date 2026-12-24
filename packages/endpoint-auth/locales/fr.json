@@ -3,7 +3,7 @@
     "consent": {
       "authenticate": {
         "submit": "Se connecter",
-        "text": "Connectez-vous à {{client}} as {{me}}",
+        "text": "Connectez-vous à {{client}} en tant que {{me}}",
         "title": "Se connecter"
       },
       "authorize": {

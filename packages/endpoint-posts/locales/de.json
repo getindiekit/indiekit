@@ -110,7 +110,7 @@
       },
       "countMatching": {
         "one": "%s Beitrag passend zu “{{{query}}}”",
-        "other": "%s Beiträge, die dem \"{{{query}}\" entsprechen"
+        "other": "%s Beiträge, die dem \"{{{query}}}\" entsprechen"
       },
       "filter": "Suchen",
       "none": "Keine Beiträge",

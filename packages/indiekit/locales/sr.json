@@ -1,6 +1,6 @@
 {
   "guidance": {
-    "discovery": "Dodajte ovaj kod na <head>` vašeg veb sajta. Aplikacije tada mogu pronaći %s i zatražiti dozvolu za objavljivanje."
+    "discovery": "Dodajte ovaj kod na `<head>` vašeg veb sajta. Aplikacije tada mogu pronaći %s i zatražiti dozvolu za objavljivanje."
   },
   "homepage": {
     "title": "Dobrodošli!"
