@@ -17,7 +17,7 @@
       "pkce": {
         "text": "{{client}} 未使用更安全的密钥代码交换证明 (PKCE)。"
       },
-      "redirect": "授权此应用程序后，您将被重定向到 %s"
+      "redirect": "授权此应用程序后，你将被重定向到 %s"
     },
     "error": {
       "password": {
@@ -37,7 +37,7 @@
         "requestCodeResponse": "如果用户批准请求，则端点将生成授权码并重定向回客户端：",
         "title": "获取用户的身份"
       },
-      "discovery": "要使用此身份验证端点，请将以下值添加到您网站的 `<head>`：",
+      "discovery": "要使用此身份验证端点，请将以下值添加到你网站的 `<head>`：",
       "title": "使用这个 IndieAuth 端点"
     },
     "newPassword": {
@@ -45,7 +45,7 @@
         "hint": "输入用于验证请求的密码"
       },
       "secret": {
-        "hint": "在您的环境变量中使用 %s 的以下值",
+        "hint": "在你的环境变量中使用 %s 的以下值",
         "label": "密码密钥"
       },
       "setup": {

@@ -8,7 +8,7 @@
       "action": "删除帖文",
       "cancel": "否 — 返回帖子",
       "submit": "我确定 — 删除这篇文章",
-      "title": "您确定要删除这个帖子吗？"
+      "title": "你确定要删除这个帖子吗？"
     },
     "error": {
       "content": {
@@ -27,7 +27,7 @@
         "empty": "输入标题"
       },
       "published": {
-        "empty": "输入出版日期"
+        "empty": "输入发布日期"
       },
       "type": {
         "empty": "选择帖子类型"
@@ -83,7 +83,7 @@
       "publish": "发布帖子",
       "publishDraft": "保存草稿",
       "published": {
-        "label": "出版日期",
+        "label": "发布日期",
         "now": "现在",
         "scheduled": "具体日期和时间"
       },
@@ -101,16 +101,16 @@
     },
     "post": {
       "properties": "属性",
-      "syndicate": "辛迪加帖子"
+      "syndicate": "内容联合帖子"
     },
     "posts": {
       "count": {
-        "one": "%s帖子",
-        "other": "%s帖子"
+        "one": "%s 个帖子",
+        "other": "%s 个帖子"
       },
       "countMatching": {
-        "one": "%s 帖子匹配“{{{query}}}”",
-        "other": "%s 帖子与“{{{query}}}”匹配"
+        "one": "%s 个与“{{{query}}}”匹配的帖子",
+        "other": "%s 个与“{{{query}}}”匹配的帖子"
       },
       "filter": "搜索",
       "none": "没有帖子",

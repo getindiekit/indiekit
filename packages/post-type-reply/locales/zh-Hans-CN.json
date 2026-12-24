@@ -2,7 +2,7 @@
   "posts": {
     "form": {
       "in-reply-to": {
-        "label": "在回复中"
+        "label": "回复"
       }
     }
   }

@@ -25,7 +25,7 @@
   },
   "status": {
     "bookmarklet": {
-      "guidance": "将此链接拖到您的书签栏：%s",
+      "guidance": "将此链接拖到你的书签栏：%s",
       "label": "分享页面",
       "title": "分享书签"
     }

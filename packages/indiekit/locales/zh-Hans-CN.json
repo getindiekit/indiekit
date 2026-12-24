@@ -6,7 +6,7 @@
     "title": "欢迎！"
   },
   "offline": {
-    "description": "无法显示此页面，因为您当前处于脱机状态。",
+    "description": "无法显示此页面，因为你当前处于离线状态。",
     "title": "离线"
   },
   "plugin": {
@@ -32,7 +32,7 @@
       "label": "电子邮件地址"
     },
     "follow": {
-      "label": "管理以下列表"
+      "label": "管理关注列表"
     },
     "label": "请求的权限",
     "media": {
@@ -59,7 +59,7 @@
   },
   "session": {
     "login": {
-      "description": "登录以验证您是否拥有 %s",
+      "description": "登录以验证你是否拥有 %s",
       "me": "网址",
       "submit": "继续",
       "title": "登录"
@@ -89,7 +89,7 @@
       "channels": "频道",
       "locale": "语言",
       "me": "网址",
-      "mediaStore": "媒体商店",
+      "mediaStore": "媒体存储",
       "postTypes": "帖文类型",
       "preset": "预设",
       "store": "内容存储",
