@@ -64,5 +64,8 @@
     "selected": "{{tag}} {{name}} selecionada. Prima Enter para editar, Delete para eliminar.",
     "updated": "{{tag}} atualizada para {{name}}."
   },
+  "timeZoneInput": {
+    "getCurrentTimeZone": "Utilizar o fuso horário local"
+  },
   "warning": "Aviso"
 }

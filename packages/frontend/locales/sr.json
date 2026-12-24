@@ -64,5 +64,8 @@
     "selected": "{{tag}} {{name}} izabran. Pritisnite enter da biste izmenili, izbrišite da biste izbrisali.",
     "updated": "{{tag}} ažuriran na {{name}}."
   },
+  "timeZoneInput": {
+    "getCurrentTimeZone": "Koristi lokalnu vremensku zonu"
+  },
   "warning": "Upozorenje"
 }

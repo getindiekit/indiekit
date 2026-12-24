@@ -64,5 +64,8 @@
     "selected": "{{tag}} {{name}} ausgewählt. Drücken Sie die Eingabetaste, um zu bearbeiten, und löschen Sie, um zu löschen.",
     "updated": "{{tag}} wurde auf {{name}} aktualisiert."
   },
+  "timeZoneInput": {
+    "getCurrentTimeZone": "Lokale Zeitzone verwenden"
+  },
   "warning": "Warnung"
 }

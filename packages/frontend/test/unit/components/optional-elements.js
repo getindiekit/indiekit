@@ -5,7 +5,13 @@ import { JSDOM } from "jsdom";
 
 // Components are custom elements: give them a DOM before importing them
 const { window } = new JSDOM("<!doctype html><body></body>");
-for (const name of ["window", "document", "HTMLElement", "customElements"]) {
+for (const name of [
+  "window",
+  "document",
+  "Event",
+  "HTMLElement",
+  "customElements",
+]) {
   Object.defineProperty(globalThis, name, {
     value: name === "window" ? window : window[name],
     configurable: true,
@@ -39,8 +45,11 @@ describe("frontend/components optional elements", () => {
       await import("../../../components/file-input/index.js");
     const { GeoInputFieldComponent } =
       await import("../../../components/geo-input/index.js");
+    const { TimeZoneInputFieldComponent } =
+      await import("../../../components/time-zone-input/index.js");
     customElements.define("file-input-field", FileInputFieldController);
     customElements.define("geo-input-field", GeoInputFieldComponent);
+    customElements.define("time-zone-input-field", TimeZoneInputFieldComponent);
   });
 
   it("Adds the file picker that only exists in its template", () => {
@@ -77,5 +86,34 @@ describe("frontend/components optional elements", () => {
     assert.ok(
       element.querySelector(":scope .input-button-group .geo-input__button"),
     );
+  });
+
+  it("Adds the current time zone button that only exists in its template", () => {
+    const element = mount(`
+      <time-zone-input-field>
+        <input class="input time-zone-input" id="time-zone" value="UTC">
+        <template id="time-zone-input-button">
+          <button class="button time-zone-input__button" type="button">Get</button>
+        </template>
+      </time-zone-input-field>
+    `);
+    const $input = /** @type {HTMLInputElement} */ (
+      element.querySelector(".time-zone-input")
+    );
+    const $button = /** @type {HTMLButtonElement} */ (
+      element.querySelector(
+        ":scope .input-button-group .time-zone-input__button",
+      )
+    );
+    let hasChanged = false;
+    $input.addEventListener("change", () => (hasChanged = true));
+
+    $button.click();
+
+    assert.equal(
+      $input.value,
+      new Intl.DateTimeFormat().resolvedOptions().timeZone,
+    );
+    assert.equal(hasChanged, true);
   });
 });

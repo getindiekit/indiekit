@@ -1,0 +1,36 @@
+{% from "../button/macro.njk" import button with context %}
+{% from "../input/macro.njk" import input with context %}
+{% set id = opts.id or opts.name | slugify({ decamelize: true }) %}
+{% call input({
+  field: {
+    element: "time-zone-input-field",
+    classes: opts.field.classes
+  },
+  classes: classes("time-zone-input", opts),
+  id: id,
+  name: opts.name,
+  value: opts.value,
+  label: opts.label,
+  hint: opts.hint,
+  optional: opts.optional,
+  errorMessage: opts.errorMessage,
+  autocomplete: "off",
+  attributes: {
+    autocapitalize: "none",
+    list: id + "-list",
+    spellcheck: "false"
+  }
+}) %}
+  <datalist id="{{ id }}-list">
+  {%- for timeZone in timeZones() %}
+    <option value="{{ timeZone }}">
+  {%- endfor %}
+  </datalist>
+  <template id="time-zone-input-button">
+    {{ button({
+      classes: "time-zone-input__button button--secondary",
+      type: "button",
+      text: __("timeZoneInput.getCurrentTimeZone")
+    }) | indent(4) }}
+  </template>
+{% endcall %}

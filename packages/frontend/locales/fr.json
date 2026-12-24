@@ -64,5 +64,8 @@
     "selected": "{{tag}} {{name}} sélectionné. Appuyez sur Entrée pour modifier, sur Supprimer pour supprimer.",
     "updated": "{{tag}} mise à jour à {{name}}."
   },
+  "timeZoneInput": {
+    "getCurrentTimeZone": "Utilisez le fuseau horaire local"
+  },
   "warning": "Avertissement"
 }

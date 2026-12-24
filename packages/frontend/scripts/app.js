@@ -11,6 +11,7 @@ import { RadiosFieldComponent } from "../components/radios/index.js";
 import { SharePreviewComponent } from "../components/share-preview/index.js";
 import { TagInputFieldComponent } from "../components/tag-input/index.js";
 import { TextareaFieldComponent } from "../components/textarea/index.js";
+import { TimeZoneInputFieldComponent } from "../components/time-zone-input/index.js";
 
 customElements.define("add-another", AddAnotherComponent);
 customElements.define("checkboxes-field", CheckboxesFieldComponent);
@@ -23,5 +24,6 @@ customElements.define("radios-field", RadiosFieldComponent);
 customElements.define("share-preview", SharePreviewComponent);
 customElements.define("tag-input-field", TagInputFieldComponent);
 customElements.define("textarea-field", TextareaFieldComponent);
+customElements.define("time-zone-input-field", TimeZoneInputFieldComponent);
 
 highlightAll();

@@ -64,5 +64,8 @@
     "selected": "{{tag}} {{name}} zaznaczono. Naciśnij klawisz Enter, aby edytować, usuń, aby usunąć.",
     "updated": "{{tag}} zaktualizowano do {{name}}."
   },
+  "timeZoneInput": {
+    "getCurrentTimeZone": "Użyj lokalnej strefy czasowej"
+  },
   "warning": "Uwaga"
 }

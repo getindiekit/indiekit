@@ -116,6 +116,13 @@
   hint: "Geo input hint text"
 }) }}
 
+{{ timeZoneInput({
+  errorMessage: { text: "Time zone input error" } if errors,
+  name: "time-zone-datetime",
+  label: "Time zone input",
+  hint: "Time zone input hint text"
+}) }}
+
 {{ tagInput({
   errorMessage: { text: "Tag input error" } if errors,
   name: "tag-input",
