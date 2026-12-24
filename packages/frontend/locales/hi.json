@@ -1,19 +1,19 @@
 {
   "addAnother": {
-    "add": "एक और जोड़ें %s",
+    "add": "एक और %s जोड़ें",
     "delete": "डिलीट करें"
   },
   "backLink": {
-    "text": "पिछे"
+    "text": "वापस"
   },
   "characterCount": {
     "char": {
-      "one": "%s चरित्र",
+      "one": "%s अक्षर",
       "other": "%s अक्षर"
     },
     "word": {
       "one": "%s शब्द",
-      "other": "%s शब्दों"
+      "other": "%s शब्द"
     }
   },
   "error": "त्रुटि",
@@ -55,14 +55,14 @@
     "added": "{{tag}} {{name}} जोड़ा गया।",
     "defaultTag": "टैग",
     "defaultTags": "टैग्स",
-    "delete": "डिलीट करें {{tag}} {{name}}।",
+    "delete": "{{tag}} {{name}} डिलीट करें।",
     "deleted": "{{tag}} {{name}} हटाए गए।",
-    "edit": "संपादित करें{{tag}}।",
-    "instruction": "{{list}} {{tags}}। नेविगेट करने के लिए बाएँ और दाएँ तीर कुंजियों का उपयोग करें, दर्ज करें या टैब बनाने, हटाने के लिए हटाएँ {{tags}}।",
-    "noneSelected": "नहीं {{tags}} चुना गया।",
-    "placeholder": "जोड़ें {{tags}}",
-    "selected": "{{tag}} {{name}} चयनित। संपादित करने के लिए एंटर दबाएँ, हटाने के लिए हटाएँ।",
-    "updated": "{{tag}} को अपडेट किया गया {{name}}।"
+    "edit": "{{tag}} संपादित करें।",
+    "instruction": "{{list}} {{tags}}। नेविगेट करने के लिए बाएँ और दाएँ तीर कुंजियों का, बनाने के लिए Enter या Tab का और {{tags}} हटाने के लिए Delete का उपयोग करें।",
+    "noneSelected": "कोई {{tags}} नहीं चुना गया।",
+    "placeholder": "{{tags}} जोड़ें",
+    "selected": "{{tag}} {{name}} चयनित। संपादित करने के लिए Enter या हटाने के लिए Delete दबाएँ।",
+    "updated": "{{tag}} को {{name}} में अपडेट किया गया।"
   },
   "timeZoneInput": {
     "getCurrentTimeZone": "स्थानीय समय क्षेत्र का उपयोग करें"
