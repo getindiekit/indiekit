@@ -90,8 +90,6 @@ Any official plugin named in your configuration is already installed. Third-part
 3. Enter the password you want to use and copy the generated value.
 4. Set `PASSWORD_SECRET` to that value and restart the stack.
 
-See [Get started](/get-started) for the `$` quoting rules that apply to this value in `compose.yml`.
-
 ## Tags
 
 The first image appears with the first release after this lands; until then no tag exists.

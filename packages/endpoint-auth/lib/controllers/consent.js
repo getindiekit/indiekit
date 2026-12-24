@@ -1,9 +1,8 @@
-import process from "node:process";
-
 import { IndiekitError } from "@indiekit/error";
 import { getCanonicalUrl } from "@indiekit/util";
 import { validationResult } from "express-validator";
 
+import { hasPasswordHash } from "../password.js";
 import { getRequestUriData } from "../pushed-authorization-request.js";
 import { getScopeItems } from "../scope.js";
 import { signToken } from "../token.js";
@@ -25,7 +24,7 @@ export const consentController = {
         getRequestUriData(request);
       const authType = scope === undefined ? "authenticate" : "authorize";
 
-      if (process.env.PASSWORD_SECRET) {
+      if (hasPasswordHash()) {
         return response.render("consent", {
           title: response.locals.__(`auth.consent.${authType}.title`),
           authType,

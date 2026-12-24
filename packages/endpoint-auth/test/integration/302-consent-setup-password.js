@@ -35,5 +35,15 @@ describe("endpoint-auth GET /auth/consent", () => {
     assert.equal(result.headers.location, "/auth/new-password?setup=true");
   });
 
+  it("Returns 302 setup password secret if using old password hash", async () => {
+    process.env.PASSWORD_SECRET = `$2b$10$${"a".repeat(53)}`;
+    const result = await request
+      .get("/auth/consent")
+      .query({ request_uri: `urn:ietf:params:oauth:request_uri:${reference}` });
+
+    assert.equal(result.status, 302);
+    assert.equal(result.headers.location, "/auth/new-password?setup=true");
+  });
+
   after(() => server.close());
 });

@@ -18,7 +18,10 @@ describe("endpoint-auth POST /auth/new-password", () => {
     const $textarea = document.querySelector("#secret");
 
     assert.ok($textarea, "textarea element not found");
-    assert.match($textarea.textContent, /^\$2[aby]\$.{56}$/);
+    assert.match(
+      $textarea.textContent,
+      /^argon2id:19456:2:1:[\w-]{22}:[\w-]{43}$/,
+    );
   });
 
   after(() => server.close());
