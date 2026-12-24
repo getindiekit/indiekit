@@ -64,5 +64,8 @@
     "selected": "{{tag}} {{name}} geselecteerd. Druk op enter om te bewerken, verwijder om te verwijderen.",
     "updated": "{{tag}} geüpdatet naar {{name}}."
   },
+  "timeZoneInput": {
+    "getCurrentTimeZone": "Gebruik de lokale tijdzone"
+  },
   "warning": "Waarschuwing"
 }

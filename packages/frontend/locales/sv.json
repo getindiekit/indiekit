@@ -64,5 +64,8 @@
     "selected": "{{tag}} {{name}} vald. Tryck på enter för att redigera, delete för att radera.",
     "updated": "{{tag}} uppdaterad till {{name}}"
   },
+  "timeZoneInput": {
+    "getCurrentTimeZone": "Använd lokal tidszon"
+  },
   "warning": "Varning"
 }

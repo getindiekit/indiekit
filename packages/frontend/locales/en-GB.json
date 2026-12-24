@@ -64,5 +64,8 @@
     "selected": "{{tag}} {{name}} selected. Press enter to edit, delete to delete.",
     "updated": "{{tag}} updated to {{name}}."
   },
+  "timeZoneInput": {
+    "getCurrentTimeZone": "Use local time zone"
+  },
   "warning": "Warning"
 }

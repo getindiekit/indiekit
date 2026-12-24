@@ -64,5 +64,8 @@
     "selected": "{{tag}} {{name}} dipilih. Tekan enter untuk mengedit, hapus untuk menghapus.",
     "updated": "{{tag}} diperbarui ke {{name}}."
   },
+  "timeZoneInput": {
+    "getCurrentTimeZone": "Gunakan zona waktu setempat"
+  },
   "warning": "Peringatan"
 }

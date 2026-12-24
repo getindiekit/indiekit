@@ -64,5 +64,8 @@
     "selected": "{{tag}} {{name}} 已选择。按 Enter 键进行编辑，按 “删除” 进行删除。",
     "updated": "{{tag}} 已更新至 {{name}}。"
   },
+  "timeZoneInput": {
+    "getCurrentTimeZone": "使用当地时区"
+  },
   "warning": "警告"
 }
