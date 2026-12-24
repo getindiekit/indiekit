@@ -1,13 +1,13 @@
 {
   "posts": {
     "create": {
-      "action": "Novi post",
-      "title": "Kreiraj novi %s post"
+      "action": "Nova objava",
+      "title": "Kreiraj novu objavu %s"
     },
     "delete": {
-      "action": "Obriši post",
-      "cancel": "Ne - povratak na post",
-      "submit": "Siguran sam – izbrišite ovaj post",
+      "action": "Izbriši objavu",
+      "cancel": "Ne – povratak na objavu",
+      "submit": "Da – izbriši ovu objavu",
       "title": "Da li ste sigurni da želite da izbrišete ovu objavu?"
     },
     "error": {
@@ -30,7 +30,7 @@
         "empty": "Unesite datum objavljivanja"
       },
       "type": {
-        "empty": "Izaberite vrstu posta"
+        "empty": "Izaberite vrstu objave"
       },
       "url": {
         "empty": "Unesite veb adresu kao što je %s"
@@ -38,8 +38,8 @@
     },
     "form": {
       "advancedOptions": "Napredne opcije",
-      "back": "Promenite tip posta",
-      "cancel": "Otkazati",
+      "back": "Promeni vrstu objave",
+      "cancel": "Otkaži",
       "category": {
         "hint": "Odvojite svaku kategoriju zarezom",
         "label": "Kategorije",
@@ -80,7 +80,7 @@
       "name": {
         "label": "Naslov"
       },
-      "publish": "Objavi post",
+      "publish": "Objavi",
       "publishDraft": "Sačuvaj nacrt",
       "published": {
         "label": "Datum objavljivanja",
@@ -90,14 +90,14 @@
       "summary": {
         "label": "Sažetak"
       },
-      "update": "Ažuriraj post",
+      "update": "Ažuriraj objavu",
       "updateDraft": "Ažurirajte nacrt",
       "visibility": {
         "label": "Vidljivost"
       }
     },
     "new": {
-      "title": "Koju vrstu posta želite da kreirate?"
+      "title": "Koju vrstu objave želite da kreirate?"
     },
     "post": {
       "properties": "Svojstva",
@@ -113,31 +113,31 @@
         "other": "%s objava koje odgovaraju upitu „{{{query}}}”"
       },
       "filter": "Pretraga",
-      "none": "Nema postova",
+      "none": "Nema objava",
       "noneMatching": "Nema objava koje odgovaraju upitu „{{{query}}}”",
       "postType": "Vrsta objave",
       "submit": "Filtriraj objave",
-      "title": "Objavljene postova",
+      "title": "Objavljene objave",
       "titleFiltered": "{{{title}}}: {{{summary}}}"
     },
     "status": {
       "deleted": "Izbrisano",
       "draft": "Nacrt",
-      "private": "Privatni",
-      "public": "Javnosti",
+      "private": "Privatno",
+      "public": "Javno",
       "published": "Objavljeno",
       "syndicated": "Podeljeno",
       "unlisted": "Nije na listi"
     },
-    "title": "Postova",
+    "title": "Objave",
     "undelete": {
-      "action": "Vrati nacrt",
-      "submit": "Siguran sam – vratite ovaj post",
-      "title": "Da li ste sigurni da želite da vratite ovaj post?"
+      "action": "Vrati objavu",
+      "submit": "Da – vrati ovu objavu",
+      "title": "Da li ste sigurni da želite da vratite ovu objavu?"
     },
     "update": {
       "action": "Izmeni objavu",
-      "title": "Ažuriraj %s post"
+      "title": "Ažuriraj objavu %s"
     }
   }
 }

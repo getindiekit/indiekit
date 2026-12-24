@@ -3,7 +3,7 @@
     "delete": {
       "action": "Izbriši datoteku",
       "cancel": "Ne – vrati se u fajl",
-      "note": "Možda je i dalje dostupan ili oporavljiv u vašoj prodavnici sadržaja (%s).",
+      "note": "Možda je i dalje dostupna ili se može vratiti iz vašeg skladišta sadržaja (%s).",
       "submit": "Da – izbrišite ovu datoteku",
       "title": "Da li ste sigurni da želite da izbrišete ovu datoteku?"
     },
@@ -21,7 +21,7 @@
       "title": "Otpremljene datoteke"
     },
     "form": {
-      "cancel": "Otkazati",
+      "cancel": "Otkaži",
       "file": {
         "label": "Datoteka"
       },

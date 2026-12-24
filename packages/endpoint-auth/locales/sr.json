@@ -49,7 +49,7 @@
         "label": "Tajna lozinka"
       },
       "setup": {
-        "text": "Tajna lozinke je potrebna da bi {{app}} mogla da potvrdi autentičnost IndieAuth zahteva."
+        "text": "Tajna lozinka je potrebna da bi {{app}} mogla da potvrdi autentičnost IndieAuth zahteva."
       },
       "submit": "Generišite tajnu lozinku",
       "title": "Nova lozinka"

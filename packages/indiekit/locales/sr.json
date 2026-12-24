@@ -7,7 +7,7 @@
   },
   "offline": {
     "description": "Nije moguće prikazati ovu stranicu jer ste trenutno van mreže.",
-    "title": "Vanmrežne"
+    "title": "Van mreže"
   },
   "plugin": {
     "options": "Opcije"
@@ -20,26 +20,26 @@
       "label": "Upravljanje kanalima"
     },
     "create": {
-      "label": "Kreirajte postova"
+      "label": "Kreiraj objave"
     },
     "delete": {
-      "label": "Obriši postova i medija"
+      "label": "Izbriši objave i medije"
     },
     "draft": {
-      "label": "Kreirajte i ažurirajte samo nacrte postova"
+      "label": "Kreiraj i ažuriraj samo nacrte objava"
     },
     "email": {
       "label": "Adresa e-pošte"
     },
     "follow": {
-      "label": "Upravljajte sledećom listom"
+      "label": "Upravljaj listom praćenja"
     },
     "label": "Zahtevane dozvole",
     "media": {
       "label": "Otpremite medije"
     },
     "mute": {
-      "label": "Isključite korisnike"
+      "label": "Utišaj korisnike"
     },
     "none": {
       "label": "Nemate dozvole za objavljivanje"
@@ -54,13 +54,13 @@
       "label": "Pročitajte kanale"
     },
     "update": {
-      "label": "Ažurirajte postova"
+      "label": "Ažuriraj objave"
     }
   },
   "session": {
     "login": {
       "description": "Prijavite se da biste potvrdili da ste vlasnik %s",
-      "me": "Veb adresa\n",
+      "me": "Veb adresa",
       "submit": "Nastavi",
       "title": "Prijavi se"
     },
@@ -72,14 +72,14 @@
     "application": {
       "installedPlugins": "Instalirani dodaci",
       "locale": "Jezik",
-      "localeNotAvailable": "{{app}} još uvek nije prevedeno u {{locale}}",
+      "localeNotAvailable": "{{app}} još uvek nije prevedeno na {{locale}}",
       "name": "Ime",
       "summaryTitle": "Podešavanja aplikacije",
       "themeColor": "Boja teme",
       "themeColorScheme": "Tema",
       "themeColorSchemeValue": {
         "automatic": "Automatski",
-        "dark": "Mrak",
+        "dark": "Tamno",
         "light": "Svetlo"
       },
       "timeZone": "Vremenska zona",
@@ -89,10 +89,10 @@
       "channels": "Kanali",
       "locale": "Jezik",
       "me": "Veb adresa",
-      "mediaStore": "Medijska prodavnica",
-      "postTypes": "Vrste postova",
+      "mediaStore": "Skladište medija",
+      "postTypes": "Vrste objava",
       "preset": "Postavljeno unapred",
-      "store": "Prodavnica sadržaja",
+      "store": "Skladište sadržaja",
       "summaryTitle": "Podešavanja publikacije",
       "syndicationTargets": "Ciljevi sindikacije"
     },
