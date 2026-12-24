@@ -17,7 +17,7 @@
     "title": "Prohibido"
   },
   "NotFoundError": {
-    "page": "Si ha introducido una dirección web, compruebe que sea correcta.",
+    "page": "Si introdujiste una dirección web, comprueba que sea correcta",
     "record": "No se ha encontrado ningún registro en la base de datos para %s",
     "title": "No encontrado"
   },
@@ -26,7 +26,7 @@
     "postType": "No se ha proporcionado configuración para el tipo de publicación %s",
     "query": "Consulta no admitida para `{{key}}`: `{{value}}`",
     "secret": "Falta `SECRET`",
-    "title": " No ejecutado"
+    "title": "No implementado"
   },
   "UnauthorizedError": {
     "invalidCode": "El código de autorización proporcionado está caduco, revocado, tiene un formato incorrecto o no es válido por otros motivos",

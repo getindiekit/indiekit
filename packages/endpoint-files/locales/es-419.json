@@ -3,13 +3,13 @@
     "delete": {
       "action": "Eliminar archivo",
       "cancel": "No – volver al archivo",
-      "note": "Puede que aún esté accesible o recuperable desde su almacén de contenido (%s).",
+      "note": "Puede que aún esté accesible o recuperable desde tu almacén de contenido (%s).",
       "submit": "Estoy seguro – borrar este archivo",
-      "title": "¿Está seguro de que quiere eliminar este archivo?"
+      "title": "¿Seguro que quieres eliminar este archivo?"
     },
     "error": {
       "file": {
-        "empty": "Elija un archivo para subir"
+        "empty": "Elige un archivo para subir"
       }
     },
     "file": {

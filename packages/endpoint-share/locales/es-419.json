@@ -19,13 +19,13 @@
     },
     "submit": "Publicar",
     "syndicate-to": {
-      "label": "Sindicarse con"
+      "label": "Sindicar a"
     },
     "title": "Compartir"
   },
   "status": {
     "bookmarklet": {
-      "guidance": "Arrastre este enlace a su barra de marcadores: %s",
+      "guidance": "Arrastra este enlace a tu barra de marcadores: %s",
       "label": "Compartir página",
       "title": "Compartir marcador"
     }

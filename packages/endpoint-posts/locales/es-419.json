@@ -8,14 +8,14 @@
       "action": "Eliminar publicación",
       "cancel": "No – volver a la publicación",
       "submit": "Estoy seguro – borrar esta publicación",
-      "title": "¿Está seguro que quiere eliminar esta publicación?"
+      "title": "¿Seguro que quieres eliminar esta publicación?"
     },
     "error": {
       "content": {
         "empty": "Introducir algún contenido"
       },
       "featured-alt": {
-        "empty": "Introduzca una descripción de esta imagen"
+        "empty": "Introduce una descripción de esta imagen"
       },
       "geo": {
         "invalid": "Introduce coordenadas válidas"
@@ -41,7 +41,7 @@
       "back": "Cambiar tipo de publicación",
       "cancel": "Cancelar",
       "category": {
-        "hint": "Separe cada categoría con una coma",
+        "hint": "Separa cada categoría con una coma",
         "label": "Categorías",
         "tag": "categoría"
       },
@@ -72,10 +72,10 @@
         "label": "Canal"
       },
       "mp-slug": {
-        "label": "Babosa de URL"
+        "label": "Slug de la URL"
       },
       "mp-syndicate-to": {
-        "label": "Sindicarse con"
+        "label": "Sindicar a"
       },
       "name": {
         "label": "Título"
@@ -97,11 +97,11 @@
       }
     },
     "new": {
-      "title": "¿Qué tipo de publicación quiere crear?"
+      "title": "¿Qué tipo de publicación quieres crear?"
     },
     "post": {
       "properties": "Propiedades",
-      "syndicate": "Publicación del sindicato"
+      "syndicate": "Sindicar publicación"
     },
     "posts": {
       "count": {
@@ -133,7 +133,7 @@
     "undelete": {
       "action": "Restaurar publicación",
       "submit": "Estoy seguro – restaura esta publicación",
-      "title": "¿Está seguro que quiere restaurar esta publicación?"
+      "title": "¿Seguro que quieres restaurar esta publicación?"
     },
     "update": {
       "action": "Editar publicación",

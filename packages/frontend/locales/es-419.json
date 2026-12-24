@@ -58,10 +58,10 @@
     "delete": "Eliminar {{tag}} {{name}}.",
     "deleted": "{{tag}} {{name}} eliminada",
     "edit": "Editar {{tag}}.",
-    "instruction": "{{list}} {{tags}}. Usar las teclas de flecha izquierda y derecha para navegar, ingresar o tabular para crear, eliminar para borrar {{tags}}.",
+    "instruction": "{{list}} {{tags}}. Usa las teclas de flecha izquierda y derecha para navegar, Enter o Tab para crear y Suprimir para eliminar {{tags}}.",
     "noneSelected": "No se han seleccionado {{tags}}.",
     "placeholder": "Agregar {{tags}}",
-    "selected": "{{tag}} {{name}} seleccionada. Pulsa enter para editar y eliminar para borrar.",
+    "selected": "{{tag}} {{name}} seleccionada. Pulsa Enter para editar o Suprimir para eliminar.",
     "updated": "{{tag}} actualizada a {{name}}."
   },
   "timeZoneInput": {

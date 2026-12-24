@@ -17,7 +17,7 @@
       "pkce": {
         "text": "{{client}} no utiliza Proof of Key Code Exchange (PKCE), que es más seguro."
       },
-      "redirect": "Cuando se autorice esta aplicación, se le redirigirá a %s"
+      "redirect": "Después de autorizar, se te redirigirá a %s"
     },
     "error": {
       "password": {
@@ -28,24 +28,24 @@
     "guidance": {
       "authentication": {
         "redeemCode": "Canjear un código de autorización por un token de acceso",
-        "title": "Obtenga los permisos de acceso de un usuario",
+        "title": "Obtener los permisos de acceso de un usuario",
         "verifyToken": "Verificar un token de acceso"
       },
       "authorization": {
         "redeemCode": "Canjear un código de autorización por la URL del perfil de un usuario",
         "requestCode": "Solicitar un código de autorización",
-        "requestCodeResponse": "Si el usuario aprueba la solicitud, el terminal generará un código de autorización y lo redirigirá al cliente:",
+        "requestCodeResponse": "Si el usuario aprueba la solicitud, el punto final generará un código de autorización y redirigirá de nuevo al cliente:",
         "title": "Obtener la identidad de un usuario"
       },
-      "discovery": "Para usar este punto final de autenticación, añada los siguientes valores al `<head>` de su sitio web:",
+      "discovery": "Para usar este punto final de autenticación, añade los siguientes valores al `<head>` de tu sitio web:",
       "title": "Usando este punto final de IndieAuth"
     },
     "newPassword": {
       "password": {
-        "hint": "Introduzca una contraseña para utilizarla para autenticar las solicitudes"
+        "hint": "Introduce una contraseña para autenticar las solicitudes"
       },
       "secret": {
-        "hint": "Use el siguiente valor para %s en tus variables de entorno",
+        "hint": "Usa el siguiente valor para %s en tus variables de entorno",
         "label": "Secreto de contraseña"
       },
       "setup": {

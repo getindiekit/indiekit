@@ -42,7 +42,7 @@
       "label": "Silenciar usuarios"
     },
     "none": {
-      "label": "No tiene ningún permiso de publicación"
+      "label": "No tienes ningún permiso de publicación"
     },
     "notSupported": {
       "hint": "No se admite"
@@ -89,10 +89,10 @@
       "channels": "Canales",
       "locale": "Idioma",
       "me": "Dirección web",
-      "mediaStore": "Tienda multimedia",
+      "mediaStore": "Almacén multimedia",
       "postTypes": "Tipos de publicaciones",
       "preset": "Preestablecido",
-      "store": "Tienda de contenido",
+      "store": "Almacén de contenido",
       "summaryTitle": "Configuración de publicación",
       "syndicationTargets": "Objetivos de sindicación"
     },
@@ -100,7 +100,7 @@
     "user": {
       "accessToken": "Token de acceso",
       "name": "Nombre",
-      "summaryTitle": "Usuario registrado",
+      "summaryTitle": "Usuario conectado",
       "url": "Dirección web"
     }
   }
