@@ -11,8 +11,9 @@ A plug-in can provide any of the following features:
 * [publication presets](add-preset.md)
 * [content store functions](add-store.md)
 * [syndication functions](add-syndicator.md)
+* [database adapters](add-database-adapter.md)
 
-A plug-in can also [add a collection](add-collection.md) to the MongoDb database.
+A plug-in can also [add a collection](add-collection.md) to the database.
 
 ## Anatomy of a plug-in
 

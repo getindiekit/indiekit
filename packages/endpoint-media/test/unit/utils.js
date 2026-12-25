@@ -46,7 +46,7 @@ describe("endpoint-media/lib/util", () => {
 
   it("Counts media of the same type from the media collection", async () => {
     const mediaCollection = {
-      countDocuments: async () => 1,
+      countInDateRange: async () => 1,
     };
     const application = testApplication({
       collections: new Map([["media", mediaCollection]]),
@@ -64,10 +64,7 @@ describe("endpoint-media/lib/util", () => {
 
   it("Doesn’t count media if path doesn’t use count token", async () => {
     const collection = {
-      aggregate() {
-        throw new Error("Collection queried");
-      },
-      countDocuments() {
+      countInDateRange() {
         throw new Error("Collection queried");
       },
     };

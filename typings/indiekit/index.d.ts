@@ -3,12 +3,23 @@ import "prompts";
 
 declare global {
   /**
-   * MongoDB collection, as created by `@indiekit/util`
+   * A database collection, as defined by the Collection API
    *
-   * Taken from `@indiekit/util` rather than imported from `mongodb`, so it
-   * resolves to the same copy of the driver that creates collections at runtime
+   * `import("@indiekit/util").Collection` resolves to `any`, as util exports no
+   * such type. `Database` below resolves to the Collection API in core instead.
+   * The asymmetry is deliberate and deferred: pointing `Collection` there too
+   * is a separate change.
    */
   type Collection = import("@indiekit/util").Collection;
+
+  /**
+   * A database, as every backend must provide it
+   *
+   * Taken from the Collection API in `@indiekit/indiekit`: this is what a
+   * database adapter opens and what `collections.get()` resolves from
+   */
+  type Database =
+    import("@indiekit/indiekit/lib/database/collection.js").Database;
 
   /** The Indiekit instance passed to each plug-in’s `init()` */
   type IndiekitInstance =
@@ -47,8 +58,6 @@ declare global {
     name: string;
     /** Locale of the application interface */
     locale: string;
-    /** MongoDB connection string, or `false` if there is no database */
-    mongodbUrl: string | false;
     /** Port the server listens on */
     port: string | number;
     /** Accent colour of the application interface */
@@ -222,6 +231,41 @@ declare global {
     filePath?: string;
     /** Normalised package name, set by Indiekit */
     id?: string;
+  }
+
+  /**
+   * A cache a database adapter offers
+   *
+   * Structural rather than one library’s class: core only reads and writes,
+   * and naming `Keyv` here would make the cache a core dependency again
+   */
+  interface IndiekitCache {
+    get(key: string): Promise<unknown>;
+    set(key: string, value: unknown, ttl?: number): Promise<unknown>;
+  }
+
+  /** A database adapter plug-in */
+  interface IndiekitDatabaseAdapter extends IndiekitPlugin {
+    /**
+     * Open the database, reporting a failure rather than throwing: an
+     * unreachable database leaves the features that need one unavailable and
+     * the rest of the server running
+     */
+    open(): Promise<{
+      database: Database | false;
+      /** Cache the adapter offers, if it offers one */
+      cache?: IndiekitCache | false;
+      /** Release the database, and the cache with it */
+      close(): Promise<void>;
+      /** Why the database could not be opened */
+      error?: Error;
+      /**
+       * Whether `error` should stop the boot rather than leave Indiekit
+       * running without a database. For a database that opened but cannot be
+       * served safely, such as one a migration could not finish
+       */
+      fatal?: boolean;
+    }>;
   }
 
   /** An endpoint plug-in */

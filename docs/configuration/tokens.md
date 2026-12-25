@@ -51,7 +51,7 @@ Tokens are available for a number of file properties, with many allowing you to 
 | `ss` | Second (zero-padded), for example `01` |
 | `t` | UNIX epoch seconds, for example `512969520` |
 | `T` | UNIX epoch milliseconds, for example `51296952000` |
-| `n` | Incremental count of posts (for type) in the same day, for example `1`. The day is the one the other date tokens render, as given by [`application.timeZone`](time-zone.md). This token requires a [database to be configured](https://getindiekit.com/configuration/#application-mongodburl-url). |
+| `n` | Incremental count of posts (for type) in the same day, for example `1`. The day is the one the other date tokens render, as given by [`application.timeZone`](time-zone.md). This token requires a [database to be configured](../plugins/adapters/mongodb.md). |
 
 Month names (`MMM` and `MMMM`) have dots removed and spaces replaced with [`publication.slugSeparator`](publication.md#slugseparator), so `janv.` becomes `janv`. Names can include characters outside ASCII, such as `März` or `一月`. Use `MM` for paths that only use ASCII characters.
 

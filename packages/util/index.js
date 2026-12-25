@@ -1,4 +1,4 @@
-export { getCursor, getMongodbClient } from "./lib/mongodb.js";
+export { getCursor } from "./lib/cursor.js";
 export {
   formatLocalToZonedDate,
   getDate,

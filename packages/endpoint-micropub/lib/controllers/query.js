@@ -105,8 +105,7 @@ export const queryController = async (request, response, next) => {
             .flat()
             .filter(Boolean)
             .map(String);
-          const pattern =
-            filter && new RegExp(RegExp.escape(String(filter)), "i");
+          const pattern = filter && { $contains: String(filter) };
           const postsFilter = {
             ...(category && { "properties.category": String(category) }),
             ...(postTypes.length > 0 && {

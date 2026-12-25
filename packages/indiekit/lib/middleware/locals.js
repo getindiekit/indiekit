@@ -17,9 +17,9 @@ const cssHash = sha1(await styles());
 export const locals = (Indiekit) =>
   async function (request, response, next) {
     try {
-      // Display MongoDB client connection error
-      if (Indiekit.mongodbClientError) {
-        request.app.locals.error = Indiekit.mongodbClientError;
+      // Display the error that stopped the database opening
+      if (Indiekit.databaseError) {
+        request.app.locals.error = Indiekit.databaseError;
       }
 
       // Application

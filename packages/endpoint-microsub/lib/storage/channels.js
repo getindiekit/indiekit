@@ -200,16 +200,10 @@ export async function deleteChannel(application, uid, userId) {
 export async function reorderChannels(application, channelUids, userId) {
   const collection = getChannelsCollection(application);
 
-  // Update order for each channel
-  const operations = channelUids.map((uid, index) => ({
-    updateOne: {
-      filter: userId ? { uid, userId } : { uid },
-      update: { $set: { order: index, updatedAt: new Date() } },
-    },
-  }));
-
-  if (operations.length > 0) {
-    await collection.bulkWrite(operations);
+  for (const [index, uid] of channelUids.entries()) {
+    await collection.updateOne(userId ? { uid, userId } : { uid }, {
+      $set: { order: index, updatedAt: new Date() },
+    });
   }
 }
 

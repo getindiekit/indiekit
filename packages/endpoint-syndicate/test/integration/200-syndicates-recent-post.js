@@ -12,7 +12,7 @@ import supertest from "supertest";
 await mockAgent("endpoint-syndicate");
 const { client, mongoServer, mongoUri } = await testDatabase();
 const server = await testServer({
-  application: { mongodbUrl: mongoUri },
+  "@indiekit/adapter-mongodb": { url: mongoUri },
   plugins: ["@indiekit/syndicator-mastodon"],
 });
 const request = supertest.agent(server);

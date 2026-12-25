@@ -46,9 +46,6 @@ export const testConfig = async (options) => {
       locale: options.locale,
       mediaEndpoint: options?.application?.mediaEndpoint,
       micropubEndpoint: options?.application?.micropubEndpoint,
-      // Don’t connect to a database unless a test provides one, even if
-      // MONGO_URL is set in the environment
-      mongodbUrl: options?.application?.mongodbUrl ?? false,
       name: "Test configuration",
       timeZone: "UTC",
       tokenEndpoint: options?.application?.tokenEndpoint,
@@ -59,6 +56,11 @@ export const testConfig = async (options) => {
       categories: options?.publication?.categories,
       me: options?.publication?.me || "https://website.example",
       ...(options.usePostTypes && { postTypes }),
+    },
+    // `false` keeps a test off a database it did not ask for, even where
+    // MONGO_URL is set in the environment
+    "@indiekit/adapter-mongodb": options["@indiekit/adapter-mongodb"] ?? {
+      url: false,
     },
     "@indiekit-test/store": {
       user: "user",

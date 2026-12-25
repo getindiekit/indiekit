@@ -5,13 +5,16 @@ import { testDatabase } from "@indiekit-test/database";
 
 import { mediaTypeCount } from "../../lib/media-type-count.js";
 
-const { client, database, mongoServer } = await testDatabase();
-const media = database.collection("media");
-
-// An ISO string, as media is stored, so the pipeline’s `$toDate` cast is
+// An ISO string, as media is stored, so the cast `countInDateRange` makes is
 // exercised; a `Date` would make it a no-op.
 const published = "2026-12-19T12:00:00.000Z";
 const timeZone = "Europe/Brussels";
+
+// The Collection API collection, as a plug-in is given: `countInDateRange` is an
+// operation the Collection API owns, and the driver’s own collection has no such
+// method to fall through to.
+const { adapterDatabase, client, mongoServer } = await testDatabase();
+const media = adapterDatabase.collection("media");
 
 describe("endpoint-media/lib/media-type-count", () => {
   before(async () => {
