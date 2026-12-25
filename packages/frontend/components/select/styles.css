@@ -4,7 +4,7 @@
     url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M0 8h32L16 24z"/></svg>')
     right 0.75em top 50% / 0.75em auto no-repeat;
   border: var(--input-border-width) solid var(--color-outline-variant);
-  border-radius: var(--border-radius-small);
+  border-radius: var(--border-radius-control);
   font: var(--font-body);
   inline-size: 100%;
   padding-block: calc(var(--space-s) / 2);

@@ -33,7 +33,7 @@ checkboxes-field {
   background: var(--color-background);
   block-size: var(--checkbox-size);
   border: var(--input-border-width) solid var(--color-outline-variant);
-  border-radius: var(--border-radius-small);
+  border-radius: var(--border-radius-control);
   cursor: pointer;
   inline-size: var(--checkbox-size);
   inset: 0;
