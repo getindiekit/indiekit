@@ -49,7 +49,12 @@ describe("endpoint-media/lib/util", () => {
       countDocuments: async () => 1,
     };
     const application = testApplication({
-      collections: new Map([["media", mediaCollection]]),
+      collections: new Map([
+        [
+          "media",
+          /** @type {Collection} */ (/** @type {unknown} */ (mediaCollection)),
+        ],
+      ]),
     });
 
     const countToken = await renderPath(
@@ -72,7 +77,12 @@ describe("endpoint-media/lib/util", () => {
       },
     };
     const application = testApplication({
-      collections: new Map([["media", collection]]),
+      collections: new Map([
+        [
+          "media",
+          /** @type {Collection} */ (/** @type {unknown} */ (collection)),
+        ],
+      ]),
     });
     const result = await renderPath(
       "{yyyy}/{md5}",

@@ -91,7 +91,12 @@ describe("endpoint-media/lib/utils", () => {
       },
     };
     const application = testApplication({
-      collections: new Map([["posts", collection]]),
+      collections: new Map([
+        [
+          "posts",
+          /** @type {Collection} */ (/** @type {unknown} */ (collection)),
+        ],
+      ]),
     });
     const result = await renderPath(
       "{yyyy}/{slug}",
