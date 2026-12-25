@@ -9,6 +9,22 @@ import { renderPath } from "./utils.js";
 
 const debug = makeDebug("indiekit:endpoint-media:media-data");
 
+/**
+ * Get the media collection
+ * @param {IndiekitApplication} application - Application configuration
+ * @returns {Collection} Media collection
+ * @throws {IndiekitError} If there is no database
+ */
+const getMediaCollection = (application) => {
+  const collection = application?.collections?.get("media");
+
+  if (!collection) {
+    throw IndiekitError.notImplemented("database", { cause: "database" });
+  }
+
+  return collection;
+};
+
 export const mediaData = {
   /**
    * Create media data
@@ -94,7 +110,7 @@ export const mediaData = {
 
     const query = { "properties.url": url };
 
-    const mediaCollection = application?.collections?.get("media");
+    const mediaCollection = getMediaCollection(application);
     const mediaData = await mediaCollection.findOne(query);
     if (!mediaData) {
       throw IndiekitError.notFound(url);
@@ -114,7 +130,7 @@ export const mediaData = {
 
     const query = { "properties.url": url };
 
-    const mediaCollection = application?.collections?.get("media");
+    const mediaCollection = getMediaCollection(application);
     const result = await mediaCollection.deleteOne(query);
     if (result?.deletedCount === 1) {
       return true;
