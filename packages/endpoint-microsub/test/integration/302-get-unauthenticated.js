@@ -7,7 +7,7 @@ import supertest from "supertest";
 
 const { client, mongoServer, mongoUri } = await testDatabase();
 const server = await testServer({
-  application: { mongodbUrl: mongoUri },
+  "@indiekit/adapter-mongodb": { url: mongoUri },
   plugins: ["@indiekit/endpoint-microsub"],
 });
 const request = supertest.agent(server);

@@ -3,10 +3,6 @@ import makeDebug from "debug";
 const debug = makeDebug(`indiekit:collections`);
 
 /**
- * @import { Db } from "@indiekit/util"
- */
-
-/**
  * Collections plug-ins have declared, resolved from the database on first use
  *
  * A plug-in declares its collections while it initialises, which is before the
@@ -18,13 +14,16 @@ const debug = makeDebug(`indiekit:collections`);
  * (`Map<string, Collection>`) and `has` is asked before anything is resolved.
  *
  * Only `has` and `get` answer for a declaration; inherited members such as
- * `size`, `keys` and `forEach` report what has been resolved. The two differ
- * only while the server starts, because `createIndexes()` resolves every
- * declared collection before `app.listen()`.
+ * `size`, `keys` and `forEach` report what has been *resolved*, so the two can
+ * disagree. With a database they agree by the time anything outside core can
+ * look, because `createIndexes()` resolves every declared collection before
+ * `app.listen()`. **With no database they never agree**: nothing resolves, so
+ * `has("posts")` stays true while `size` stays 0 and `"posts" in collections`
+ * stays false. Read a declaration with `has`, never by iterating.
  */
 export class Collections extends Map {
   /**
-   * @type {() => Db|false|undefined}
+   * @type {() => Database|false|undefined}
    */
   #database;
 
@@ -34,7 +33,7 @@ export class Collections extends Map {
   #declared;
 
   /**
-   * @param {() => Db|false|undefined} database - Reads the current database
+   * @param {() => Database|false|undefined} database - Reads the current database
    * @param {Map<string, unknown>} declared - Declarations, keyed by name
    */
   constructor(database, declared) {

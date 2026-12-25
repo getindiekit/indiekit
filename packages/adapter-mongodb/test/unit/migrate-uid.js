@@ -16,7 +16,7 @@ import { backfillUids } from "../../lib/migrate-uid.js";
  */
 const compare = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
-describe("indiekit/lib/migrate-uid", () => {
+describe("adapter-mongodb/lib/migrate-uid", () => {
   it("Emits a well-formed UUIDv7 for a given time", () => {
     const msecs = Date.parse("2019-10-01T12:00:00Z");
     const uuid = uuidv7At(msecs, 0);
@@ -186,7 +186,7 @@ describe("indiekit/lib/migrate-uid", () => {
 
     it("Skips a document whose _id is not an ObjectId, instead of crashing", async () => {
       const collection = database.collection("backfill-foreign-id");
-      mock.method(console, "warn", () => {});
+      mock.method(process, "emitWarning", () => {});
 
       await collection.insertMany([
         {

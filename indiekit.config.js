@@ -8,7 +8,6 @@ if (existsSync(".env")) {
 const config = {
   application: {
     locale: "en-GB",
-    mongodbUrl: process.env.MONGO_URL,
     ...(process.env.RAILWAY_ENVIRONMENT && {
       url: `https://${process.env.RAILWAY_STATIC_URL}`,
     }),
@@ -86,6 +85,9 @@ const config = {
         },
       },
     },
+  },
+  "@indiekit/adapter-mongodb": {
+    url: process.env.MONGO_URL,
   },
   "@indiekit/endpoint-media": {
     imageProcessing: {

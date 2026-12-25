@@ -14,6 +14,8 @@ The Indiekit project uses a monorepo structure, with concerns split into separat
 | `frontend` | Frontend component library, used for the application interface. |
 | `error` | Error handling for the core module and plug-ins. |
 | `create-indiekit` | Project initialiser, used when running `npm create indiekit`. |
+| `database-conformance` | Tests that check a database adapter provides the Collection API. |
+| `adapter-*` | Database adapter plug-ins. |
 | `endpoint-*` | Application endpoint plug-ins. |
 | `post-type-*` | Post type plug-ins. |
 | `preset-*` | Publication preset plug-ins. |

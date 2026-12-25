@@ -41,9 +41,9 @@ describe("indiekit/lib/middleware/locals", () => {
     assert.equal(request.app.locals.publication, indiekit.publication);
   });
 
-  it("Displays MongoDB client connection error", async () => {
+  it("Displays database connection error", async () => {
     const indiekit = await testIndiekit();
-    indiekit.mongodbClientError = new Error("test");
+    indiekit.databaseError = new Error("test");
     const request = mockRequest({ app: { locals: {} } });
     const response = mockResponse();
     const next = mock.fn();

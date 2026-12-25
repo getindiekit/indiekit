@@ -16,7 +16,7 @@ describe("endpoint-micropub/lib/post-data", async () => {
    * @type {IndiekitPublication}
    */
   let publication;
-  const { client, database, mongoServer } = await testDatabase();
+  const { adapterDatabase, client, mongoServer } = await testDatabase();
   const properties = {
     type: "entry",
     published: "2020-07-26T20:10:57.062Z",
@@ -32,7 +32,7 @@ describe("endpoint-micropub/lib/post-data", async () => {
   });
 
   beforeEach(async () => {
-    const postsCollection = database.collection("posts");
+    const postsCollection = adapterDatabase.collection("posts");
     const config = await testConfig();
     const collections = new Map([["posts", postsCollection]]);
 
@@ -367,7 +367,7 @@ describe("endpoint-micropub/lib/post-data", async () => {
   });
 
   it("Doesn’t let a client-supplied uid skew the post-type count used in the path", async () => {
-    const postsCollection = database.collection("posts");
+    const postsCollection = adapterDatabase.collection("posts");
     const skewPublication = structuredClone(publication);
     assert.ok(skewPublication.postTypes.note.post);
 

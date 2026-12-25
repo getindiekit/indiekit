@@ -12,7 +12,6 @@ export const testApplication = (values) => ({
   localeUsed: "en",
   mediaEndpoint: "/media",
   micropubEndpoint: "/micropub",
-  mongodbUrl: false,
   name: "Test configuration",
   package: { version: "1.0.0" },
   port: 3000,

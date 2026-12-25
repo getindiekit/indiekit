@@ -11,9 +11,7 @@ export const mediaTypeCount = {
   async get(mediaCollection, properties, timeZone) {
     if (!mediaCollection) {
       console.warn("No database configuration provided");
-      console.info(
-        "See https://getindiekit.com/configuration/application/#mongodburl",
-      );
+      console.info("See https://getindiekit.com/plugins/adapters/");
 
       return;
     }
@@ -25,29 +23,20 @@ export const mediaTypeCount = {
     // path says the file belongs to.
     const { start, end } = getDayRange(properties.published, timeZone);
 
-    // Published dates are stored as strings, so convert them to compare.
-    // Dates that can’t be converted aren’t counted.
-    const published = {
-      $convert: {
-        input: "$properties.published",
-        to: "date",
-        // eslint-disable-next-line unicorn/no-null -- MongoDB needs null
-        onError: null,
+    return mediaCollection.countInDateRange({
+      path: "properties.published",
+      start,
+      end,
+      filter: {
+        "properties.media-type": mediaType,
+        // Don’t count the media being updated
+        ...(properties.uid && {
+          "properties.uid": { $ne: properties.uid },
+        }),
+        ...(properties.url && {
+          "properties.url": { $ne: properties.url },
+        }),
       },
-    };
-
-    return mediaCollection.countDocuments({
-      "properties.media-type": mediaType,
-      $expr: {
-        $and: [{ $gte: [published, start] }, { $lt: [published, end] }],
-      },
-      // Don’t count the media being updated
-      ...(properties.uid && {
-        "properties.uid": { $ne: properties.uid },
-      }),
-      ...(properties.url && {
-        "properties.url": { $ne: properties.url },
-      }),
     });
   },
 };

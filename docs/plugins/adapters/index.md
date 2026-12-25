@@ -1,0 +1,9 @@
+# Database adapters
+
+A database adapter connects Indiekit to the database that holds its data. It provides the [collections](../../api/add-collection.md) that Indiekit and other plug-ins read and write.
+
+Only one database adapter can be configured. Configuring a second throws an error when Indiekit starts.
+
+## Pre-installed plug-ins
+
+- [MongoDB](mongodb.md) `@indiekit/adapter-mongodb`

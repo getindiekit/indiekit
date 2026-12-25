@@ -11,7 +11,7 @@ import supertest from "supertest";
 await mockAgent("endpoint-media");
 const { client, mongoServer, mongoUri } = await testDatabase();
 const server = await testServer({
-  application: { mongodbUrl: mongoUri },
+  "@indiekit/adapter-mongodb": { url: mongoUri },
 });
 const request = supertest.agent(server);
 

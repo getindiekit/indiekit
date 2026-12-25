@@ -16,9 +16,9 @@ import {
 
 mock.method(console, "info", () => {}); // Disable console.info
 
-const { client, database, mongoServer } = await testDatabase();
-const channels = database.collection("microsub_channels");
-const items = database.collection("microsub_items");
+const { adapterDatabase, client, mongoServer } = await testDatabase();
+const channels = adapterDatabase.collection("microsub_channels");
+const items = adapterDatabase.collection("microsub_items");
 const application = testApplication({
   collections: new Map([
     ["microsub_channels", channels],

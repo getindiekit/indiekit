@@ -1,6 +1,6 @@
 /**
  * Get cached response value
- * @param {Keyv|false} cache - Application cache (returns `false` if no database)
+ * @param {IndiekitCache|false} cache - Application cache (`false` if the adapter offers none)
  * @param {number|undefined} ttl - Time to live
  * @param {string} url - URL to fetch and cache (used as key)
  * @returns {Promise<unknown>} Cached response value
@@ -29,7 +29,3 @@ export const getCachedResponse = async (cache, ttl, url) => {
 
   return cachedResponse;
 };
-
-/**
- * @import { Keyv } from "keyv"
- */

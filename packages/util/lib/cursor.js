@@ -1,8 +1,7 @@
 /* eslint-disable unicorn/no-array-method-this-argument */
 import makeDebug from "debug";
-import { MongoClient } from "mongodb";
 
-const debug = makeDebug(`indiekit:util:mongodb`);
+const debug = makeDebug(`indiekit:util:cursor`);
 
 /**
  * Get a uid to bound a query with, if the value can provide one
@@ -136,60 +135,6 @@ export const getCursor = async (
 };
 
 /**
- * Connect to MongoDB client
- * @param {string|false} [mongodbUrl] - MongoDB URL
- * @returns {Promise<{client?: MongoClient, error?: Error}|undefined>}
- *   MongoDB client, or the error that prevented connecting to it
- */
-export const getMongodbClient = async (mongodbUrl) => {
-  if (!mongodbUrl) {
-    return;
-  }
-
-  let client;
-
-  const connectTimeoutMS = 5000;
-  try {
-    debug(`Try creating MongoDB client`);
-    client = new MongoClient(mongodbUrl, {
-      connectTimeoutMS,
-    });
-  } catch (error_) {
-    const error =
-      error_ instanceof Error
-        ? error_
-        : new Error(String(error_), { cause: error_ });
-
-    debug(
-      `Could not create MongoDB client with %dms: %O`,
-      connectTimeoutMS,
-      error,
-    );
-    console.error(`Could not create MongoDB client: ${error.message}`);
-
-    return { error };
-  }
-
-  try {
-    debug(`Try connecting to MongoDB client`);
-    await client.connect();
-  } catch (error_) {
-    const error =
-      error_ instanceof Error
-        ? error_
-        : new Error(String(error_), { cause: error_ });
-
-    debug(`Could not connect to MongoDB client: %O`, error);
-    console.error(`Could not connect to MongoDB: ${error.message}`);
-
-    await client.close();
-    return { error };
-  }
-
-  return { client };
-};
-
-/**
  * @typedef {object} PaginationCursor
  * @property {Document[]} items - Items on this page
  * @property {boolean} hasNext - Older items follow this page
@@ -199,5 +144,6 @@ export const getMongodbClient = async (mongodbUrl) => {
  */
 
 /**
- * @import { Collection, Document, FindOptions } from "mongodb"
+ * @import { Document, FindOptions } from "mongodb"
+ * @import { Collection } from "@indiekit/indiekit/lib/database/collection.js"
  */

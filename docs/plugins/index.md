@@ -3,6 +3,9 @@
 * [Content stores](stores/index.md)  
   Save post and media files to third-party content stores.
 
+* [Database adapters](adapters/index.md)  
+  Store Indiekit’s data in a database.
+
 * [Endpoints](endpoints/index.md)  
   Add extra features or support other IndieWeb protocols.
 

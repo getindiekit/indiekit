@@ -5,13 +5,16 @@ import { testDatabase } from "@indiekit-test/database";
 
 import { postTypeCount } from "../../lib/post-type-count.js";
 
-const { client, database, mongoServer } = await testDatabase();
-const posts = database.collection("posts");
-
-// An ISO string, as posts are stored, so the pipeline’s `$toDate` cast is
+// An ISO string, as posts are stored, so the cast `countInDateRange` makes is
 // exercised; a `Date` would make it a no-op.
 const published = "2026-02-14T13:24:00+01:00";
 const timeZone = "Europe/Brussels";
+
+// The Collection API collection, as a plug-in is given: `countInDateRange` is an
+// operation the Collection API owns, and the driver’s own collection has no such
+// method to fall through to.
+const { adapterDatabase, client, mongoServer } = await testDatabase();
+const posts = adapterDatabase.collection("posts");
 
 describe("endpoint-micropub/lib/post-type-count", () => {
   before(async () => {
@@ -148,7 +151,6 @@ describe("endpoint-micropub/lib/post-type-count", () => {
         url: "https://website.example/not-a-date",
       },
     });
-
     const result = await postTypeCount.get(
       posts,
       {
@@ -157,7 +159,6 @@ describe("endpoint-micropub/lib/post-type-count", () => {
       },
       "UTC",
     );
-
     assert.equal(result, 0);
   });
 });
