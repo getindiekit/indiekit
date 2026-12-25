@@ -14,6 +14,7 @@
 
   :focus-visible {
     box-shadow: none;
+    outline: 0;
   }
 
   .cm-attribute {

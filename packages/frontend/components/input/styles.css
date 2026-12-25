@@ -57,7 +57,8 @@
 
     &:focus-visible {
       box-shadow: 0 0 0 var(--focus-width) var(--color-focus);
-      outline: 0;
+      outline-color: transparent;
+      outline-offset: 0;
     }
   }
 }

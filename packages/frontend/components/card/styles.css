@@ -79,11 +79,13 @@
 
   &:focus-visible {
     box-shadow: none;
+    outline: 0;
     position: initial;
   }
 
   &:focus-visible::before {
     box-shadow: 0 0 0 var(--focus-width) var(--color-focus);
+    outline: var(--focus-width) solid transparent;
   }
 }
 

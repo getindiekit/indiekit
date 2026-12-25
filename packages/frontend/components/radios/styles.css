@@ -59,12 +59,15 @@ radios-field {
     }
   }
 
-  &:checked {
-    background: radial-gradient(
-      currentColor 0%,
-      currentColor 40%,
-      transparent 40%
-    );
+  &:checked::before {
+    block-size: 0;
+    border: calc(var(--radio-size) / 4) solid;
+    border-radius: 50%;
+    content: "";
+    inline-size: 0;
+    inset: 0;
+    margin: auto;
+    position: absolute;
   }
 }
 

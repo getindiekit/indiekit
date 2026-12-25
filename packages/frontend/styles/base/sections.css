@@ -45,12 +45,16 @@ legend {
   text-rendering: optimizelegibility;
 }
 
+/*
+ * 1. Box shadows are removed in forced colors mode (for example, Windows high
+ *    contrast themes), where a transparent outline becomes visible
+ */
 [tabindex="-1"]:focus:not(button),
 :focus-visible {
   border-radius: var(--border-radius-small);
   box-shadow: 0 0 0 var(--focus-width) var(--color-focus);
   color: var(--color-on-focus);
-  outline: 0;
+  outline: var(--focus-width) solid transparent; /* 1 */
   position: relative;
 }
 

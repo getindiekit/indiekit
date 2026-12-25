@@ -51,6 +51,7 @@ tag-input-field {
 
   &:focus-visible {
     box-shadow: none;
+    outline: 0;
   }
 }
 
