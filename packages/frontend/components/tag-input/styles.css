@@ -11,7 +11,6 @@ tag-input-field {
   flex-wrap: wrap;
   font: var(--font-body);
   gap: var(--space-2xs);
-  margin-block-end: var(--input-border-width-focus-offset);
   overflow-x: auto;
   padding-block: calc(var(--space-s) / 3);
   padding-inline: var(--space-2xs);
@@ -23,13 +22,11 @@ tag-input-field {
 
   &:focus-within {
     border-color: var(--color-on-background);
-    border-width: var(--input-border-width-focus);
-    box-shadow: 0 0 0 var(--focus-width) var(--color-focus);
-    inset-block-start: calc(var(--input-border-width-focus-offset) * -1);
-    margin-block-end: calc(var(--input-border-width-focus-offset) * -2);
-    padding-inline-start: calc(
-      var(--space-2xs) - var(--input-border-width-focus-offset)
-    );
+    box-shadow: 0 0 0
+      calc(var(--input-border-width-focus-offset) + var(--focus-width))
+      var(--color-focus);
+    outline: var(--input-border-width-focus) solid var(--color-on-background);
+    outline-offset: calc(var(--input-border-width) * -1);
   }
 }
 

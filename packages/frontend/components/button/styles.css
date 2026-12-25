@@ -14,7 +14,6 @@
   font-weight: var(--button-font-weight, 500);
   justify-content: center;
   line-height: var(--line-height-loose);
-  margin-block-end: var(--input-border-width-focus-offset);
   padding-block: calc(
     calc(var(--button-padding, var(--space-m)) / 2) - var(--input-border-width)
   );

@@ -7,7 +7,6 @@
   border-radius: var(--border-radius-small);
   font: var(--font-body);
   inline-size: 100%;
-  margin-block-end: var(--input-border-width-focus-offset);
   padding-block: calc(var(--space-s) / 2);
   padding-inline: var(--space-s);
 
@@ -16,15 +15,12 @@
   }
 
   &:focus-visible {
-    background-position-x: right
-      calc(0.75em - var(--input-border-width-focus-offset));
     border-color: var(--color-on-background);
-    border-width: var(--input-border-width-focus);
-    inset-block-start: calc(var(--input-border-width-focus-offset) * -1);
-    margin-block-end: calc(var(--input-border-width-focus-offset) * -1);
-    padding-inline: calc(
-      var(--space-s) - var(--input-border-width-focus-offset)
-    );
+    box-shadow: 0 0 0
+      calc(var(--input-border-width-focus-offset) + var(--focus-width))
+      var(--color-focus);
+    outline: var(--input-border-width-focus) solid var(--color-on-background);
+    outline-offset: calc(var(--input-border-width) * -1);
   }
 
   [data-color-scheme="dark"] & {

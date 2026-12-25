@@ -7,7 +7,7 @@
   block-size: auto;
   border: var(--input-border-width) solid transparent;
   border-radius: var(--border-radius-small);
-  color: var(--color-on-backround);
+  color: var(--color-on-background);
   font-family: var(--font-family-monospace);
   margin-block-start: 0;
   padding: var(--space-s);
@@ -82,6 +82,9 @@
 .CodeMirror-focused {
   &:not(.CodeMirror-fullscreen) {
     border-color: var(--color-on-background);
+    border-radius: calc(
+      var(--border-radius-small) + var(--input-border-width-focus-offset)
+    );
     border-width: var(--input-border-width-focus);
     margin-inline: calc(var(--input-border-width-focus) * -1);
     outline: var(--input-border-width-focus) solid var(--color-focus);

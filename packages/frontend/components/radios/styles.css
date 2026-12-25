@@ -39,7 +39,11 @@ radios-field {
 
   &:focus-visible {
     border-color: var(--color-on-background);
-    border-width: var(--input-border-width-focus);
+    box-shadow: 0 0 0
+      calc(var(--input-border-width-focus-offset) + var(--focus-width))
+      var(--color-focus);
+    outline: var(--input-border-width-focus) solid var(--color-on-background);
+    outline-offset: calc(var(--input-border-width) * -1);
   }
 
   &:disabled,
@@ -48,6 +52,7 @@ radios-field {
     border-color: var(--color-disabled);
     color: var(--color-on-disabled);
     cursor: default;
+    outline-color: var(--color-disabled);
 
     & + .radios__label {
       cursor: default;
