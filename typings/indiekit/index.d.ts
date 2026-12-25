@@ -4,12 +4,9 @@ import "prompts";
 declare global {
   /**
    * A database collection, as defined by the Collection API
-   *
-   * @todo Use the `Collection` type from
-   * `@indiekit/indiekit/lib/database/collection.js`. Until then, collections
-   * are not type-checked.
    */
-  type Collection = any;
+  type Collection =
+    import("@indiekit/indiekit/lib/database/collection.js").Collection;
 
   /**
    * A database, as every backend must provide it

@@ -207,7 +207,8 @@ describe("indiekit", async () => {
        * @param {string} name - Collection name
        * @returns {Collection} Collection
        */
-      collection: (name) => ({ collectionName: name }),
+      collection: (name) =>
+        /** @type {Collection} */ ({ collectionName: name }),
       native: {},
     });
 
@@ -340,7 +341,7 @@ describe("indiekit", async () => {
 
     const post = await collection.findOne({ "properties.uid": "t6" });
 
-    assert.deepEqual(post.properties.category, ["indieweb", "testing"]);
+    assert.deepEqual(post?.properties.category, ["indieweb", "testing"]);
   });
 
   it("Resolves remote categories with a cache and without one", async () => {

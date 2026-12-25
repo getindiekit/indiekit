@@ -144,6 +144,5 @@ export const getCursor = async (
  */
 
 /**
- * @import { Document, FindOptions } from "mongodb"
- * @import { Collection } from "@indiekit/indiekit/lib/database/collection.js"
+ * @import { Document, FindOptions } from "@indiekit/indiekit/lib/database/collection.js"
  */

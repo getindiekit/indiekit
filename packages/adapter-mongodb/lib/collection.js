@@ -85,7 +85,3 @@ export const createMongodbCollection = (collection) => {
 
   return wrapped;
 };
-
-/**
- * @import { Collection } from "@indiekit/indiekit/lib/database/collection.js"
- */

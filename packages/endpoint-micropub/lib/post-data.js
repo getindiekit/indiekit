@@ -146,7 +146,7 @@ export const postData = {
       throw IndiekitError.notFound(url);
     }
 
-    return data;
+    return /** @type {Jf2PostData} */ (data);
   },
 
   /**
