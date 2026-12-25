@@ -33,6 +33,22 @@ const getTypeConfig = (postTypes, type) => {
   );
 };
 
+/**
+ * Get the posts collection
+ * @param {IndiekitApplication} application - Application configuration
+ * @returns {Collection} Posts collection
+ * @throws {IndiekitError} If there is no database
+ */
+const getPostsCollection = (application) => {
+  const collection = application?.collections?.get("posts");
+
+  if (!collection) {
+    throw IndiekitError.notImplemented("database", { cause: "database" });
+  }
+
+  return collection;
+};
+
 export const postData = {
   /**
    * Create post data
@@ -124,13 +140,7 @@ export const postData = {
     debug(`Read ${url}`);
 
     const query = { "properties.url": url };
-    const postsCollection = application?.collections?.get("posts");
-
-    if (!postsCollection) {
-      // Localised by the controller; `cause` tells it which case this is
-      throw IndiekitError.notImplemented("database", { cause: "database" });
-    }
-
+    const postsCollection = getPostsCollection(application);
     const data = await postsCollection.findOne(query);
     if (!data) {
       throw IndiekitError.notFound(url);
@@ -154,7 +164,7 @@ export const postData = {
 
     const { timeZone } = application;
     const { me, postTypes } = publication;
-    const postsCollection = application?.collections?.get("posts");
+    const postsCollection = getPostsCollection(application);
 
     // Read properties
     let { path: _originalPath, properties } = await postData.read(
@@ -253,7 +263,7 @@ export const postData = {
 
     const { timeZone } = application;
     const { postTypes } = publication;
-    const postsCollection = application?.collections?.get("posts");
+    const postsCollection = getPostsCollection(application);
 
     // Read path and properties
     const { path, properties } = await postData.read(application, url);
@@ -299,7 +309,7 @@ export const postData = {
     debug(`Undelete ${url} %O`, { isDraftMode });
 
     const { postTypes } = publication;
-    const postsCollection = application?.collections?.get("posts");
+    const postsCollection = getPostsCollection(application);
 
     // Read path and deleted properties
     const { path, _deletedProperties } = await postData.read(application, url);

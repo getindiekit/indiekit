@@ -12,7 +12,7 @@ export const jsonFeedController = async (request, response) => {
 
   const postsCollection = application?.collections?.get("posts");
   const posts = await postsCollection
-    .find({
+    ?.find({
       "properties.deleted": {
         $exists: false,
       },
@@ -24,7 +24,7 @@ export const jsonFeedController = async (request, response) => {
 
   return void response
     .type("application/feed+json")
-    .json(jsonFeed(application, publication, feedUrl, posts));
+    .json(jsonFeed(application, publication, feedUrl, posts ?? []));
 };
 
 /**
