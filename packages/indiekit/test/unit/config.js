@@ -36,6 +36,16 @@ describe("indiekit/lib/config", () => {
     assert.equal(result.application.themeColor, "#04f");
   });
 
+  it("Lists a plug-in once if it’s also a default plug-in", async () => {
+    const plugin = "@indiekit/endpoint-posts";
+    const result = await getIndiekitConfig({
+      config: { plugins: [plugin, "@indiekit/post-type-event"] },
+    });
+
+    assert.equal(result.plugins.filter((name) => name === plugin).length, 1);
+    assert.equal(result.plugins.at(-1), "@indiekit/post-type-event");
+  });
+
   it("Checks locale setting is valid", () => {
     assert.equal(_isValidLocale("en"), true);
     assert.equal(_isValidLocale("en-GB"), true);
