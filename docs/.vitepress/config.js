@@ -85,6 +85,10 @@ const sidebarPlugins = [
         text: "MongoDB",
         link: "/plugins/adapters/mongodb",
       },
+      {
+        text: "SQLite",
+        link: "/plugins/adapters/sqlite",
+      },
     ],
   },
   {
