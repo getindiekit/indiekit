@@ -1,4 +1,4 @@
-import { getElement } from "../../scripts/utils/get-element";
+import { getElement } from "../../scripts/utils/get-element.js";
 
 export const EventDurationComponent = class extends HTMLElement {
   /**

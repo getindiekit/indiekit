@@ -1,4 +1,4 @@
-import { getElement } from "../../scripts/utils/get-element";
+import { getElement } from "../../scripts/utils/get-element.js";
 
 /**
  * Based on the Character count component from the GOV.UK Design System.

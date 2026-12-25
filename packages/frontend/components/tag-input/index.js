@@ -1,6 +1,6 @@
 import TagInput from "@accessible-components/tag-input";
 
-import { getElement } from "../../scripts/utils/get-element";
+import { getElement } from "../../scripts/utils/get-element.js";
 
 export const TagInputFieldComponent = class extends HTMLElement {
   connectedCallback() {

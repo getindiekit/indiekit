@@ -18,6 +18,7 @@ export default defineConfig([
     languageOptions: { globals: { ...globals.node } },
     linterOptions: { reportUnusedDisableDirectives: "error" },
     rules: {
+      "import-x/extensions": ["error", "ignorePackages"],
       "import-x/order": [
         "error",
         {
