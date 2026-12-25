@@ -9,6 +9,13 @@
 /* eslint-enable jsdoc/reject-any-type */
 
 /**
+ * Options for finding documents
+ * @typedef {object} FindOptions
+ * @property {number} [limit] - Cap the number of results
+ * @property {Record<string, 1|-1>} [sort] - Order the results
+ */
+
+/**
  * Options for replacing a document
  * @typedef {object} ReplaceOptions
  * @property {boolean} [upsert] - Insert a document when the filter matches none
@@ -40,10 +47,6 @@
 /**
  * A database collection, as every backend must provide it
  *
- * The global `Collection` alias in `typings/indiekit/index.d.ts` does not
- * point here yet: doing so type-checks every call site, which is a deliberate
- * follow-up change rather than part of this one.
- *
  * The method names are MongoDB’s, because they are the vocabulary plug-ins
  * already use; the *grammar* they accept is the Collection API, not the driver’s.
  * `aggregate` and `distinct` are absent by design: a caller reaching for one
@@ -56,7 +59,7 @@
  * @typedef {object} Collection
  * @property {string} collectionName - Name of the collection
  * @property {unknown} native - Backend’s own collection, for operations the Collection API does not cover. Deliberately `unknown`: every backend returns something different, so the caller must cast it, which ties them to one backend and forfeits portability
- * @property {(filter?: Record<string, unknown>, options?: object) => Cursor} find - Find documents
+ * @property {(filter?: Record<string, unknown>, options?: FindOptions) => Cursor} find - Find documents
  * @property {(filter?: Record<string, unknown>, options?: object) => Promise<Document|null>} findOne - Find one document
  * @property {(document: object) => Promise<unknown>} insertOne - Insert one document
  * @property {(documents: object[]) => Promise<unknown>} insertMany - Insert documents

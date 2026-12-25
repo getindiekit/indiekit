@@ -60,7 +60,9 @@ export const queryController = async (request, response, next) => {
                 );
           }
 
-          return void response.json(getMediaProperties(mediaData));
+          return void response.json(
+            getMediaProperties(/** @type {Jf2MediaData} */ (mediaData)),
+          );
         }
         /**
          * Return properties for all uploaded files

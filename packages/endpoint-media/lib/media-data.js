@@ -116,7 +116,7 @@ export const mediaData = {
       throw IndiekitError.notFound(url);
     }
 
-    return mediaData;
+    return /** @type {Jf2MediaData} */ (mediaData);
   },
 
   /**

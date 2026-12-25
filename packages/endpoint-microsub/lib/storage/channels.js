@@ -73,12 +73,12 @@ export async function getChannels(application, userId) {
   const collection = getChannelsCollection(application);
   const itemsCollection = getItemsCollection(application);
 
-  const filter = userId ? { userId } : {};
-  /**
-   * @type {MicrosubChannelDocument[]}
-   */
-  // eslint-disable-next-line unicorn/no-array-callback-reference -- a filter, not a callback
-  const channels = await collection.find(filter).sort({ order: 1 }).toArray();
+  const channels = /** @type {MicrosubChannelDocument[]} */ (
+    await collection
+      .find(userId ? { userId } : {})
+      .sort({ order: 1 })
+      .toArray()
+  );
 
   // Get unread counts for each channel
   const channelsWithCounts = await Promise.all(
@@ -124,7 +124,9 @@ export async function getChannel(application, uid, userId) {
   const query = { uid };
   if (userId) query.userId = userId;
 
-  return collection.findOne(query);
+  const channel = await collection.findOne(query);
+
+  return /** @type {MicrosubChannelDocument|null} */ (channel);
 }
 
 /**
@@ -154,7 +156,7 @@ export async function updateChannel(application, uid, updates, userId) {
     { returnDocument: "after" },
   );
 
-  return result;
+  return /** @type {MicrosubChannelDocument|null} */ (result);
 }
 
 /**
@@ -222,7 +224,7 @@ export async function ensureNotificationsChannel(application, userId) {
   });
 
   if (existing) {
-    return existing;
+    return /** @type {MicrosubChannelDocument} */ (existing);
   }
 
   /**

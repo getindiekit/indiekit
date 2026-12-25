@@ -11,16 +11,18 @@ export const jsonFeedController = async (request, response) => {
   const feedUrl = new URL(request.originalUrl, application.url).href;
 
   const postsCollection = application?.collections?.get("posts");
-  const posts = await postsCollection
-    ?.find({
-      "properties.deleted": {
-        $exists: false,
-      },
-      "properties.post-status": {
-        $ne: "draft",
-      },
-    })
-    .toArray();
+  const posts = /** @type {Jf2PostData[]|undefined} */ (
+    await postsCollection
+      ?.find({
+        "properties.deleted": {
+          $exists: false,
+        },
+        "properties.post-status": {
+          $ne: "draft",
+        },
+      })
+      .toArray()
+  );
 
   return void response
     .type("application/feed+json")

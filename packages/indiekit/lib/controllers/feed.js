@@ -15,16 +15,18 @@ export const jf2 = async (request, response) => {
 
   const postsCollection = application?.collections?.get("posts");
   if (postsCollection) {
-    posts = await postsCollection
-      .find({
-        "properties.deleted": {
-          $exists: false,
-        },
-        "properties.post-status": {
-          $ne: "draft",
-        },
-      })
-      .toArray();
+    posts = /** @type {Jf2PostData[]} */ (
+      await postsCollection
+        .find({
+          "properties.deleted": {
+            $exists: false,
+          },
+          "properties.post-status": {
+            $ne: "draft",
+          },
+        })
+        .toArray()
+    );
   }
 
   return response.type("application/jf2feed+json").json({

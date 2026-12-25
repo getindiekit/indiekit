@@ -244,5 +244,4 @@ describe("util/lib/cursor", async () => {
 
 /**
  * @import { PaginationCursor } from "../../lib/cursor.js"
- * @import { Collection } from "@indiekit/indiekit/lib/database/collection.js"
  */

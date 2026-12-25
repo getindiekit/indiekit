@@ -31,7 +31,7 @@ export default class MongodbAdapter {
    * backfill’s `$set` creates a `properties` subdocument, so running it against
    * a cache, a token store or a queue would graft an unrelated field onto data
    * this migration has no business touching.
-   * @param {{collection: (name: string) => object}} database - Open database
+   * @param {import("mongodb").Db} database - MongoDB database
    * @returns {Promise<void>} Backfilled
    */
   async #backfillUids(database) {
@@ -107,7 +107,7 @@ export default class MongodbAdapter {
     };
 
     try {
-      await this.#backfillUids(database);
+      await this.#backfillUids(mongodbDatabase);
     } catch (error_) {
       // A backfill that fails after a successful connect leaves posts without
       // the uid they are looked up by, so the database would answer some
