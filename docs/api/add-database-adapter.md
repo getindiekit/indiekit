@@ -112,3 +112,4 @@ runConformance({
 ## See also
 
 - [`@indiekit/adapter-mongodb`](https://github.com/getindiekit/indiekit/tree/main/packages/adapter-mongodb) stores data in MongoDB.
+- [`@indiekit/adapter-sqlite`](https://github.com/getindiekit/indiekit/tree/main/packages/adapter-sqlite) stores data in a SQLite file.
