@@ -201,12 +201,12 @@ export const CharacterCountComponent = class extends HTMLElement {
     this.#updateCountMessages();
 
     this.$textareaDescription = getElement(this, `#${this.$textarea.id}-info`);
+    this.$visibleCountMessage.className = this.$textareaDescription.className;
     this.$textareaDescription.classList.add("-!-visually-hidden");
     this.$textareaDescription.insertAdjacentElement(
       "afterend",
       this.$screenReaderCountMessage,
     );
-    this.$visibleCountMessage.className = this.$textareaDescription.className;
     this.$textareaDescription.insertAdjacentElement(
       "afterend",
       this.$visibleCountMessage,
