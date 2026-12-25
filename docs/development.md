@@ -191,7 +191,7 @@ run `npm install && npm test` straight away. Setting `SECRET` or
 To run a single test suite, use `node` followed by the path to the test. For example:
 
 ```sh
-node packages/indiekit/test/index.js
+node --test-force-exit packages/indiekit/test/index.js
 ```
 
 ### Test coverage

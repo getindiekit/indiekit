@@ -42,6 +42,6 @@ describe("endpoint-media GET /media?q=source", () => {
   after(async () => {
     await client.close();
     await mongoServer.stop();
-    server.close((error) => process.exit(error ? 1 : 0));
+    server.close();
   });
 });
