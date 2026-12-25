@@ -6,7 +6,7 @@ textarea-field {
   appearance: none;
   background-color: var(--color-background);
   border: var(--input-border-width) solid var(--color-outline-variant);
-  border-radius: var(--border-radius-small);
+  border-radius: var(--border-radius-control);
   font: var(--font-body);
   inline-size: 100%;
   padding-block: calc(var(--space-s) / 2);

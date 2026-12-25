@@ -5,7 +5,7 @@ tag-input-field {
 .tag-input {
   background-color: var(--color-background);
   border: var(--input-border-width) solid var(--color-outline-variant);
-  border-radius: var(--border-radius-small);
+  border-radius: var(--border-radius-control);
   cursor: default;
   display: flex;
   flex-wrap: wrap;

@@ -7,7 +7,7 @@
   background-color: var(--button-background-color, var(--color-primary));
   border: var(--input-border-width) solid transparent;
   border-block-end-color: var(--color-shadow);
-  border-radius: var(--border-radius-small);
+  border-radius: var(--border-radius-control);
   color: var(--button-color, var(--color-on-primary));
   display: inline-block;
   font: var(--button-font, var(--font-label));

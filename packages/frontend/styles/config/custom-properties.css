@@ -141,6 +141,7 @@ html {
   /* Borders */
   --border-radius-small: 0.25rem;
   --border-radius-large: 0.5rem;
+  --border-radius-control: var(--border-radius-large);
   --border-width-hairline: 0.5px;
   --border-width-thin: 1px;
   --border-width-thick: 2px;

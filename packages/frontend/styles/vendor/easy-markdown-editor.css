@@ -4,7 +4,7 @@
 
   background-color: var(--color-background);
   border: var(--input-border-width) solid var(--color-outline-variant);
-  border-radius: var(--border-radius-small);
+  border-radius: var(--border-radius-control);
 }
 
 .editor-statusbar,
@@ -13,7 +13,7 @@
 
   background-color: var(--color-offset);
   border: var(--border-width-thickest) solid var(--color-background);
-  border-radius: var(--border-radius-small);
+  border-radius: calc(var(--border-radius-control) - var(--input-border-width));
   color: var(--color-on-offset);
   display: flex;
   flex-wrap: wrap;
