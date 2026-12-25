@@ -85,6 +85,10 @@ export async function getIndiekitConfig(options) {
   const { config, configFilePath } = options;
   const userConfig = config || (await _getUserConfig(configFilePath));
   const mergedConfig = deepmerge(defaultConfig, _withoutUndefined(userConfig));
+
+  // Arrays are concatenated, so a default plug-in may be listed twice
+  mergedConfig.plugins = [...new Set(mergedConfig.plugins)];
+
   const { locale, timeZone } = mergedConfig.application;
 
   if (locale !== undefined && !_isValidLocale(locale)) {
