@@ -16,6 +16,12 @@
  */
 
 /**
+ * Options for finding one document
+ * @typedef {object} FindOneOptions
+ * @property {Record<string, 1|-1>} [sort] - Return the first document in this order
+ */
+
+/**
  * Options for replacing a document
  * @typedef {object} ReplaceOptions
  * @property {boolean} [upsert] - Insert a document when the filter matches none
@@ -60,7 +66,7 @@
  * @property {string} collectionName - Name of the collection
  * @property {unknown} native - Backend’s own collection, for operations the Collection API does not cover. Deliberately `unknown`: every backend returns something different, so the caller must cast it, which ties them to one backend and forfeits portability
  * @property {(filter?: Record<string, unknown>, options?: FindOptions) => Cursor} find - Find documents
- * @property {(filter?: Record<string, unknown>, options?: object) => Promise<Document|null>} findOne - Find one document
+ * @property {(filter?: Record<string, unknown>, options?: FindOneOptions) => Promise<Document|null>} findOne - Find one document
  * @property {(document: object) => Promise<unknown>} insertOne - Insert one document
  * @property {(documents: object[]) => Promise<unknown>} insertMany - Insert documents
  * @property {(filter: Record<string, unknown>, replacement: object, options?: ReplaceOptions) => Promise<unknown>} replaceOne - Replace one document

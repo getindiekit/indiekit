@@ -116,9 +116,7 @@ export const postData = {
     // meant to be a durable identifier for the post, so rotating it on
     // every update would invalidate identifiers already handed out once
     // something starts relying on it staying the same.
-    const existing = await postsCollection?.findOne(query, {
-      projection: { "properties.uid": 1 },
-    });
+    const existing = await postsCollection?.findOne(query);
     properties.uid = existing?.properties?.uid || randomUUIDv7();
 
     const data = { path, properties };

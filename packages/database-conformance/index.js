@@ -260,8 +260,8 @@ export const runConformance = ({ name, open }) => {
     });
 
     it("Tells a boolean from a number", async () => {
-      // SQLite stores both as integers, so a backend built on it has to
-      // compare them by their JSON type; MongoDB keeps them apart natively
+      // A boolean is not a number in the Collection API, whatever a backend
+      // stores it as: SQLite, for one, reads both as integers
       await items.insertMany([
         { v: true },
         { v: 1 },
@@ -294,6 +294,17 @@ export const runConformance = ({ name, open }) => {
         documents.map((document) => document.order),
         [3, 2],
       );
+    });
+
+    it("Returns the first document by findOne’s sort", async () => {
+      await items.insertMany([{ order: 2 }, { order: 3 }, { order: 1 }]);
+
+      const document = await items.findOne(
+        { order: { $gt: 0 } },
+        { sort: { order: -1 } },
+      );
+
+      assert.equal(document?.order, 3);
     });
 
     describe("filter and update grammar", () => {

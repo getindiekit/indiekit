@@ -85,9 +85,7 @@ export const mediaData = {
     // meant to be a durable identifier for the media item, so rotating it
     // on every update would invalidate identifiers already handed out
     // once something starts relying on it staying the same.
-    const existing = await mediaCollection?.findOne(query, {
-      projection: { "properties.uid": 1 },
-    });
+    const existing = await mediaCollection?.findOne(query);
     properties.uid = existing?.properties?.uid || randomUUIDv7();
 
     const mediaData = { path, properties };
