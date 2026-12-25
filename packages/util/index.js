@@ -35,6 +35,7 @@ export {
 } from "./lib/validation-schema.js";
 
 /**
+ * @typedef {import("mongodb").Collection<any>} Collection
  * @typedef {import("mongodb").Db} Db
  * @typedef {import("mongodb").MongoClient} MongoClient
  */

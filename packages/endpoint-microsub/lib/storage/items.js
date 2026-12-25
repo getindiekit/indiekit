@@ -179,7 +179,7 @@ export async function markItemsUnread(application, channel, entryIds, userId) {
         { url: { $in: entryIds } },
       ],
     },
-    { $pull: { readBy: userId } },
+    /** @type {object} */ ({ $pull: { readBy: userId } }),
   );
 
   return result.modifiedCount;

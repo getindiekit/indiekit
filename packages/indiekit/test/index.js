@@ -44,7 +44,8 @@ describe("indiekit", async () => {
     /**
      * @type {Array<{ key: object, unique?: boolean }>}
      */
-    const indexes = await indiekit.collections.get("indexed").indexes();
+    const indexes =
+      (await indiekit.collections.get("indexed")?.indexes()) ?? [];
     const keys = new Map(
       indexes.map((index) => [JSON.stringify(index.key), index]),
     );
