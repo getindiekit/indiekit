@@ -17,7 +17,7 @@ describe("endpoint-media/lib/media-data", async () => {
    * @type {IndiekitPublication}
    */
   let publication;
-  const { client, database, mongoServer } = await testDatabase();
+  const { adapterDatabase, client, mongoServer } = await testDatabase();
   const file = {
     data: getFixture("file-types/photo.jpg", false),
     name: "photo.jpg",
@@ -30,7 +30,7 @@ describe("endpoint-media/lib/media-data", async () => {
   });
 
   beforeEach(async () => {
-    const mediaCollection = database.collection("media");
+    const mediaCollection = adapterDatabase.collection("media");
     await mediaCollection.insertOne({
       path: "photo.jpg",
       properties: {

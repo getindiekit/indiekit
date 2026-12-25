@@ -83,10 +83,7 @@ describe("endpoint-media/lib/utils", () => {
 
   it("Doesn’t count posts if path doesn’t use count token", async () => {
     const collection = {
-      aggregate() {
-        throw new Error("Collection queried");
-      },
-      countDocuments() {
+      countInDateRange() {
         throw new Error("Collection queried");
       },
     };

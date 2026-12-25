@@ -11,8 +11,8 @@ import {
   syndicateToTargets,
 } from "../../lib/utils.js";
 
-const { client, database, mongoServer } = await testDatabase();
-const postsCollection = database.collection("posts");
+const { adapterDatabase, client, mongoServer } = await testDatabase();
+const postsCollection = adapterDatabase.collection("posts");
 const url = "https://website.example/post/12345";
 
 describe("endpoint-syndicate/lib/token", () => {
@@ -54,7 +54,7 @@ describe("endpoint-syndicate/lib/token", () => {
   it("Gets a post with targets still awaiting syndication", async () => {
     // A post syndicated to one of two targets keeps the failed target in
     // `mp-syndicate-to` and gains a `syndication` URL for the one that worked.
-    const collection = database.collection("posts-partially-syndicated");
+    const collection = adapterDatabase.collection("posts-partially-syndicated");
     await collection.insertOne({
       properties: {
         type: "entry",
@@ -71,7 +71,9 @@ describe("endpoint-syndicate/lib/token", () => {
   });
 
   it("Gets every post awaiting syndication, oldest first", async () => {
-    const collection = database.collection("posts-all-awaiting-syndication");
+    const collection = adapterDatabase.collection(
+      "posts-all-awaiting-syndication",
+    );
     await collection.insertMany([
       {
         properties: {
@@ -105,7 +107,7 @@ describe("endpoint-syndicate/lib/token", () => {
   });
 
   it("Gets oldest post awaiting syndication first", async () => {
-    const collection = database.collection("posts-awaiting-syndication");
+    const collection = adapterDatabase.collection("posts-awaiting-syndication");
     await collection.insertMany(
       [
         "2023-01-26T12:00:00Z",

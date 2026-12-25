@@ -12,8 +12,8 @@ import {
   removeItems,
 } from "../../../lib/storage/items.js";
 
-const { client, database, mongoServer } = await testDatabase();
-const items = database.collection("microsub_items");
+const { adapterDatabase, client, mongoServer } = await testDatabase();
+const items = adapterDatabase.collection("microsub_items");
 const application = testApplication({
   collections: new Map([["microsub_items", items]]),
 });

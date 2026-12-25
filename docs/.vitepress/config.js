@@ -47,6 +47,10 @@ const sidebarApi = [
     link: "/api/add-collection",
   },
   {
+    text: "<code>Indiekit.addDatabaseAdapter</code>",
+    link: "/api/add-database-adapter",
+  },
+  {
     text: "<code>Indiekit.addEndpoint</code>",
     link: "/api/add-endpoint",
   },
@@ -73,6 +77,16 @@ const sidebarApi = [
 ];
 
 const sidebarPlugins = [
+  {
+    text: "Database adapters",
+    link: "/plugins/adapters",
+    items: [
+      {
+        text: "MongoDB",
+        link: "/plugins/adapters/mongodb",
+      },
+    ],
+  },
   {
     text: "Content stores",
     link: "/plugins/stores",

@@ -36,14 +36,8 @@ Defaults to `"[application.url]/micropub"`.
 
 ## `mongodbUrl`
 
-A [MongoDB connection string](https://www.mongodb.com/docs/manual/reference/connection-string/). Used by features that require a database.
-
-> [!WARNING]
-> This value may contain private information such as a username and password. Store this value in an environment variable which can only be seen by you and the application.
-
-To use a specifically named database, include this in your path (the default database name is `indiekit`). For example, `mongodb://mongodb0.example.com:27017/custom-name`.
-
-Defaults to connection string provided in `process.env.MONGO_URL`.
+> [!NOTE]
+> This option was removed in v1.0.0-beta.33. Set `url` on [`@indiekit/adapter-mongodb`](https://github.com/getindiekit/indiekit/tree/main/packages/adapter-mongodb) instead, or keep `MONGO_URL` in your environment variables.
 
 ## `port`
 

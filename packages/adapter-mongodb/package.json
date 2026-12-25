@@ -1,0 +1,51 @@
+{
+  "name": "@indiekit/adapter-mongodb",
+  "version": "1.0.0-beta.32",
+  "description": "Store Indiekit’s data in a MongoDB database.",
+  "keywords": [
+    "indiekit",
+    "indiekit-plugin",
+    "indieweb",
+    "mongodb"
+  ],
+  "homepage": "https://getindiekit.com",
+  "author": {
+    "name": "Paul Robert Lloyd",
+    "url": "https://paulrobertlloyd.com"
+  },
+  "contributors": [
+    {
+      "name": "Ricardo Mendes",
+      "url": "https://rmendes.net"
+    }
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.17"
+  },
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "assets",
+    "lib",
+    "index.js"
+  ],
+  "bugs": {
+    "url": "https://github.com/getindiekit/indiekit/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/getindiekit/indiekit.git",
+    "directory": "packages/adapter-mongodb"
+  },
+  "dependencies": {
+    "@indiekit/util": "^1.0.0-beta.32",
+    "@keyv/mongo": "^6.2.0",
+    "debug": "^4.4.3",
+    "keyv": "^6.2.0",
+    "mongodb": "^7.10.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

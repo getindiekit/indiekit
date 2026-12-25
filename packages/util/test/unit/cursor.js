@@ -1,10 +1,9 @@
 import { strict as assert } from "node:assert";
-import { after, beforeEach, describe, it, mock } from "node:test";
+import { after, beforeEach, describe, it } from "node:test";
 
 import { testDatabase } from "@indiekit-test/database";
-import { MongoMemoryServer } from "mongodb-memory-server";
 
-import { getCursor, getMongodbClient } from "../../lib/mongodb.js";
+import { getCursor } from "../../lib/cursor.js";
 
 /**
  * @param {PaginationCursor} cursor - Pagination cursor
@@ -21,19 +20,20 @@ const names = (cursor) => cursor.items.map((item) => item.properties.name);
 const uidAt = (index) =>
   `0199c0f0-0000-7000-8000-${String(index).padStart(12, "0")}`;
 
-const mongod = await MongoMemoryServer.create();
-
-describe("util/lib/mongodb", async () => {
-  const { client, database, mongoServer } = await testDatabase();
+describe("util/lib/cursor", async () => {
+  const { adapterDatabase, client, mongoServer } = await testDatabase();
 
   after(async () => {
-    await mongod.stop();
     await client.close();
     await mongoServer.stop();
   });
 
   describe("getCursor", () => {
-    const items = database.collection("items");
+    // The raw driver collection has every member `getCursor` touches (`find`,
+    // `findOne`, `sort`, `limit`); the Collection API’s other members are not used here
+    const items = /** @type {Collection} */ (
+      /** @type {unknown} */ (adapterDatabase.collection("items"))
+    );
 
     /**
      * Insert items named for the order they were created in, so that a page
@@ -240,64 +240,9 @@ describe("util/lib/mongodb", async () => {
       ]);
     });
   });
-
-  it("Connects to MongoDB database", async () => {
-    const mongodbUrl = mongod.getUri();
-    const result = await getMongodbClient(mongodbUrl);
-
-    assert.ok(result?.client, "no MongoDB client");
-    // `s` is internal to the driver, so is missing from its types
-    const client = /** @type {MongoClient & { s: { url: string } }} */ (
-      result.client
-    );
-    assert.equal(client.s.url, mongodbUrl);
-
-    result.client.close();
-  });
-
-  it("Returns error if can’t create a MongoDB client", async () => {
-    mock.method(console, "error", () => {});
-    const consoleError = mock.method(console, "error", () => {});
-
-    await getMongodbClient("https://foo.bar");
-    const result = consoleError.mock.calls[0].arguments[0];
-
-    assert.equal(
-      result,
-      `Could not create MongoDB client: Invalid scheme, expected connection string to start with "mongodb://" or "mongodb+srv://"`,
-    );
-  });
-
-  // Uses an in-memory server with authentication enabled rather than whatever
-  // happens to be listening on port 27017. The suite must not depend on a
-  // service it did not start: `docs/development.md` puts MongoDB on 27018, so
-  // a correctly configured machine would otherwise fail here after a
-  // 30-second server-selection timeout.
-  it("Returns error if can’t connect to MongoDB client", async () => {
-    const authServer = await MongoMemoryServer.create({
-      auth: { enable: true },
-    });
-    mock.method(console, "error", () => {});
-    const consoleError = mock.method(console, "error", () => {});
-
-    try {
-      const uri = authServer
-        .getUri()
-        .replace("mongodb://", "mongodb://foo:bar@");
-      await getMongodbClient(uri);
-      const result = consoleError.mock.calls[0].arguments[0];
-
-      assert.equal(
-        result,
-        `Could not connect to MongoDB: Authentication failed.`,
-      );
-    } finally {
-      await authServer.stop();
-    }
-  });
 });
 
 /**
- * @import { MongoClient } from "mongodb"
- * @import { PaginationCursor } from "../../lib/mongodb.js"
+ * @import { PaginationCursor } from "../../lib/cursor.js"
+ * @import { Collection } from "@indiekit/indiekit/lib/database/collection.js"
  */

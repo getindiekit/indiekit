@@ -3,5 +3,8 @@
   "main": "index.js",
   "type": "module",
   "private": true,
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "@indiekit/adapter-mongodb": "^1.0.0-beta.32"
+  }
 }

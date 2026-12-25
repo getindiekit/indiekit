@@ -1,4 +1,4 @@
-export { getCursor, getMongodbClient } from "./lib/mongodb.js";
+export { getCursor } from "./lib/cursor.js";
 export {
   formatLocalToZonedDate,
   getDate,
@@ -33,9 +33,3 @@ export {
   isRequiredField,
   localisedMessage,
 } from "./lib/validation-schema.js";
-
-/**
- * @typedef {import("mongodb").Collection<any>} Collection
- * @typedef {import("mongodb").Db} Db
- * @typedef {import("mongodb").MongoClient} MongoClient
- */

@@ -105,18 +105,17 @@ export const queryController = async (request, response, next) => {
             .flat()
             .filter(Boolean)
             .map(String);
-          const pattern =
-            filter && new RegExp(RegExp.escape(String(filter)), "i");
+          const contains = filter && { $contains: String(filter) };
           const postsFilter = {
             ...(category && { "properties.category": String(category) }),
             ...(postTypes.length > 0 && {
               "properties.post-type": { $in: postTypes },
             }),
-            ...(pattern && {
+            ...(contains && {
               $or: [
-                { "properties.name": pattern },
-                { "properties.content.text": pattern },
-                { "properties.content": pattern },
+                { "properties.name": contains },
+                { "properties.content.text": contains },
+                { "properties.content": contains },
               ],
             }),
           };

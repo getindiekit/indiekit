@@ -4,7 +4,6 @@ import { defaultThemeColor } from "@indiekit/frontend";
 
 export const defaultConfig = {
   application: {
-    mongodbUrl: process.env.MONGO_URL || false,
     name: "Indiekit",
     port: process.env.PORT || "3000",
     themeColor: defaultThemeColor,
@@ -13,6 +12,7 @@ export const defaultConfig = {
     ttl: 604_800, // 7 days
   },
   plugins: [
+    "@indiekit/adapter-mongodb",
     "@indiekit/endpoint-auth",
     "@indiekit/endpoint-files",
     "@indiekit/endpoint-image",
