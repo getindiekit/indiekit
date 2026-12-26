@@ -35,7 +35,7 @@ describe("endpoint-microsub GET /microsub?action=channels", () => {
       response.body.channels.map(
         (/** @type {MicrosubChannel} */ channel) => channel.name,
       ),
-      ["Tech News", "Photos"],
+      ["Notifications", "Tech News", "Photos"],
     );
   });
 
@@ -52,9 +52,26 @@ describe("endpoint-microsub GET /microsub?action=channels", () => {
       .get("/microsub?action=channels")
       .set("cookie", cookie);
 
-    for (const channel of response.body.channels) {
+    const [notifications, ...channels] = response.body.channels;
+
+    assert.equal(notifications.uid, "notifications");
+    for (const channel of channels) {
       assert.match(channel.uid, /^[\w-]{24}$/);
     }
+  });
+
+  it("Creates the notifications channel once", async () => {
+    await request.get("/microsub?action=channels").set("cookie", cookie);
+    const response = await request
+      .get("/microsub?action=channels")
+      .set("cookie", cookie);
+
+    const notifications = response.body.channels.filter(
+      (/** @type {MicrosubChannel} */ channel) =>
+        channel.uid === "notifications",
+    );
+
+    assert.equal(notifications.length, 1);
   });
 
   after(async () => {
