@@ -4,6 +4,7 @@
 {% from "../field/macro.njk" import field with context %}
 {% from "../hint/macro.njk" import hint with context %}
 {% from "../label/macro.njk" import label with context %}
+{% from "../markdown-toolbar/macro.njk" import markdownToolbar with context %}
 {% from "../media-toolbar/macro.njk" import mediaToolbar with context %}
 {% from "../syntax-highlight/macro.njk" import syntaxHighlight with context %}
 {% from "../media-browser/macro.njk" import mediaBrowser with context %}
@@ -39,8 +40,9 @@
     visuallyHiddenText: opts.errorMessage.visuallyHiddenText
   }) }}
 {% endif %}
-{% if opts.mediaToolbar %}
+{% if opts.markdownToolbar or opts.mediaToolbar %}
 <div class="textarea-cells">
+  {{ markdownToolbar({ for: id }) if opts.markdownToolbar }}
   {{ mediaToolbar({ for: id, endpoint: opts.mediaToolbar.endpoint }) if opts.mediaToolbar }}
 </div>
 {% endif %}

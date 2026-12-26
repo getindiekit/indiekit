@@ -38,6 +38,18 @@
     "getCurrentPosition": "Use current location"
   },
   "important": "Important",
+  "markdownToolbar": {
+    "bold": "Bold",
+    "code": "Code",
+    "heading": "Heading",
+    "italic": "Italic",
+    "label": "Formatting",
+    "link": "Link",
+    "orderedList": "Numbered list",
+    "quote": "Quote",
+    "undo": "Undo",
+    "unorderedList": "Bulleted list"
+  },
   "mediaBrowser": {
     "browse": "Browse media…",
     "cancel": "Cancel",
