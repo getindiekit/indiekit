@@ -1,5 +1,22 @@
 {% extends "document.njk" %}
 
+{%- macro personHtml(person) %}
+  {%- set name = person.name or person.email or person.url or person -%}
+  {%- if person.url -%}
+    <a href="{{ person.url }}">{{ name }}</a>
+  {%- else -%}
+    {{ name }}
+  {%- endif -%}
+{% endmacro -%}
+
+{%- set contributorsHtml %}
+  <ul role="list">{% for contributor in plugin.package.contributors %}
+    <li>
+      {{ personHtml(contributor) }}
+    </li>
+  {% endfor %}</ul>
+{% endset -%}
+
 {% block content %}
   {% call section() %}
     {{ summary({
@@ -8,8 +25,11 @@
         value: { text: plugin.package.description }
       } if plugin.package.description, {
         key: { text: "author" },
-        value: { text: plugin.package.author.name }
-      } if plugin.package.author.name, {
+        value: { text: personHtml(plugin.package.author) }
+      } if plugin.package.author, {
+        key: { text: "contributors" },
+        value: { text: contributorsHtml }
+      } if plugin.package.contributors.length, {
         key: { text: "version" },
         value: { text: plugin.package.version }
       } if plugin.package.version, {
