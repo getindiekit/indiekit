@@ -47,11 +47,11 @@ export const CharacterCountComponent = class extends HTMLElement {
   }
 
   /**
-   * Update visible character counter and keep track of when the last update
-   * happened for each keypress
+   * Update visible character counter and keep track of when text was
+   * last entered
    * @access private
    */
-  #handleKeyUp() {
+  #handleInput() {
     this.#updateVisibleCountMessage();
     this.lastInputTimestamp = Date.now();
   }
@@ -63,11 +63,11 @@ export const CharacterCountComponent = class extends HTMLElement {
    * a field by directly changing its `value`. These changes don’t trigger
    * events in JavaScript, so we need to poll to handle when and if they occur.
    *
-   * Once the keyup event hasn’t been detected for at least 1000 ms (1s), check
-   * if textarea value has changed and update count message if it has.
+   * Once the input event hasn’t been detected for at least 500 ms, check if
+   * textarea value has changed and update count message if it has.
    *
-   * This is so that update triggered by manual comparison doesn’t conflict
-   * with debounced KeyboardEvent updates.
+   * This is so that updates triggered by manual comparison don’t conflict with
+   * those triggered by the input event.
    * @access private
    */
   #handleFocus() {
@@ -194,7 +194,7 @@ export const CharacterCountComponent = class extends HTMLElement {
     this.i18nWord = this.getAttribute("i18n-word");
     this.i18nWords = this.getAttribute("i18n-words");
 
-    this.$textarea.addEventListener("keyup", this.#handleKeyUp.bind(this));
+    this.$textarea.addEventListener("input", this.#handleInput.bind(this));
     this.$textarea.addEventListener("focus", this.#handleFocus.bind(this));
     this.$textarea.addEventListener("blur", this.#handleBlur.bind(this));
     window.addEventListener("pageshow", this.#updateCountMessages.bind(this));
