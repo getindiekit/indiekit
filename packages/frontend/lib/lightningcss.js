@@ -8,7 +8,7 @@ const require = createRequire(import.meta.url);
  * Resolve path to file in `node_modules`
  * @param {string} filePath - File path
  * @returns {string} Resolved file path
- * @example `@import url("~codemirror/lib/codemirror.css");`
+ * @example `@import url("~microlighter/themes/github.css");`
  */
 function resolveModuleFilePath(filePath) {
   if (filePath.includes("~")) {
