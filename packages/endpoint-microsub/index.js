@@ -39,9 +39,17 @@ export default class MicrosubEndpoint {
     // `id` orders and pages the timeline, `uid` is the feed's own identifier
     // and keeps an item from being stored twice, `url` is what clients mark
     // read by
+    //
+    // `uid` is optional, and a missing field is indexed as one `null`, so
+    // without a partial filter a second item that its feed does not identify
+    // could not be stored in the same channel
     Indiekit.addCollection("microsub_items", [
       { key: { channel: 1, id: 1 }, unique: true },
-      { key: { channel: 1, uid: 1 }, unique: true },
+      {
+        key: { channel: 1, uid: 1 },
+        unique: true,
+        partialFilterExpression: { uid: { $exists: true } },
+      },
       { key: { channel: 1, url: 1 } },
     ]);
 
