@@ -59,15 +59,14 @@
 
 {{ textarea({
   errorMessage: { text: "Richtext input error" } if errors,
-  field: {
-    attributes: {
-      editor: true,
-      "editor-endpoint": application.mediaEndpoint
-    }
-  },
   name: "richtext",
   label: "Richtext",
-  hint: "Richtext hint text"
+  hint: "Richtext hint text",
+  autoSave: true,
+  characterCount: true,
+  markdownToolbar: true,
+  mediaToolbar: { endpoint: application.mediaEndpoint },
+  syntaxHighlight: true
 }) }}
 
 {{ textarea({

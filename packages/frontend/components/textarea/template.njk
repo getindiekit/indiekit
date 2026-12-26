@@ -7,7 +7,6 @@
 {% from "../markdown-toolbar/macro.njk" import markdownToolbar with context %}
 {% from "../media-toolbar/macro.njk" import mediaToolbar with context %}
 {% from "../syntax-highlight/macro.njk" import syntaxHighlight with context %}
-{% from "../media-browser/macro.njk" import mediaBrowser with context %}
 {% set id = opts.id or opts.name | slugify({ decamelize: true }) %}
 {% set describedBy = opts.describedBy if opts.describedBy else "" %}
 {% call field({
@@ -57,8 +56,4 @@
   {{ autoSave({ for: id, key: opts.autoSave.key or id }) if opts.autoSave }}
 </div>
 {% endif %}
-{%- set fieldAttributes = opts.field.attributes or {} %}
-{%- if fieldAttributes["editor-endpoint"] and fieldAttributes["editor-toolbar"] != "false" %}
-{{ mediaBrowser() }}
-{%- endif %}
 {%- endcall %}

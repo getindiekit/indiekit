@@ -1,72 +1,105 @@
 import { strict as assert } from "node:assert";
 import { before, describe, it } from "node:test";
 
-import { JSDOM } from "jsdom";
+import { render, setGlobals, window } from "../../helpers/textarea.js";
 
-// CodeMirror reads the user agent once, when it is imported. On a mobile one
-// it edits through a contenteditable element, so `.CodeMirror` has no textarea
-const { window } = new JSDOM("<!doctype html><body></body>", {
-  pretendToBeVisual: true,
-});
-Object.defineProperty(window.navigator, "userAgent", {
-  value:
-    "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Mobile Safari/537.36",
-});
-for (const name of [
-  "window",
-  "document",
-  "navigator",
-  "HTMLElement",
-  "customElements",
-  "getComputedStyle",
-  "requestAnimationFrame",
-]) {
-  Object.defineProperty(globalThis, name, {
-    value: name === "window" ? window : window[name],
-    configurable: true,
-  });
-}
-
-// jsdom has no layout, so nothing to observe, and the spell checker fetches
-// its dictionaries, so keep the test offline
-const stubs = {
-  ResizeObserver: class {
-    observe() {}
-  },
-  XMLHttpRequest: class {
-    open() {}
-    send() {}
-  },
+const features = {
+  autoSave: { key: "new" },
+  characterCount: true,
+  markdownToolbar: true,
+  mediaToolbar: { endpoint: "/media" },
+  syntaxHighlight: true,
 };
-for (const [name, value] of Object.entries(stubs)) {
-  Object.defineProperty(globalThis, name, { value, configurable: true });
-}
+
+const elements = {
+  autoSave: "auto-save",
+  characterCount: "character-count",
+  markdownToolbar: "markdown-toolbar",
+  mediaToolbar: "media-toolbar",
+  syntaxHighlight: "syntax-highlight",
+};
+
+/**
+ * Get names of elements that are shown
+ * @param {HTMLElement} $form - Form
+ * @returns {string[]} Element names
+ */
+const getShown = ($form) =>
+  Object.values(elements).filter((name) => {
+    /**
+     * @type {HTMLElement | null}
+     */
+    const $element = $form.querySelector(name);
+    return $element && !$element.hidden;
+  });
 
 describe("frontend/components/textarea", () => {
   before(async () => {
-    const { TextareaFieldComponent } =
-      await import("../../../components/textarea/index.js");
-    customElements.define("textarea-field", TextareaFieldComponent);
+    setGlobals();
+
+    const [autoSave, characterCount, mediaToolbar, syntaxHighlight, textarea] =
+      await Promise.all([
+        import("../../../components/auto-save/index.js"),
+        import("../../../components/character-count/index.js"),
+        import("../../../components/media-toolbar/index.js"),
+        import("../../../components/syntax-highlight/index.js"),
+        import("../../../components/textarea/index.js"),
+      ]);
+    customElements.define("auto-save", autoSave.AutoSaveComponent);
+    customElements.define(
+      "character-count",
+      characterCount.CharacterCountComponent,
+    );
+    customElements.define("media-toolbar", mediaToolbar.MediaToolbarComponent);
+    customElements.define(
+      "syntax-highlight",
+      syntaxHighlight.SyntaxHighlightComponent,
+    );
+    customElements.define("textarea-field", textarea.TextareaFieldComponent);
   });
 
-  it("Adds toolbar icons when CodeMirror edits without a textarea", () => {
-    document.body.innerHTML = `
-      <textarea-field editor editor-id="content" editor-locale="en">
-        <label class="label" for="content">Content</label>
-        <textarea class="textarea" id="content" name="content"></textarea>
-      </textarea-field>
-    `;
-    const element = document.querySelector("textarea-field");
-    assert.ok(element);
+  it("Adds no features by default", () => {
+    const { $form } = render();
 
-    assert.equal(
-      element.querySelectorAll(":scope .CodeMirror textarea").length,
-      0,
-    );
-    const $$buttons = element.querySelectorAll(":scope .editor-toolbar button");
-    assert.ok($$buttons.length > 0);
-    for (const $button of $$buttons) {
-      assert.ok($button.querySelector("svg"), $button.className);
+    for (const name of Object.values(elements)) {
+      assert.ok(!$form.querySelector(name), name);
     }
+  });
+
+  it("Adds each feature by itself", () => {
+    for (const [feature, options] of Object.entries(features)) {
+      const { $form } = render({ [feature]: options });
+
+      for (const [other, name] of Object.entries(elements)) {
+        assert.equal(Boolean($form.querySelector(name)), other === feature);
+      }
+    }
+  });
+
+  it("Shows features, except autosave until text is saved", () => {
+    assert.deepEqual(getShown(render(features).$form), [
+      "character-count",
+      "markdown-toolbar",
+      "media-toolbar",
+      "syntax-highlight",
+    ]);
+  });
+
+  it("Keeps features hidden if text can’t be edited", () => {
+    for (const attributes of [{ readonly: true }, { disabled: true }]) {
+      assert.deepEqual(getShown(render({ ...features, attributes }).$form), []);
+    }
+  });
+
+  it("Updates a feature when text is changed by another", () => {
+    const { $form, $textarea } = render(features, "text");
+    const $count = $form.querySelector(":scope character-count [aria-hidden]");
+
+    $textarea.setSelectionRange(0, 4);
+    $textarea.dispatchEvent(
+      new window.KeyboardEvent("keydown", { ctrlKey: true, key: "b" }),
+    );
+    assert.equal($textarea.value, "**text**");
+    assert.equal($count?.textContent, "8 characters, 1 word");
   });
 });

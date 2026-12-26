@@ -57,7 +57,6 @@
   "devDependencies": {
     "@accessible-components/tag-input": "^0.2.0",
     "@github/markdown-toolbar-element": "^2.2.3",
-    "easymde": "^2.21.0",
     "esbuild": "^0.28.2",
     "lightningcss": "^1.33.0",
     "microlighter": "^2.2.0"
