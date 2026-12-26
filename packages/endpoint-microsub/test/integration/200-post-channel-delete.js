@@ -37,7 +37,7 @@ describe("endpoint-microsub POST /microsub?action=channels (delete)", () => {
       .post("/microsub")
       .type("form")
       .set("cookie", cookie)
-      .send({ action: "channels", method: "delete", uid });
+      .send({ action: "channels", method: "delete", channel: uid });
 
     assert.equal(response.status, 200);
     assert.equal(response.body.deleted, uid);
@@ -50,7 +50,7 @@ describe("endpoint-microsub POST /microsub?action=channels (delete)", () => {
       .post("/microsub")
       .type("form")
       .set("cookie", cookie)
-      .send({ action: "channels", method: "delete", uid });
+      .send({ action: "channels", method: "delete", channel: uid });
 
     const response = await request
       .get("/microsub?action=channels")
@@ -67,7 +67,7 @@ describe("endpoint-microsub POST /microsub?action=channels (delete)", () => {
       .post("/microsub")
       .type("form")
       .set("cookie", cookie)
-      .send({ action: "channels", method: "delete", uid: "nonexistent" });
+      .send({ action: "channels", method: "delete", channel: "nonexistent" });
 
     assert.equal(response.status, 404);
     assert.match(response.text, /Channel not found/);
@@ -78,7 +78,7 @@ describe("endpoint-microsub POST /microsub?action=channels (delete)", () => {
       .post("/microsub")
       .type("form")
       .set("cookie", cookie)
-      .send({ action: "channels", method: "delete", uid: "notifications" });
+      .send({ action: "channels", method: "delete", channel: "notifications" });
 
     assert.equal(response.status, 404);
   });

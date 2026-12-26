@@ -37,7 +37,7 @@ describe("endpoint-microsub POST /microsub?action=channels (update)", () => {
       .post("/microsub")
       .type("form")
       .set("cookie", cookie)
-      .send({ action: "channels", uid, name: "New name" });
+      .send({ action: "channels", channel: uid, name: "New name" });
 
     assert.equal(response.status, 200);
     assert.equal(response.body.uid, uid);
@@ -51,7 +51,7 @@ describe("endpoint-microsub POST /microsub?action=channels (update)", () => {
       .post("/microsub")
       .type("form")
       .set("cookie", cookie)
-      .send({ action: "channels", uid, name: "After" });
+      .send({ action: "channels", channel: uid, name: "After" });
 
     const response = await request
       .get("/microsub?action=channels")
@@ -68,7 +68,7 @@ describe("endpoint-microsub POST /microsub?action=channels (update)", () => {
       .post("/microsub")
       .type("form")
       .set("cookie", cookie)
-      .send({ action: "channels", uid: "nonexistent", name: "New name" });
+      .send({ action: "channels", channel: "nonexistent", name: "New name" });
 
     assert.equal(response.status, 404);
     assert.match(response.text, /Channel not found/);
