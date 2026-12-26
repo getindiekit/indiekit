@@ -1,17 +1,13 @@
+{%- set isShort = postType == "note" or postType == "photo" %}
 {{ textarea({
   name: "content",
   value: properties.content.text or fieldData("content").value,
   label: __("posts.form.content.label"),
   optional: not field.required,
   errorMessage: fieldData("content").errorMessage,
-  field: {
-    attributes: {
-      editor: true,
-      "editor-endpoint": application.mediaEndpoint,
-      "editor-id": (properties.uid or ("new-" + postType)) + "-content",
-      "editor-locale": application.locale,
-      "editor-image-upload": "false" if postType == "note" or postType == "photo",
-      "editor-status": "false" if not field.required
-    }
-  }
+  autoSave: { key: (properties.uid or ("new-" + postType)) + "-content" },
+  characterCount: true,
+  markdownToolbar: not isShort,
+  mediaToolbar: { endpoint: application.mediaEndpoint } if not isShort,
+  syntaxHighlight: true
 }) }}
