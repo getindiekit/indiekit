@@ -110,7 +110,7 @@ export const Indiekit = class {
   /**
    * Add a database collection
    * @param {string} name - Collection name
-   * @param {Array<{key: Record<string, 1|-1>, unique?: boolean}>} [indexes] - Indexes to create on it, each
+   * @param {Array<{key: Record<string, 1|-1>} & CreateIndexesOptions>} [indexes] - Indexes to create on it, each
    *   a `key` plus any `createIndex` options, such as `unique`
    */
   addCollection(name, indexes = []) {
@@ -396,4 +396,5 @@ export const Indiekit = class {
 
 /**
  * @import { Server } from "node:http"
+ * @import { CreateIndexesOptions } from "./lib/database/collection.js"
  */

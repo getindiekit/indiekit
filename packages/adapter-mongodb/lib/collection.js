@@ -1,6 +1,22 @@
 import { compileFilter } from "./filter.js";
 
 /**
+ * MongoDB names an index after its key unless a name is given, so a release
+ * that changes an index’s options asks for an index whose name is taken. The
+ * server reports that as a name conflict, not as anything about the options.
+ */
+const INDEX_KEY_SPECS_CONFLICT = 86;
+
+/**
+ * Whether an error is the database refusing to change an existing index
+ * @param {unknown} error - Thrown value
+ * @returns {boolean} An index with this key exists with different options
+ */
+const isIndexKeySpecsConflict = (error) =>
+  error instanceof Error &&
+  /** @type {{code?: unknown}} */ (error).code === INDEX_KEY_SPECS_CONFLICT;
+
+/**
  * Wrap a MongoDB collection as a Collection API collection
  *
  * Every filter passes through `compileFilter`, and only the Collection API’s
@@ -80,7 +96,29 @@ export const createMongodbCollection = (collection) => {
       });
     },
 
-    createIndex: (key, options) => collection.createIndex(key, options),
+    createIndex: async (key, options) => {
+      try {
+        return await collection.createIndex(key, options);
+      } catch (error) {
+        if (!isIndexKeySpecsConflict(error)) {
+          throw error;
+        }
+
+        // Nothing else reconciles an index whose options have changed, and
+        // indexes are created before the server listens, so leaving the
+        // conflict would stop an upgraded deployment from starting at all.
+        // Dropping an index removes no documents, and the collection is not
+        // yet being served.
+        //
+        // The driver types `dropIndex` as an index name, but the server’s
+        // `dropIndexes` takes a key pattern too.
+        await collection.dropIndex(
+          /** @type {string} */ (/** @type {unknown} */ (key)),
+        );
+
+        return collection.createIndex(key, options);
+      }
+    },
   };
 
   return wrapped;
