@@ -38,7 +38,7 @@ async function insertItems(count, overrides = {}) {
       uid: `item-${index}`,
       url: `https://website.example/${index}`,
       name: `Item ${index}`,
-      published,
+      published: published.toISOString(),
       readBy: [],
       ...overrides,
     };
@@ -84,7 +84,7 @@ describe("endpoint-microsub/lib/storage/items", () => {
         channel: otherChannel,
         id: uuidv7At(Date.now()),
         uid: "other",
-        published: new Date(),
+        published: new Date().toISOString(),
       });
 
       const result = await getTimelineItems(application, channel);
@@ -159,7 +159,7 @@ describe("endpoint-microsub/lib/storage/items", () => {
       assert.equal(result[0].uid, "item-0");
       assert.equal(result[0].author, "Alice");
       assert.deepEqual(result[0].category, ["indieweb"]);
-      assert.equal(typeof result[0].published, "string");
+      assert.equal(result[0].published, "2026-01-01T00:00:00.000Z");
 
       const stored = await items.findOne({ uid: "item-0" });
 

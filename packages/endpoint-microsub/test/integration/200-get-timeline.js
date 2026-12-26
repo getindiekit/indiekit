@@ -44,7 +44,7 @@ describe("endpoint-microsub GET /microsub?action=timeline", () => {
           uid: `item-${index}`,
           url: `https://website.example/${index}`,
           name: `Item ${index}`,
-          published,
+          published: published.toISOString(),
           readBy: [],
         };
       }),

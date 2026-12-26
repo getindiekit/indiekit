@@ -18,8 +18,8 @@ const debug = makeDebug("indiekit:endpoint-microsub");
  * @property {string} name - Channel name
  * @property {string} [userId] - User ID
  * @property {number} order - Position in channel list
- * @property {Date} createdAt - Date created
- * @property {Date} updatedAt - Date last updated
+ * @property {string} createdAt - Date created (ISO 8601)
+ * @property {string} updatedAt - Date last updated (ISO 8601)
  */
 
 /**
@@ -54,8 +54,8 @@ export async function createChannel(application, { name, userId }) {
     name,
     userId,
     order,
-    createdAt: new Date(),
-    updatedAt: new Date(),
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
   };
 
   await collection.insertOne(channel);
@@ -148,7 +148,7 @@ export async function updateChannel(application, uid, updates, userId) {
     {
       $set: {
         ...updates,
-        updatedAt: new Date(),
+        updatedAt: new Date().toISOString(),
       },
     },
     { returnDocument: "after" },
@@ -204,7 +204,7 @@ export async function reorderChannels(application, channelUids, userId) {
   const operations = channelUids.map((uid, index) => ({
     updateOne: {
       filter: userId ? { uid, userId } : { uid },
-      update: { $set: { order: index, updatedAt: new Date() } },
+      update: { $set: { order: index, updatedAt: new Date().toISOString() } },
     },
   }));
 
@@ -240,8 +240,8 @@ export async function ensureNotificationsChannel(application, userId) {
     name: "Notifications",
     userId,
     order: -1, // Always first
-    createdAt: new Date(),
-    updatedAt: new Date(),
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
   };
 
   await collection.insertOne(channel);
