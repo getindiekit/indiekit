@@ -31,6 +31,7 @@
  * Options for an index
  * @typedef {object} CreateIndexesOptions
  * @property {boolean} [unique] - Reject a document that repeats an indexed value
+ * @property {Record<string, unknown>} [partialFilterExpression] - Index only the documents this filter matches. A unique index over a field a document need not have wants one: a missing field is indexed as a single value, so a second document without it repeats that value
  */
 
 /**
