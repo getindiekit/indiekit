@@ -1,0 +1,15 @@
+{% from "../media-browser/macro.njk" import mediaBrowser with context %}
+{% macro icon(path) %}
+<svg xmlns="http://www.w3.org/2000/svg" height="1em" width="1em" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><path fill="currentColor" d="{{ path }}"/></svg>
+{%- endmacro %}
+<media-toolbar class="textarea-cell" for="{{ opts.for }}" endpoint="{{ opts.endpoint }}" i18n-uploading="{{ __("fileInput.uploadingFile") }}" hidden>
+  <button class="textarea-button" type="button" data-action="upload" aria-label="{{ __("mediaToolbar.upload") }}" title="{{ __("mediaToolbar.upload") }}">
+    {{ icon("M2 0h28a2 2 0 0 1 2 2v28a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2C0 .9.9 0 2 0Zm26 24-9-14-7 11-3-4.8L4 24h24Z") }}
+  </button>
+  <button class="textarea-button" type="button" data-action="browse" aria-label="{{ __("mediaBrowser.browse") }}" title="{{ __("mediaBrowser.browse") }}">
+    {{ icon("M1 1h13v13H1V1Zm17 0h13v13H18V1ZM1 18h13v13H1V18Zm17 0h13v13H18V18Z") }}
+  </button>
+  <input type="file" accept="image/*" hidden>
+  <span class="media-toolbar__message" role="status"></span>
+  {{ mediaBrowser() }}
+</media-toolbar>

@@ -46,6 +46,9 @@
     "more": "Show more",
     "title": "Choose a file"
   },
+  "mediaToolbar": {
+    "upload": "Upload image…"
+  },
   "noValue": "Not set",
   "optionalValue": "(optional)",
   "pagination": {

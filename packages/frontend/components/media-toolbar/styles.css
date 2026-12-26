@@ -1,0 +1,13 @@
+.media-toolbar__message {
+  align-self: center;
+  margin-inline: var(--space-xs);
+
+  /* Remains in page while empty, so that changes are announced */
+  &:empty {
+    margin-inline: calc(var(--space-2xs) * -1) 0;
+  }
+}
+
+.media-toolbar__message--error {
+  color: var(--color-error);
+}
