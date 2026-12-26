@@ -1,7 +1,6 @@
-import { IndiekitError } from "@indiekit/error";
-
 import { getElement } from "../../scripts/utils/get-element.js";
 import { openMediaBrowser } from "../../scripts/utils/media-browser.js";
+import { uploadFile } from "../../scripts/utils/upload-file.js";
 import { wrapElement } from "../../scripts/utils/wrap-element.js";
 
 export const FileInputFieldController = class extends HTMLElement {
@@ -149,31 +148,10 @@ export const FileInputFieldController = class extends HTMLElement {
 
     this.$uploadProgress.hidden = false;
 
-    const formData = new FormData();
-    formData.append("file", file);
-
     try {
       this.$fileInputPath.readOnly = true;
 
-      const endpointResponse = await fetch(this.endpoint, {
-        body: formData,
-        method: "POST",
-        headers: {
-          Accept: "application/json",
-        },
-      });
-
-      if (!endpointResponse.ok) {
-        throw await IndiekitError.fromFetch(endpointResponse);
-      }
-
-      const location = endpointResponse.headers.get("location");
-
-      if (!location) {
-        throw new Error("No location for uploaded file");
-      }
-
-      this.$fileInputPath.value = location;
+      this.$fileInputPath.value = await uploadFile(this.endpoint, file);
       this.$fileInputPath.readOnly = false;
       this.$uploadProgress.hidden = true;
     } catch (error) {
