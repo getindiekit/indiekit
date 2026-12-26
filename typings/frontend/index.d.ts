@@ -48,3 +48,16 @@ interface CheckboxesItem {
   /** Text of a divider, shown instead of a checkbox */
   divider?: string;
 }
+
+/**
+ * Live range over the value of a textarea
+ * @see {@link https://open-ui.org/components/richer-text-fields.explainer/}
+ */
+interface OpaqueRange extends AbstractRange {
+  disconnect?(): void;
+}
+
+interface HTMLTextAreaElement {
+  /** Not available in every browser */
+  createValueRange?(start: number, end: number): OpaqueRange;
+}

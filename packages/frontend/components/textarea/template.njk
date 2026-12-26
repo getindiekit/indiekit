@@ -4,6 +4,7 @@
 {% from "../field/macro.njk" import field with context %}
 {% from "../hint/macro.njk" import hint with context %}
 {% from "../label/macro.njk" import label with context %}
+{% from "../syntax-highlight/macro.njk" import syntaxHighlight with context %}
 {% from "../media-browser/macro.njk" import mediaBrowser with context %}
 {% set id = opts.id or opts.name | slugify({ decamelize: true }) %}
 {% set describedBy = opts.describedBy if opts.describedBy else "" %}
@@ -41,6 +42,7 @@
   {%- if describedBy %} aria-describedby="{{ describedBy }}"{% endif %}
   {%- if opts.autocomplete %} autocomplete="{{ opts.autocomplete}}"{% endif %}
   {{- attributes(opts.attributes) }}>{{ opts.value }}</textarea>
+{{ syntaxHighlight({ for: id }) if opts.syntaxHighlight }}
 {% if opts.characterCount or opts.autoSave %}
 <div class="textarea-cells">
   {{ characterCount({ for: id }) if opts.characterCount }}

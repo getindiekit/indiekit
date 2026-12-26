@@ -12,6 +12,14 @@ textarea-field {
   padding-block: calc(var(--space-s) / 2);
   padding-inline: var(--space-s);
 
+  /* Grow with text */
+  &:has(+ syntax-highlight) {
+    field-sizing: content;
+    font-family: var(--font-family-monospace);
+    max-block-size: 70vh;
+    min-block-size: 6rem;
+  }
+
   &:focus-visible {
     border-color: var(--color-on-background);
     box-shadow: 0 0 0

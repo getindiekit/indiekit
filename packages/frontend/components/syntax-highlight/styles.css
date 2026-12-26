@@ -1,0 +1,29 @@
+syntax-highlight {
+  display: none;
+}
+
+/*
+ * Colours for Markdown syntax, in browsers that can highlight a textarea.
+ * Only properties that don’t affect layout, such as `color`, apply here.
+ */
+::highlight(md-headings),
+::highlight(md-links),
+::highlight(md-strong) {
+  color: var(--color-primary-on-background);
+}
+
+::highlight(md-emphasis) {
+  color: var(--color-token-selector, var(--color-purple45));
+}
+
+::highlight(md-fenced-code),
+::highlight(md-inline-code) {
+  color: var(--color-token-string, var(--color-green30));
+}
+
+::highlight(md-comments),
+::highlight(md-lists),
+::highlight(md-quotes),
+::highlight(md-urls) {
+  color: var(--color-on-offset);
+}
