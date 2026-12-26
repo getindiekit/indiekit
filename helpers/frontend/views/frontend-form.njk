@@ -80,11 +80,12 @@
   }
 }) }}
 
-{{ characterCount({
+{{ textarea({
   errorMessage: { text: "Character count input error" } if errors,
   name: "character-count",
   label: "Character count",
-  hint: "Character count hint text"
+  hint: "Character count hint text",
+  characterCount: true
 }) }}
 
 {{ input({

@@ -39,3 +39,40 @@ textarea-field {
   font: var(--font-code);
   font-variant-numeric: tabular-nums;
 }
+
+/* Rows of features, above and below a textarea */
+.textarea-cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin-block: var(--space-xs); /* Leaves room for focus ring */
+
+  /* Hide if there’s nothing to show, for example if JavaScript is unavailable */
+  &:not(:has(> :not([hidden]))) {
+    display: none;
+  }
+
+  & * {
+    --fieldset-flow-space: 0;
+  }
+}
+
+.textarea-cell {
+  background-color: var(--color-offset);
+  border-radius: var(--border-radius-control);
+  color: var(--color-on-offset);
+  display: flex;
+  flex-wrap: wrap;
+  font: var(--font-caption);
+  gap: var(--space-2xs);
+  padding: var(--space-2xs);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.textarea-cell--text {
+  font-variant-numeric: tabular-nums;
+  padding-inline: var(--space-s);
+}
