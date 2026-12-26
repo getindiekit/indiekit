@@ -1,3 +1,4 @@
+{% from "../auto-save/macro.njk" import autoSave with context %}
 {% from "../character-count/macro.njk" import characterCount with context %}
 {% from "../error-message/macro.njk" import errorMessage with context %}
 {% from "../field/macro.njk" import field with context %}
@@ -40,9 +41,10 @@
   {%- if describedBy %} aria-describedby="{{ describedBy }}"{% endif %}
   {%- if opts.autocomplete %} autocomplete="{{ opts.autocomplete}}"{% endif %}
   {{- attributes(opts.attributes) }}>{{ opts.value }}</textarea>
-{% if opts.characterCount %}
+{% if opts.characterCount or opts.autoSave %}
 <div class="textarea-cells">
   {{ characterCount({ for: id }) if opts.characterCount }}
+  {{ autoSave({ for: id, key: opts.autoSave.key or id }) if opts.autoSave }}
 </div>
 {% endif %}
 {%- set fieldAttributes = opts.field.attributes or {} %}

@@ -3,6 +3,9 @@
     "add": "Add another %s",
     "delete": "Delete"
   },
+  "autoSave": {
+    "saved": "Autosaved at %s"
+  },
   "backLink": {
     "text": "Back"
   },
