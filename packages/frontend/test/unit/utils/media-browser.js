@@ -132,6 +132,21 @@ describe("frontend/scripts/utils/media-browser", () => {
     assert.equal(dialog.isConnected, false);
   });
 
+  it("Closes before handing back the chosen file, so page can be focused", async () => {
+    mockMediaEndpoint({ items: [photo], paging: {} });
+    let isOpen;
+
+    const dialog = await openMediaBrowser(template, {
+      endpoint: "/media",
+      onSelect() {
+        isOpen = dialog.hasAttribute("open");
+      },
+    });
+    find(dialog, ".media-browser__file")?.click();
+
+    assert.equal(isOpen, false);
+  });
+
   it("Shows more files from the next page", async () => {
     const fetch = mockMediaEndpoint(
       { items: [photo], paging: { after: photo.uid } },

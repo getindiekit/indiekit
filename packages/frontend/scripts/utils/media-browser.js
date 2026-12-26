@@ -63,8 +63,9 @@ export const openMediaBrowser = async (template, { endpoint, onSelect }) => {
       }
 
       $button.addEventListener("click", () => {
-        onSelect(file);
+        // Close first: elements outside a modal dialog can’t be focused
         dialog.close();
+        onSelect(file);
       });
 
       const $item = document.createElement("li");
