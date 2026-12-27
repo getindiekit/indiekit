@@ -29,7 +29,7 @@ const getLinkText = (link) => {
 };
 
 /**
- * Get links from HTML
+ * Get links from HTML, except those in image captions
  *
  * Uses parser that converts HTML to text, recording each link as it is
  * formatted, so that link text reads exactly as it does in `htmlToText()`.
@@ -47,6 +47,7 @@ export const getLinks = (html) => {
     selectors: [
       { selector: "a", format: "getLink" },
       { selector: "img", format: "skip" },
+      { selector: "figcaption", format: "skip" },
     ],
     formatters: {
       getLink(element, walk, builder) {
@@ -64,7 +65,7 @@ export const getLinks = (html) => {
 };
 
 /**
- * Convert HTML to plain text, without images or link URLs
+ * Convert HTML to plain text, without images, captions or link URLs
  * @param {string} html - HTML
  * @returns {string} Text
  */
@@ -73,6 +74,7 @@ export const htmlToText = (html) =>
     selectors: [
       { selector: "a", options: { ignoreHref: true } },
       { selector: "img", format: "skip" },
+      { selector: "figcaption", format: "skip" },
     ],
     wordwrap: false,
   });
