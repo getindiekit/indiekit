@@ -1,4 +1,4 @@
-import { markdownParser } from "../markdown-it.js";
+import { markdownParser } from "@indiekit/util";
 
 /**
  * Add Markdown link to text
