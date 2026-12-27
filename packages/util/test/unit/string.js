@@ -3,6 +3,7 @@ import { Buffer } from "node:buffer";
 import { describe, it } from "node:test";
 
 import {
+  createHashtags,
   excerpt,
   md5,
   randomString,
@@ -12,6 +13,42 @@ import {
 } from "../../lib/string.js";
 
 describe("util/lib/string", () => {
+  it("Creates hashtags from categories", () => {
+    assert.deepEqual(createHashtags(["lunch", "food"]), ["#lunch", "#food"]);
+  });
+
+  it("Creates hashtag from a category given as a string", () => {
+    assert.deepEqual(createHashtags("lunch"), ["#lunch"]);
+  });
+
+  it("Creates no hashtags if no categories given", () => {
+    assert.deepEqual(createHashtags(), []);
+  });
+
+  it("Creates hashtag from last segment of a hierarchical category", () => {
+    assert.deepEqual(createHashtags(["holidays/family trips"]), [
+      "#familytrips",
+    ]);
+  });
+
+  it("Creates hashtags without unrecognised characters", () => {
+    assert.deepEqual(createHashtags(["cheese sandwiches", "web-design"]), [
+      "#cheesesandwiches",
+      "#webdesign",
+    ]);
+  });
+
+  it("Creates hashtags without duplicates or empty values", () => {
+    assert.deepEqual(createHashtags(["lunch", "lunch", "!!!", ""]), ["#lunch"]);
+  });
+
+  it("Creates no hashtag for a category longer than given length", () => {
+    const category = ["a".repeat(65), "lunch"];
+
+    assert.deepEqual(createHashtags(category, { maxLength: 64 }), ["#lunch"]);
+    assert.equal(createHashtags(category).length, 2);
+  });
+
   it("Excerpts a string", () => {
     assert.equal(excerpt("Well, well, well!", 1), "Well…");
     assert.equal(excerpt("Well, indeed."), "Well, indeed.");
