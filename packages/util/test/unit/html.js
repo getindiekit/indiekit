@@ -83,4 +83,26 @@ describe("util/lib/html", () => {
     assert.equal(htmlToText(html), "Lunch");
     assert.deepEqual(getLinks(html), []);
   });
+
+  it("Converts footnotes to text", () => {
+    const result = htmlToText(
+      `<p>Text<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup></p>
+      <hr class="footnotes-sep">
+      <section class="footnotes">
+      <ol class="footnotes-list">
+      <li id="fn1" class="footnote-item"><p>Note <a href="#fnref1" class="footnote-backref">↩︎</a></p></li>
+      </ol>
+      </section>`,
+    );
+
+    assert.equal(result, "Text[1]\n\n 1. Note");
+  });
+
+  it("Converts description lists to text", () => {
+    const result = htmlToText(
+      "<p>List</p><dl><dt>One</dt><dd>First</dd><dd>Second</dd><dt>Two</dt><dd>Third</dd></dl><p>End</p>",
+    );
+
+    assert.equal(result, "List\n\nOne\nFirst\nSecond\n\nTwo\nThird\n\nEnd");
+  });
 });
