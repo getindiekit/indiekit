@@ -35,17 +35,19 @@ const getLinkText = (link) => {
  * formatted, so that link text reads exactly as it does in `htmlToText()`.
  * Links without text, such as linked images, have an empty `text` value.
  * @param {string} html - HTML
- * @returns {Array<{text: string, url: string}>} Link text and URL
+ * @returns {HtmlLink[]} Links
  */
 export const getLinks = (html) => {
   /**
-   * @type {Array<{text: string, url: string}>}
+   * @type {HtmlLink[]}
    */
   const links = [];
+  let isFootnote = false;
 
   convert(html, {
     selectors: [
       { selector: "a", format: "getLink" },
+      { selector: ".footnotes", format: "footnotes" },
       { selector: "img", format: "skip" },
       { selector: "figcaption", format: "skip" },
     ],
@@ -53,10 +55,15 @@ export const getLinks = (html) => {
       getLink(element, walk, builder) {
         const url = element.attribs?.href;
         if (/^https?:\/\//i.test(url) && URL.canParse(url)) {
-          links.push({ text: getLinkText(element), url });
+          links.push({ text: getLinkText(element), url, isFootnote });
         }
 
         walk(element.children, builder);
+      },
+      footnotes(element, walk, builder) {
+        isFootnote = true;
+        walk(element.children, builder);
+        isFootnote = false;
       },
     },
   });
@@ -97,6 +104,13 @@ export const htmlToText = (html) =>
     ],
     wordwrap: false,
   });
+
+/**
+ * @typedef {object} HtmlLink
+ * @property {string} text - Link text
+ * @property {string} url - Link URL
+ * @property {boolean} isFootnote - Link appears in a footnote
+ */
 
 /**
  * @import { DomNode } from "html-to-text"

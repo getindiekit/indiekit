@@ -10,7 +10,11 @@ describe("util/lib/html", () => {
     );
 
     assert.deepEqual(result, [
-      { text: "moon base", url: "https://moon.example/?a=1&b=2" },
+      {
+        text: "moon base",
+        url: "https://moon.example/?a=1&b=2",
+        isFootnote: false,
+      },
     ]);
   });
 
@@ -19,7 +23,9 @@ describe("util/lib/html", () => {
       '<a href="https://moon.example"><img src="moon.jpg" alt="Moon"></a>',
     );
 
-    assert.deepEqual(result, [{ text: "", url: "https://moon.example" }]);
+    assert.deepEqual(result, [
+      { text: "", url: "https://moon.example", isFootnote: false },
+    ]);
   });
 
   it("Gets no links with an invalid URL", () => {
@@ -32,8 +38,8 @@ describe("util/lib/html", () => {
     const result = getLinks(html);
 
     assert.deepEqual(result, [
-      { text: "Tom & Jerry", url: "https://tj.example" },
-      { text: "café life now", url: "https://cafe.example" },
+      { text: "Tom & Jerry", url: "https://tj.example", isFootnote: false },
+      { text: "café life now", url: "https://cafe.example", isFootnote: false },
     ]);
 
     const text = htmlToText(html);
@@ -54,7 +60,9 @@ describe("util/lib/html", () => {
   it("Gets links from HTML with many unclosed tags", () => {
     const result = getLinks(`<p>${'<a href="http://!"'.repeat(4000)}>moon</a>`);
 
-    assert.deepEqual(result, [{ text: "moon", url: "http://!" }]);
+    assert.deepEqual(result, [
+      { text: "moon", url: "http://!", isFootnote: false },
+    ]);
   });
 
   it("Gets text of a link nested in another as its own", () => {
@@ -63,8 +71,8 @@ describe("util/lib/html", () => {
     );
 
     assert.deepEqual(result, [
-      { text: "one", url: "https://one.example" },
-      { text: "two", url: "https://two.example" },
+      { text: "one", url: "https://one.example", isFootnote: false },
+      { text: "two", url: "https://two.example", isFootnote: false },
     ]);
   });
 
@@ -104,5 +112,20 @@ describe("util/lib/html", () => {
     );
 
     assert.equal(result, "List\n\nOne\nFirst\nSecond\n\nTwo\nThird\n\nEnd");
+  });
+
+  it("Identifies links in footnotes", () => {
+    const result = getLinks(
+      '<p><a href="https://text.example">Text</a></p><section class="footnotes"><ol><li><a href="https://note.example">Note</a></li></ol></section><p><a href="https://end.example">End</a></p>',
+    );
+
+    assert.deepEqual(
+      result.map(({ text, isFootnote }) => [text, isFootnote]),
+      [
+        ["Text", false],
+        ["Note", true],
+        ["End", false],
+      ],
+    );
   });
 });
