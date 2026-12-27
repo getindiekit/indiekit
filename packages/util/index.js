@@ -9,6 +9,7 @@ export {
 } from "./lib/date.js";
 export { getSecret } from "./lib/environment.js";
 export { getLinks, htmlToText } from "./lib/html.js";
+export { markdownParser } from "./lib/markdown.js";
 export { pad, toNewBase60 } from "./lib/number.js";
 export { sanitise } from "./lib/object.js";
 export { ISO_6709_RE } from "./lib/regex.js";
