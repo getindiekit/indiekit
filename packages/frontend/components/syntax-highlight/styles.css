@@ -1,0 +1,86 @@
+/*
+ * Bold and italic letters in monospaced fonts are as wide as regular ones, so
+ * text still lines up. This may not be true of styles made by the browser, so
+ * don’t use these if missing from a font.
+ */
+syntax-highlight {
+  font-synthesis: none;
+
+  & b {
+    font-weight: 700;
+  }
+
+  & mark {
+    color: inherit;
+  }
+
+  &:empty {
+    display: none;
+  }
+}
+
+/*
+ * Copy of text shown behind a textarea. Anything that affects layout needs to
+ * match the styles for `.textarea`.
+ */
+.field:has(> syntax-highlight:not(:empty)) {
+  anchor-scope: --textarea;
+  isolation: isolate;
+  position: relative;
+
+  & .textarea {
+    anchor-name: --textarea;
+    background-color: transparent;
+    caret-color: var(--color-on-background);
+    color: transparent;
+    position: relative;
+
+    &::selection {
+      color: transparent;
+    }
+  }
+
+  & syntax-highlight {
+    background-color: var(--color-background);
+    block-size: anchor-size(block);
+    border: var(--input-border-width) solid transparent;
+    border-radius: var(--border-radius-control);
+    color: var(--color-on-background);
+    font: var(--font-body);
+    font-family: var(--font-family-monospace);
+    inline-size: anchor-size(inline);
+    inset-block-start: anchor(start);
+    inset-inline-start: anchor(start);
+    margin: 0;
+    overflow: hidden auto;
+    overflow-wrap: break-word;
+    padding-block: calc(var(--space-s) / 2);
+    padding-inline: var(--space-s);
+    position: absolute;
+    position-anchor: --textarea;
+    white-space: pre-wrap;
+    z-index: -1;
+  }
+}
+
+/*
+ * Highlights only support properties such as `color`, not `opacity`. Text needs
+ * to be at least 65% opaque to have enough contrast with the background.
+ */
+::highlight(markdown-marker),
+::highlight(markdown-comment) {
+  color: color-mix(in srgb, var(--color-on-background) 65%, transparent);
+}
+
+::highlight(markdown-quote) {
+  color: color-mix(in srgb, var(--color-on-background) 75%, transparent);
+}
+
+::highlight(markdown-code) {
+  background-color: var(--color-offset);
+}
+
+::highlight(markdown-link),
+::highlight(markdown-url) {
+  text-decoration: underline;
+}
