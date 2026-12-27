@@ -46,6 +46,9 @@
     "more": "और दिखाएँ",
     "title": "एक फ़ाइल चुनें"
   },
+  "mediaToolbar": {
+    "upload": "छवि अपलोड करें…"
+  },
   "noValue": "सेट नहीं किया गया",
   "optionalValue": "(ऐच्छिक)",
   "pagination": {
@@ -71,6 +74,9 @@
     "placeholder": "{{tags}} जोड़ें",
     "selected": "{{tag}} {{name}} चयनित। संपादित करने के लिए Enter या हटाने के लिए Delete दबाएँ।",
     "updated": "{{tag}} को {{name}} में अपडेट किया गया।"
+  },
+  "textareaToolbar": {
+    "label": "संपादन टूल"
   },
   "timeZoneInput": {
     "getCurrentTimeZone": "स्थानीय समय क्षेत्र का उपयोग करें"

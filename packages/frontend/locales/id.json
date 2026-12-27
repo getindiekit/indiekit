@@ -46,6 +46,9 @@
     "more": "Tampilkan lebih banyak",
     "title": "Pilih berkas"
   },
+  "mediaToolbar": {
+    "upload": "Unggah gambar…"
+  },
   "noValue": "Tidak ada",
   "optionalValue": "(opsional)",
   "pagination": {
@@ -71,6 +74,9 @@
     "placeholder": "Tambahkan {{tags}}",
     "selected": "{{tag}} {{name}} dipilih. Tekan Enter untuk mengedit atau Delete untuk menghapus.",
     "updated": "{{tag}} diperbarui ke {{name}}."
+  },
+  "textareaToolbar": {
+    "label": "Alat penyuntingan"
   },
   "timeZoneInput": {
     "getCurrentTimeZone": "Gunakan zona waktu setempat"

@@ -46,6 +46,9 @@
     "more": "Visa fler",
     "title": "Välj en fil"
   },
+  "mediaToolbar": {
+    "upload": "Ladda upp bild…"
+  },
   "noValue": "Ej angett",
   "optionalValue": "(valfritt)",
   "pagination": {
@@ -71,6 +74,9 @@
     "placeholder": "Lägg till {{tags}}",
     "selected": "{{tag}} {{name}} vald. Tryck på enter för att redigera, delete för att radera.",
     "updated": "{{tag}} uppdaterad till {{name}}"
+  },
+  "textareaToolbar": {
+    "label": "Redigeringsverktyg"
   },
   "timeZoneInput": {
     "getCurrentTimeZone": "Använd lokal tidszon"

@@ -1,0 +1,24 @@
+{% from "../error-message/macro.njk" import errorMessage with context %}
+{% from "../media-browser/macro.njk" import mediaBrowser with context %}
+{% from "../toolbar/macro.njk" import toolbarButton with context %}
+<media-toolbar class="toolbar" for="{{ opts.for }}" endpoint="{{ opts.endpoint }}" i18n-uploading="{{ __("fileInput.uploadingFile") }}" hidden>
+  {{ toolbarButton({
+    label: __("mediaToolbar.upload"),
+    icon: "image",
+    attributes: { "data-action": "upload" }
+  }) }}
+  {{ toolbarButton({
+    label: __("mediaBrowser.browse"),
+    icon: "grid",
+    attributes: { "data-action": "browse" }
+  }) }}
+  <input type="file" accept="image/*" hidden>
+  <span class="-!-visually-hidden" role="status"></span>
+  {{ mediaBrowser() }}
+  <template class="media-toolbar__error">
+    {{ errorMessage({
+      id: opts.for + "-upload-error",
+      attributes: { role: "alert" }
+    }) }}
+  </template>
+</media-toolbar>

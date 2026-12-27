@@ -1,0 +1,45 @@
+.toolbar {
+  background-color: var(--color-offset);
+  border-radius: var(--border-radius-control);
+  color: var(--color-on-offset);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs);
+
+  &[hidden] {
+    display: none;
+  }
+
+  @media (width < 30rem) {
+    flex-grow: 1;
+    gap: 0;
+  }
+}
+
+.toolbar__button {
+  --icon-margin: 0;
+  --icon-size: 1.2em;
+  --toolbar-button-size: 44px;
+
+  background: none;
+  block-size: var(--toolbar-button-size);
+  border-radius: calc(var(--border-radius-control) - var(--space-2xs));
+  display: grid;
+  font: var(--font-caption);
+  inline-size: var(--toolbar-button-size);
+  place-content: center;
+
+  /* Only needed when shown next to text */
+  & .icon {
+    inset-block-start: 0;
+  }
+
+  &:hover {
+    background: var(--color-offset-variant);
+  }
+
+  &:active {
+    background: var(--color-offset-variant-darker);
+  }
+}

@@ -13,7 +13,8 @@ import { getElement } from "./get-element.js";
  * @param {string} url - File URL
  * @returns {string} File name
  */
-const getFilename = (url) => decodeURIComponent(url.split("/").at(-1) || url);
+export const getFilename = (url) =>
+  decodeURIComponent(url.split("/").at(-1) || url);
 
 /**
  * Open a dialog to choose a file already uploaded to the media endpoint

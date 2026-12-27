@@ -46,6 +46,9 @@
     "more": "Prikaži više",
     "title": "Izaberi datoteku"
   },
+  "mediaToolbar": {
+    "upload": "Otpremi sliku…"
+  },
   "noValue": "Nije podešeno",
   "optionalValue": "(opcionalno)",
   "pagination": {
@@ -71,6 +74,9 @@
     "placeholder": "Dodaj {{tags}}",
     "selected": "{{tag}} {{name}} izabran. Pritisnite Enter za izmenu ili Delete za brisanje.",
     "updated": "{{tag}} ažuriran na {{name}}."
+  },
+  "textareaToolbar": {
+    "label": "Alatke za uređivanje"
   },
   "timeZoneInput": {
     "getCurrentTimeZone": "Koristi lokalnu vremensku zonu"

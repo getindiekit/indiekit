@@ -46,6 +46,9 @@
     "more": "Mostrar mais",
     "title": "Escolher um arquivo"
   },
+  "mediaToolbar": {
+    "upload": "Carregar imagem…"
+  },
   "noValue": "Indefinido",
   "optionalValue": "(opcional)",
   "pagination": {
@@ -71,6 +74,9 @@
     "placeholder": "Adicionar {{tags}}",
     "selected": "{{tag}} {{name}} selecionada. Pressione Enter para editar, Delete para excluir.",
     "updated": "{{tag}} atualizada para {{name}}."
+  },
+  "textareaToolbar": {
+    "label": "Ferramentas de edição"
   },
   "timeZoneInput": {
     "getCurrentTimeZone": "Usar fuso horário local"
