@@ -1,5 +1,5 @@
 import { RichText } from "@atproto/api";
-import { createHashtags, htmlToText } from "@indiekit/util";
+import { createHashtags, getLinks, htmlToText } from "@indiekit/util";
 import brevity from "brevity";
 import sharp from "sharp";
 
@@ -209,17 +209,14 @@ export async function getPostImage(buffer, mimeType) {
  * @returns {string} Text
  */
 export const htmlToStatusText = (html) => {
-  // Get all the link references
-  let hrefs = html.matchAll(/href="(https?:\/\/.+?)"/g).toArray();
-
   // Get the last link mentioned, if any
-  const lastHref = hrefs.at(-1)?.[1];
+  const lastLink = getLinks(html).at(-1);
 
   // Convert HTML to plain text, removing any links
   const text = htmlToText(html);
 
   // Append the last link if present
-  const statusText = lastHref ? `${text} ${lastHref}` : text;
+  const statusText = lastLink ? `${text} ${lastLink.url}` : text;
 
   return statusText;
 };
