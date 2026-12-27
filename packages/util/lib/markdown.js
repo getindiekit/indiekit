@@ -1,8 +1,8 @@
+import { abbr } from "@mdit/plugin-abbr";
+import { dl } from "@mdit/plugin-dl";
+import { figure } from "@mdit/plugin-figure";
+import { footnote } from "@mdit/plugin-footnote";
 import markdownIt from "markdown-it";
-import markdownItAbbr from "markdown-it-abbr";
-import markdownItDeflist from "markdown-it-deflist";
-import markdownItFootnote from "markdown-it-footnote";
-import markdownItImageFigures from "markdown-it-image-figures";
 
 /**
  * Creates a configured markdown-it parser
@@ -14,12 +14,8 @@ export function markdownParser() {
     breaks: true,
     typographer: true,
   })
-    .use(markdownItAbbr)
-    .use(markdownItDeflist)
-    .use(markdownItFootnote)
-    .use(markdownItImageFigures, {
-      async: true,
-      lazy: true,
-      figcaption: true,
-    });
+    .use(abbr)
+    .use(dl)
+    .use(figure, { focusable: false })
+    .use(footnote);
 }

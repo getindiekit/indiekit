@@ -28,8 +28,8 @@ describe("util/lib/markdown", () => {
   it("Renders footnotes", () => {
     const html = render("Text[^1]\n\n[^1]: Note");
 
-    assert.match(html, /<a href="#fn1" id="fnref1">/);
-    assert.match(html, /<li id="fn1"/);
+    assert.match(html, /<a href="#footnote1">/);
+    assert.match(html, /<li id="footnote1"/);
   });
 
   it("Renders images as figures, with title as caption", () => {
