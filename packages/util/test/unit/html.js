@@ -75,4 +75,12 @@ describe("util/lib/html", () => {
 
     assert.equal(result, "I ate a cheese sandwich, which was > 10.");
   });
+
+  it("Omits image captions and their links", () => {
+    const html =
+      '<p>Lunch</p><figure><img src="lunch.jpg" alt=""><figcaption>Photo by <a href="https://bob.example">Bob</a></figcaption></figure>';
+
+    assert.equal(htmlToText(html), "Lunch");
+    assert.deepEqual(getLinks(html), []);
+  });
 });
