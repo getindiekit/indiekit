@@ -222,4 +222,19 @@ describe("syndicator-mastodon/lib/utils", () => {
 
     assert.equal(result, "Hello moon. https://moon.example/?a=1&b=2");
   });
+
+  it("Converts HTML to status text, preferring links in main text", () => {
+    const text = '<p>See <a href="https://text.example">x</a></p>';
+    const footnotes =
+      '<section class="footnotes"><p><a href="https://note.example">y</a></p></section>';
+
+    assert.equal(
+      htmlToStatusText(text + footnotes, "https://mastodon.example"),
+      "See x\n\ny https://text.example",
+    );
+    assert.equal(
+      htmlToStatusText(`<p>See</p>${footnotes}`, "https://mastodon.example"),
+      "See\n\ny https://note.example",
+    );
+  });
 });

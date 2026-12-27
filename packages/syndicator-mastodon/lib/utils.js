@@ -116,12 +116,16 @@ export const getStatusIdFromUrl = (url) => {
  * @returns {string} Text
  */
 export const htmlToStatusText = (html, serverUrl) => {
-  // Get the last link mentioned, if any. Ignore links to Mastodon server, as
-  // HTML may contain Mastodon usernames or hashtag links.
+  // Ignore links to Mastodon server, as HTML may contain Mastodon usernames or
+  // hashtag links
   const { hostname } = new URL(serverUrl);
-  const lastLink = getLinks(html).findLast(
+  const links = getLinks(html).filter(
     (link) => new URL(link.url).hostname !== hostname,
   );
+
+  // Get the last link mentioned, if any, preferring those in the main text to
+  // those in footnotes
+  const lastLink = links.findLast((link) => !link.isFootnote) ?? links.at(-1);
 
   // Convert HTML to plain text, removing any links
   const text = htmlToText(html);
