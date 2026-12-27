@@ -1,7 +1,7 @@
 import path from "node:path";
 
+import { createHashtags, htmlToText } from "@indiekit/util";
 import brevity from "brevity";
-import { htmlToText } from "html-to-text";
 
 /**
  * Get status parameters from given JF2 properties
@@ -99,46 +99,6 @@ export const createStatus = (properties, options) => {
 };
 
 /**
- * Get hashtags for given categories
- *
- * Uses the last segment of a hierarchical category, and removes any characters
- * Mastodon doesn’t recognise as part of a hashtag, so that `holidays/family
- * trips` becomes `#familytrips`.
- * @param {Array<unknown>|string} [category] - JF2 `category` property
- * @returns {string[]} Hashtags
- */
-export const createHashtags = (category) => {
-  if (!category) {
-    return [];
-  }
-
-  const categories = Array.isArray(category) ? category : [category];
-
-  /**
-   * @type {string[]}
-   */
-  const hashtags = [];
-
-  for (const item of categories) {
-    if (typeof item !== "string") {
-      continue;
-    }
-
-    const name = item
-      .split("/")
-      .at(-1)
-      ?.replaceAll(/[^\p{L}\p{N}_]/gu, "");
-    const hashtag = `#${name}`;
-
-    if (name && !hashtags.includes(hashtag)) {
-      hashtags.push(hashtag);
-    }
-  }
-
-  return hashtags;
-};
-
-/**
  * Get status ID from Mastodon status URL
  * @param {string} url - Mastodon status URL
  * @returns {string} Status ID
@@ -171,21 +131,7 @@ export const htmlToStatusText = (html, serverUrl) => {
   const lastHref = hrefs.at(-1)?.[1];
 
   // Convert HTML to plain text, removing any links
-  const text = htmlToText(html, {
-    selectors: [
-      {
-        selector: "a",
-        options: {
-          ignoreHref: true,
-        },
-      },
-      {
-        selector: "img",
-        format: "skip",
-      },
-    ],
-    wordwrap: false,
-  });
+  const text = htmlToText(html);
 
   // Append the last link if present
   const statusText = lastHref ? `${text} ${lastHref}` : text;
