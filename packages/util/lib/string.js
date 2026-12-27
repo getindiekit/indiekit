@@ -3,6 +3,50 @@ import { hash, randomBytes } from "node:crypto";
 import slugifyString from "@sindresorhus/slugify";
 
 /**
+ * Create hashtags for given categories
+ *
+ * Uses the last segment of a hierarchical category, and removes any characters
+ * that aren’t recognised as part of a hashtag, so that `holidays/family trips`
+ * becomes `#familytrips`.
+ * @param {Array<unknown>|string} [category] - JF2 `category` property
+ * @param {object} [options] - Options
+ * @param {number} [options.maxLength] - Longest hashtag to include, without `#`
+ * @returns {string[]} Hashtags
+ */
+export const createHashtags = (category, options = {}) => {
+  const { maxLength = Infinity } = options;
+
+  if (!category) {
+    return [];
+  }
+
+  const categories = Array.isArray(category) ? category : [category];
+
+  /**
+   * @type {string[]}
+   */
+  const hashtags = [];
+
+  for (const item of categories) {
+    if (typeof item !== "string") {
+      continue;
+    }
+
+    const name = item
+      .split("/")
+      .at(-1)
+      ?.replaceAll(/[^\p{L}\p{N}_]/gu, "");
+    const hashtag = `#${name}`;
+
+    if (name && name.length <= maxLength && !hashtags.includes(hashtag)) {
+      hashtags.push(hashtag);
+    }
+  }
+
+  return hashtags;
+};
+
+/**
  * Excerpt a string
  * @param {string} string - String to excerpt
  * @param {number} value - Maximum number of words
