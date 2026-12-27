@@ -75,6 +75,25 @@ export const htmlToText = (html) =>
       { selector: "a", options: { ignoreHref: true } },
       { selector: "img", format: "skip" },
       { selector: "figcaption", format: "skip" },
+      // Footnotes: remove line above, and links back to text
+      { selector: "hr.footnotes-sep", format: "skip" },
+      { selector: "a.footnote-backref", format: "skip" },
+      // Description lists: show each term and description on its own line
+      {
+        selector: "dl",
+        format: "block",
+        options: { leadingLineBreaks: 2, trailingLineBreaks: 2 },
+      },
+      {
+        selector: "dt",
+        format: "block",
+        options: { leadingLineBreaks: 2, trailingLineBreaks: 1 },
+      },
+      {
+        selector: "dd",
+        format: "block",
+        options: { leadingLineBreaks: 1, trailingLineBreaks: 1 },
+      },
     ],
     wordwrap: false,
   });
