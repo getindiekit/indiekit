@@ -27,6 +27,13 @@ describe("endpoint-micropub/lib/markdown", () => {
     );
   });
 
+  it("Converts Markdown using extensions", () => {
+    assert.equal(
+      markdownToHtml("Term\n: Definition"),
+      "<dl>\n<dt>Term</dt>\n<dd>Definition</dd>\n</dl>",
+    );
+  });
+
   it("Keeps HTML without a Markdown equivalent", () => {
     const html = "<mark>a</mark> <ins>b</ins>";
     assert.equal(htmlToMarkdown(`<p>${html}</p>`), html);

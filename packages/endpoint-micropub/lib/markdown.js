@@ -1,4 +1,4 @@
-import markdownIt from "markdown-it";
+import { markdownParser } from "@indiekit/util";
 import TurndownService from "turndown";
 
 /**
@@ -6,19 +6,8 @@ import TurndownService from "turndown";
  * @param {string} string - Markdown
  * @returns {string} HTML
  */
-export const markdownToHtml = (string) => {
-  const options = {
-    html: true,
-    breaks: true,
-    typographer: true,
-  };
-
-  const parser = markdownIt(options);
-
-  const html = parser.render(string).trim();
-
-  return html;
-};
+export const markdownToHtml = (string) =>
+  markdownParser().render(string).trim();
 
 /**
  * Convert HTML to Markdown
