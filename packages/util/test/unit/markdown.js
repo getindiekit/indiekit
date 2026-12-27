@@ -32,6 +32,11 @@ describe("util/lib/markdown", () => {
     assert.match(html, /<li id="footnote1"/);
   });
 
+  it("Renders inserted and marked text", () => {
+    assert.equal(render("++a++ ==b=="), "<p><ins>a</ins> <mark>b</mark></p>");
+    assert.equal(render("C++ and C++"), "<p>C++ and C++</p>");
+  });
+
   it("Renders images as figures, with title as caption", () => {
     assert.match(
       render('![Alt](/photo.jpg "Caption")'),
