@@ -1,6 +1,6 @@
 import path from "node:path";
 
-import { createHashtags, htmlToText } from "@indiekit/util";
+import { createHashtags, getLinks, htmlToText } from "@indiekit/util";
 import brevity from "brevity";
 
 /**
@@ -116,25 +116,18 @@ export const getStatusIdFromUrl = (url) => {
  * @returns {string} Text
  */
 export const htmlToStatusText = (html, serverUrl) => {
-  // Get all the link references
-  let hrefs = html.matchAll(/href="(https?:\/\/.+?)"/g).toArray();
-
-  // Remove any links to Mastodon server
-  // HTML may contain Mastodon usernames or hashtag links
-  hrefs = hrefs.filter((href) => {
-    const hrefHostname = new URL(href[1]).hostname;
-    const serverHostname = new URL(serverUrl).hostname;
-    return hrefHostname !== serverHostname;
-  });
-
-  // Get the last link mentioned, if any
-  const lastHref = hrefs.at(-1)?.[1];
+  // Get the last link mentioned, if any. Ignore links to Mastodon server, as
+  // HTML may contain Mastodon usernames or hashtag links.
+  const { hostname } = new URL(serverUrl);
+  const lastLink = getLinks(html).findLast(
+    (link) => new URL(link.url).hostname !== hostname,
+  );
 
   // Convert HTML to plain text, removing any links
   const text = htmlToText(html);
 
   // Append the last link if present
-  const statusText = lastHref ? `${text} ${lastHref}` : text;
+  const statusText = lastLink ? `${text} ${lastLink.url}` : text;
 
   return statusText;
 };

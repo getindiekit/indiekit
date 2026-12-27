@@ -213,4 +213,13 @@ describe("syndicator-mastodon/lib/utils", () => {
 
     assert.equal(result, "Hello world, hello moon. https://moon.example");
   });
+
+  it("Converts HTML to status text, decoding last link href", () => {
+    const result = htmlToStatusText(
+      '<p>Hello <a href="https://moon.example/?a=1&amp;b=2">moon</a>.</p>',
+      "https://mastodon.example",
+    );
+
+    assert.equal(result, "Hello moon. https://moon.example/?a=1&b=2");
+  });
 });
