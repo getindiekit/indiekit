@@ -2,6 +2,7 @@
   inline-size: var(--container-inline-size);
   margin-inline: auto;
   max-inline-size: var(--container-max-inline-size);
+  /* Safe area insets follow physical edges regardless of text direction. */
   padding-left: calc(
     var(--container-padding-inline) + env(safe-area-inset-left, 0px)
   );
