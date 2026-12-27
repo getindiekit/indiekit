@@ -36,6 +36,8 @@ export const setGlobals = () => {
     "Event",
     "HTMLElement",
     "HTMLTextAreaElement",
+    "StaticRange",
+    "Text",
     "ShadowRoot",
     "cancelAnimationFrame",
     "requestAnimationFrame",
@@ -47,7 +49,12 @@ export const setGlobals = () => {
   }
 
   // Not implemented by jsdom
-  const stubs = { CSS: { escape: String } };
+  const stubs = {
+    CSS: { escape: String, highlights: new Map(), supports: () => false },
+    Highlight: Set,
+    matchMedia: () =>
+      Object.assign(new window.EventTarget(), { matches: false }),
+  };
   for (const [name, value] of Object.entries(stubs)) {
     Object.defineProperty(globalThis, name, { value, configurable: true });
   }
