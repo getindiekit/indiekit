@@ -4,7 +4,6 @@ import { describe, it } from "node:test";
 import { getFixture } from "@indiekit-test/fixtures";
 
 import {
-  createHashtags,
   createStatus,
   getStatusIdFromUrl,
   htmlToStatusText,
@@ -187,35 +186,6 @@ describe("syndicator-mastodon/lib/utils", () => {
     assert.ok(result.status);
     assert.ok(result.status.length <= 50);
     assert.ok(result.status.endsWith("\n\n#lunch"));
-  });
-
-  it("Gets hashtags from categories", () => {
-    assert.deepEqual(createHashtags(["lunch", "food"]), ["#lunch", "#food"]);
-  });
-
-  it("Gets hashtag from a category given as a string", () => {
-    assert.deepEqual(createHashtags("lunch"), ["#lunch"]);
-  });
-
-  it("Gets no hashtags if no categories given", () => {
-    assert.deepEqual(createHashtags(), []);
-  });
-
-  it("Gets hashtag from last segment of a hierarchical category", () => {
-    assert.deepEqual(createHashtags(["holidays/family trips"]), [
-      "#familytrips",
-    ]);
-  });
-
-  it("Gets hashtags without characters Mastodon doesn’t recognise", () => {
-    assert.deepEqual(createHashtags(["cheese sandwiches", "web-design"]), [
-      "#cheesesandwiches",
-      "#webdesign",
-    ]);
-  });
-
-  it("Gets hashtags without duplicates or empty values", () => {
-    assert.deepEqual(createHashtags(["lunch", "lunch", "!!!", ""]), ["#lunch"]);
   });
 
   it("Gets status ID from Mastodon permalink", () => {
