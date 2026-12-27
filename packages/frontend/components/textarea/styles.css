@@ -39,3 +39,20 @@ textarea-field {
   font: var(--font-code);
   font-variant-numeric: tabular-nums;
 }
+
+/* Rows of features, above and below a textarea */
+.textarea-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin-block: var(--space-xs); /* Leaves room for focus ring */
+
+  /* Hide if there’s nothing to show, for example if JavaScript is unavailable */
+  &:not(:has(> :not([hidden]))) {
+    display: none;
+  }
+
+  & * {
+    --fieldset-flow-space: 0;
+  }
+}
