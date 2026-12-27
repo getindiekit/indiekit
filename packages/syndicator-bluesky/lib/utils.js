@@ -209,8 +209,10 @@ export async function getPostImage(buffer, mimeType) {
  * @returns {string} Text
  */
 export const htmlToStatusText = (html) => {
-  // Get the last link mentioned, if any
-  const lastLink = getLinks(html).at(-1);
+  // Get the last link mentioned, if any, preferring those in the main text to
+  // those in footnotes
+  const links = getLinks(html);
+  const lastLink = links.findLast((link) => !link.isFootnote) ?? links.at(-1);
 
   // Convert HTML to plain text, removing any links
   const text = htmlToText(html);
