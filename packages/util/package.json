@@ -28,6 +28,7 @@
     "@indiekit/error": "^1.0.0-beta.32",
     "@sindresorhus/slugify": "^4.0.1",
     "debug": "^4.4.3",
+    "html-to-text": "^10.0.1",
     "temporal-polyfill": "^1.0.9"
   },
   "publishConfig": {
