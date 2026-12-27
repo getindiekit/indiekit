@@ -46,6 +46,9 @@
     "more": "Mehr anzeigen",
     "title": "Datei auswählen"
   },
+  "mediaToolbar": {
+    "upload": "Bild hochladen…"
+  },
   "noValue": "Nicht festgelegt",
   "optionalValue": "(optional)",
   "pagination": {
@@ -71,6 +74,9 @@
     "placeholder": "{{tags}} hinzufügen",
     "selected": "{{tag}} {{name}} ausgewählt. Drücke die Eingabetaste zum Bearbeiten oder Entf zum Löschen.",
     "updated": "{{tag}} wurde auf {{name}} aktualisiert."
+  },
+  "textareaToolbar": {
+    "label": "Bearbeitungswerkzeuge"
   },
   "timeZoneInput": {
     "getCurrentTimeZone": "Lokale Zeitzone verwenden"

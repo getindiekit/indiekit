@@ -46,6 +46,9 @@
     "more": "Show more",
     "title": "Choose a file"
   },
+  "mediaToolbar": {
+    "upload": "Upload image…"
+  },
   "noValue": "Not set",
   "optionalValue": "(optional)",
   "pagination": {
@@ -67,6 +70,9 @@
     "placeholder": "Add {{tags}}",
     "selected": "{{tag}} {{name}} selected. Press enter to edit, delete to delete.",
     "updated": "{{tag}} updated to {{name}}."
+  },
+  "textareaToolbar": {
+    "label": "Editing tools"
   },
   "timeZoneInput": {
     "getCurrentTimeZone": "Use local time zone"

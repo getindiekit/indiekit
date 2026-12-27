@@ -47,6 +47,7 @@
 @import url("../components/logo/styles.css");
 @import url("../components/main/styles.css");
 @import url("../components/media-browser/styles.css");
+@import url("../components/media-toolbar/styles.css");
 @import url("../components/mention/styles.css");
 @import url("../components/navigation/styles.css");
 @import url("../components/notification-banner/styles.css");
@@ -64,6 +65,7 @@
 @import url("../components/tag/styles.css");
 @import url("../components/tag-input/styles.css");
 @import url("../components/textarea/styles.css");
+@import url("../components/toolbar/styles.css");
 @import url("../components/time-zone-input/styles.css");
 @import url("../components/user/styles.css");
 @import url("../components/warning-text/styles.css");

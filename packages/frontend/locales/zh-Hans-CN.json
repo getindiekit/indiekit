@@ -46,6 +46,9 @@
     "more": "显示更多",
     "title": "选择文件"
   },
+  "mediaToolbar": {
+    "upload": "上传图片…"
+  },
   "noValue": "未设置",
   "optionalValue": "（可选）",
   "pagination": {
@@ -71,6 +74,9 @@
     "placeholder": "添加 {{tags}}",
     "selected": "{{tag}} {{name}} 已选择。按 Enter 键进行编辑，按 “删除” 进行删除。",
     "updated": "{{tag}} 已更新至 {{name}}。"
+  },
+  "textareaToolbar": {
+    "label": "编辑工具"
   },
   "timeZoneInput": {
     "getCurrentTimeZone": "使用当地时区"

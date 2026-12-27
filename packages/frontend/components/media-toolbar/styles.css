@@ -1,0 +1,16 @@
+/* Show progress in place of icon */
+media-toolbar [aria-busy="true"] {
+  & .icon {
+    display: none;
+  }
+
+  &::after {
+    animation: spin 1s linear infinite;
+    block-size: 1.2em;
+    border: var(--border-width-thickest) solid var(--color-offset-variant);
+    border-inline-end-color: currentcolor;
+    border-radius: 100%;
+    content: "";
+    inline-size: 1.2em;
+  }
+}

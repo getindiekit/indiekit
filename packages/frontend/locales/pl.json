@@ -46,6 +46,9 @@
     "more": "Pokaż więcej",
     "title": "Wybierz plik"
   },
+  "mediaToolbar": {
+    "upload": "Prześlij obraz…"
+  },
   "noValue": "Nie ustawiono",
   "optionalValue": "(opcjonalnie)",
   "pagination": {
@@ -71,6 +74,9 @@
     "placeholder": "Dodaj {{tags}}",
     "selected": "{{tag}} {{name}} zaznaczono. Naciśnij Enter, aby edytować, lub Delete, aby usunąć.",
     "updated": "{{tag}} zaktualizowano do {{name}}."
+  },
+  "textareaToolbar": {
+    "label": "Narzędzia edycji"
   },
   "timeZoneInput": {
     "getCurrentTimeZone": "Użyj lokalnej strefy czasowej"

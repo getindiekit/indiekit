@@ -46,6 +46,9 @@
     "more": "Meer tonen",
     "title": "Kies een bestand"
   },
+  "mediaToolbar": {
+    "upload": "Upload afbeelding…"
+  },
   "noValue": "Niet ingesteld",
   "optionalValue": "(optioneel)",
   "pagination": {
@@ -71,6 +74,9 @@
     "placeholder": "{{tags}} toevoegen",
     "selected": "{{tag}} {{name}} geselecteerd. Druk op Enter om te bewerken of op Delete om te verwijderen.",
     "updated": "{{tag}} geüpdatet naar {{name}}."
+  },
+  "textareaToolbar": {
+    "label": "Bewerkingshulpmiddelen"
   },
   "timeZoneInput": {
     "getCurrentTimeZone": "Gebruik de lokale tijdzone"
