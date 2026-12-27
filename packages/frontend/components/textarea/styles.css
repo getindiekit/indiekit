@@ -52,6 +52,11 @@ textarea-field {
     display: none;
   }
 
+  /* Take up no space until there’s something to show */
+  &:not(:has(> :not([hidden], :empty))) {
+    margin-block: 0;
+  }
+
   & * {
     --fieldset-flow-space: 0;
   }

@@ -1,6 +1,7 @@
 import { highlightAll } from "microlighter";
 
 import { AddAnotherComponent } from "../components/add-another/index.js";
+import { AutoSaveComponent } from "../components/auto-save/index.js";
 import { CharacterCountComponent } from "../components/character-count/index.js";
 import { CheckboxesFieldComponent } from "../components/checkboxes/index.js";
 import { ColorInputFieldComponent } from "../components/color-input/index.js";
@@ -16,6 +17,7 @@ import { TextareaFieldComponent } from "../components/textarea/index.js";
 import { TimeZoneInputFieldComponent } from "../components/time-zone-input/index.js";
 
 customElements.define("add-another", AddAnotherComponent);
+customElements.define("auto-save", AutoSaveComponent);
 customElements.define("character-count", CharacterCountComponent);
 customElements.define("checkboxes-field", CheckboxesFieldComponent);
 customElements.define("color-input-field", ColorInputFieldComponent);

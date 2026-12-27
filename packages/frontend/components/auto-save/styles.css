@@ -1,0 +1,13 @@
+.auto-save {
+  background-color: var(--color-offset);
+  border-radius: var(--border-radius-control);
+  color: var(--color-on-offset);
+  font: var(--font-caption);
+  font-variant-numeric: tabular-nums;
+  padding: var(--space-2xs) var(--space-s);
+
+  /* Remains in page while empty, so that changes are announced */
+  &:empty {
+    padding: 0;
+  }
+}

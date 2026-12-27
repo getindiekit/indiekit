@@ -3,6 +3,9 @@
     "add": "再添加一个 %s",
     "delete": "删除"
   },
+  "autoSave": {
+    "saved": "已于 %s 自动保存"
+  },
   "backLink": {
     "text": "返回"
   },

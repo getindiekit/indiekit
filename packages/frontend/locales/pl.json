@@ -3,6 +3,9 @@
     "add": "Dodaj kolejne %s",
     "delete": "Usuń"
   },
+  "autoSave": {
+    "saved": "Automatycznie zapisano o %s"
+  },
   "backLink": {
     "text": "Wstecz"
   },
