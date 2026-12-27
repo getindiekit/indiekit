@@ -1,10 +1,9 @@
 import { AtpAgent } from "@atproto/api";
 import { IndiekitError } from "@indiekit/error";
-import { getCanonicalUrl, isSameOrigin } from "@indiekit/util";
+import { getCanonicalUrl, getLinks, isSameOrigin } from "@indiekit/util";
 
 import {
   createRichText,
-  getHtmlLinks,
   getLinkFacets,
   getPostImage,
   getPostText,
@@ -320,7 +319,7 @@ export class Bluesky {
     const richText = await createRichText(
       client,
       text,
-      getLinkFacets(text, getHtmlLinks(properties.content?.html || "")),
+      getLinkFacets(text, getLinks(properties.content?.html || "")),
     );
 
     return this.postPost(richText, images, reply);
