@@ -234,6 +234,21 @@ describe("syndicator-bluesky/lib/utils", async () => {
     assert.equal(result, "Hello moon. https://moon.example/?a=1&b=2");
   });
 
+  it("Converts HTML to status text, preferring links in main text", () => {
+    const text = '<p>See <a href="https://text.example">x</a></p>';
+    const footnotes =
+      '<section class="footnotes"><p><a href="https://note.example">y</a></p></section>';
+
+    assert.equal(
+      htmlToStatusText(text + footnotes),
+      "See x\n\ny https://text.example",
+    );
+    assert.equal(
+      htmlToStatusText(`<p>See</p>${footnotes}`),
+      "See\n\ny https://note.example",
+    );
+  });
+
   it("Gets link facets for link text within post text", () => {
     const result = getLinkFacets("Héllo moon, moon.", [
       { text: "moon", url: "https://moon.example" },
