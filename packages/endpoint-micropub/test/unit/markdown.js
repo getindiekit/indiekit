@@ -48,5 +48,9 @@ describe("endpoint-micropub/lib/markdown", () => {
       htmlToMarkdown("<p>https://website.example</p>"),
       "https://website.example",
     );
+    assert.equal(
+      htmlToMarkdown("<p>Code:</p><pre><code>one\n\ntwo\n</code></pre>"),
+      "Code:\n\n```\none\n\ntwo\n```",
+    );
   });
 });
