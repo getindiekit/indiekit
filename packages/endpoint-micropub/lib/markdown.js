@@ -22,13 +22,10 @@ export const markdownToHtml = (string) => {
 
 /**
  * Convert HTML to Markdown
- * @param {string} string - String (may be HTML or Markdown)
+ * @param {string} string - HTML
  * @returns {string} Markdown
  */
 export const htmlToMarkdown = (string) => {
-  // Normalise text as HTML before converting to Markdown
-  string = markdownToHtml(string);
-
   /**
    * @type {TurndownService.Options}
    */
