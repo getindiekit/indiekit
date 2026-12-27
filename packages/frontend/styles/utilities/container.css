@@ -2,5 +2,10 @@
   inline-size: var(--container-inline-size);
   margin-inline: auto;
   max-inline-size: var(--container-max-inline-size);
-  padding-inline: var(--container-padding-inline);
+  padding-left: calc(
+    var(--container-padding-inline) + env(safe-area-inset-left, 0px)
+  );
+  padding-right: calc(
+    var(--container-padding-inline) + env(safe-area-inset-right, 0px)
+  );
 }
