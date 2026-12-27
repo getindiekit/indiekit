@@ -3,6 +3,9 @@
     "add": "Dodaj još %s",
     "delete": "Izbriši"
   },
+  "autoSave": {
+    "saved": "Automatski sačuvano u %s"
+  },
   "backLink": {
     "text": "Nazad"
   },

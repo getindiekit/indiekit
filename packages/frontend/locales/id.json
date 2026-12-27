@@ -3,6 +3,9 @@
     "add": "Tambahkan %s lainnya",
     "delete": "Hapus"
   },
+  "autoSave": {
+    "saved": "Disimpan otomatis pukul %s"
+  },
   "backLink": {
     "text": "Kembali"
   },

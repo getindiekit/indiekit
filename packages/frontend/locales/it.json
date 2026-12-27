@@ -3,6 +3,9 @@
     "add": "Aggiungi un altro %s",
     "delete": "Elimina"
   },
+  "autoSave": {
+    "saved": "Salvato automaticamente alle %s"
+  },
   "backLink": {
     "text": "Indietro"
   },

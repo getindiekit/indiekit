@@ -3,6 +3,9 @@
     "add": "Lägg till en ny %s",
     "delete": "Radera"
   },
+  "autoSave": {
+    "saved": "Sparades automatiskt %s"
+  },
   "backLink": {
     "text": "Tillbaka"
   },
