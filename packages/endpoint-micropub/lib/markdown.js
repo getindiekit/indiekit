@@ -48,7 +48,7 @@ export const htmlToMarkdown = (string) => {
   /**
    * List of inline elements to keep in Markdown
    */
-  turndownService.keep(["cite", "del", "ins"]);
+  turndownService.keep(["cite", "del", "ins", "mark"]);
 
   const markdown = turndownService.turndown(string);
 
