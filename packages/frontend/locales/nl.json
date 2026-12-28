@@ -42,6 +42,17 @@
     "undo": "Ongedaan maken"
   },
   "important": "Belangrijk",
+  "markdownToolbar": {
+    "bold": "Vet",
+    "code": "Code",
+    "heading": "Kop",
+    "italic": "Cursief",
+    "label": "Opmaak",
+    "link": "Link",
+    "orderedList": "Genummerde lijst",
+    "quote": "Citaat",
+    "unorderedList": "Lijst met opsommingstekens"
+  },
   "mediaBrowser": {
     "browse": "Media bekijken…",
     "cancel": "Annuleren",

@@ -42,6 +42,17 @@
     "undo": "Rückgängig"
   },
   "important": "Wichtig",
+  "markdownToolbar": {
+    "bold": "Fett",
+    "code": "Code",
+    "heading": "Überschrift",
+    "italic": "Kursiv",
+    "label": "Formatierung",
+    "link": "Link",
+    "orderedList": "Nummerierte Liste",
+    "quote": "Zitat",
+    "unorderedList": "Aufzählungsliste"
+  },
   "mediaBrowser": {
     "browse": "Medien durchsuchen…",
     "cancel": "Abbrechen",

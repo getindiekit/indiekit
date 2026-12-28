@@ -42,6 +42,17 @@
     "undo": "撤销"
   },
   "important": "重要",
+  "markdownToolbar": {
+    "bold": "粗体",
+    "code": "代码",
+    "heading": "标题",
+    "italic": "斜体",
+    "label": "格式",
+    "link": "链接",
+    "orderedList": "编号列表",
+    "quote": "引用",
+    "unorderedList": "项目符号列表"
+  },
   "mediaBrowser": {
     "browse": "浏览媒体…",
     "cancel": "取消",

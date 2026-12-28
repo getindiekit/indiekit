@@ -42,6 +42,17 @@
     "undo": "Ångra"
   },
   "important": "Viktigt",
+  "markdownToolbar": {
+    "bold": "Fet",
+    "code": "Kod",
+    "heading": "Rubrik",
+    "italic": "Kursiv",
+    "label": "Formatering",
+    "link": "Länk",
+    "orderedList": "Numrerad lista",
+    "quote": "Citat",
+    "unorderedList": "Punktlista"
+  },
   "mediaBrowser": {
     "browse": "Bläddra bland media…",
     "cancel": "Avbryt",

@@ -42,6 +42,17 @@
     "undo": "पूर्ववत करें"
   },
   "important": "महत्वपूर्ण",
+  "markdownToolbar": {
+    "bold": "बोल्ड",
+    "code": "कोड",
+    "heading": "शीर्षक",
+    "italic": "इटैलिक",
+    "label": "फ़ॉर्मेटिंग",
+    "link": "लिंक",
+    "orderedList": "क्रमांकित सूची",
+    "quote": "उद्धरण",
+    "unorderedList": "बुलेट सूची"
+  },
   "mediaBrowser": {
     "browse": "मीडिया ब्राउज़ करें…",
     "cancel": "रद्द करें",

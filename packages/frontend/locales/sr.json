@@ -42,6 +42,17 @@
     "undo": "Poništi"
   },
   "important": "Važno",
+  "markdownToolbar": {
+    "bold": "Podebljano",
+    "code": "Kod",
+    "heading": "Naslov",
+    "italic": "Kurziv",
+    "label": "Oblikovanje",
+    "link": "Link",
+    "orderedList": "Numerisana lista",
+    "quote": "Citat",
+    "unorderedList": "Lista sa oznakama"
+  },
   "mediaBrowser": {
     "browse": "Pregledaj medije…",
     "cancel": "Otkaži",

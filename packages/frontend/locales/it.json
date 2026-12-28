@@ -42,6 +42,17 @@
     "undo": "Annulla"
   },
   "important": "Importante",
+  "markdownToolbar": {
+    "bold": "Grassetto",
+    "code": "Codice",
+    "heading": "Titolo",
+    "italic": "Corsivo",
+    "label": "Formattazione",
+    "link": "Collegamento",
+    "orderedList": "Elenco numerato",
+    "quote": "Citazione",
+    "unorderedList": "Elenco puntato"
+  },
   "mediaBrowser": {
     "browse": "Sfoglia i media…",
     "cancel": "Annulla",

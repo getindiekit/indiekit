@@ -42,6 +42,17 @@
     "undo": "Urungkan"
   },
   "important": "Penting",
+  "markdownToolbar": {
+    "bold": "Tebal",
+    "code": "Kode",
+    "heading": "Judul",
+    "italic": "Miring",
+    "label": "Pemformatan",
+    "link": "Tautan",
+    "orderedList": "Daftar bernomor",
+    "quote": "Kutipan",
+    "unorderedList": "Daftar berpoin"
+  },
   "mediaBrowser": {
     "browse": "Telusuri media…",
     "cancel": "Batal",

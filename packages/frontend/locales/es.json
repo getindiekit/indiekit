@@ -42,6 +42,17 @@
     "undo": "Deshacer"
   },
   "important": "Importante",
+  "markdownToolbar": {
+    "bold": "Negrita",
+    "code": "Código",
+    "heading": "Encabezado",
+    "italic": "Cursiva",
+    "label": "Formato",
+    "link": "Vínculo",
+    "orderedList": "Lista numerada",
+    "quote": "Cita",
+    "unorderedList": "Lista con viñetas"
+  },
   "mediaBrowser": {
     "browse": "Explorar archivos…",
     "cancel": "Cancelar",

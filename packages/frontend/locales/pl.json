@@ -42,6 +42,17 @@
     "undo": "Cofnij"
   },
   "important": "Ważne",
+  "markdownToolbar": {
+    "bold": "Pogrubienie",
+    "code": "Kod",
+    "heading": "Nagłówek",
+    "italic": "Kursywa",
+    "label": "Formatowanie",
+    "link": "Łącze",
+    "orderedList": "Lista numerowana",
+    "quote": "Cytat",
+    "unorderedList": "Lista punktowana"
+  },
   "mediaBrowser": {
     "browse": "Przeglądaj media…",
     "cancel": "Anuluj",

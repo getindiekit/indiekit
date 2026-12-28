@@ -42,6 +42,17 @@
     "undo": "Annuler"
   },
   "important": "Important",
+  "markdownToolbar": {
+    "bold": "Gras",
+    "code": "Code",
+    "heading": "Titre",
+    "italic": "Italique",
+    "label": "Mise en forme",
+    "link": "Lien",
+    "orderedList": "Liste numérotée",
+    "quote": "Citation",
+    "unorderedList": "Liste à puces"
+  },
   "mediaBrowser": {
     "browse": "Parcourir les médias…",
     "cancel": "Annuler",
