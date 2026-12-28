@@ -42,6 +42,10 @@
     "undo": "Ångra"
   },
   "important": "Viktigt",
+  "markdownPreview": {
+    "error": "Förhandsgranskningen är inte tillgänglig. Försök igen senare.",
+    "label": "Förhandsgranskning"
+  },
   "markdownToolbar": {
     "bold": "Fet",
     "code": "Kod",

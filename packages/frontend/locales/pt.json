@@ -42,6 +42,10 @@
     "undo": "Desfazer"
   },
   "important": "Importante",
+  "markdownPreview": {
+    "error": "A visualização não está disponível. Tente novamente mais tarde.",
+    "label": "Visualização"
+  },
   "markdownToolbar": {
     "bold": "Negrito",
     "code": "Código",

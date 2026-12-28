@@ -42,6 +42,10 @@
     "undo": "Annulla"
   },
   "important": "Importante",
+  "markdownPreview": {
+    "error": "L’anteprima non è disponibile. Riprova più tardi.",
+    "label": "Anteprima"
+  },
   "markdownToolbar": {
     "bold": "Grassetto",
     "code": "Codice",

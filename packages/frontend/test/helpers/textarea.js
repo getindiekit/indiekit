@@ -77,6 +77,7 @@ export const render = (options = {}, value = "") => {
       autoSave: options.autoSave,
       characterCount: options.characterCount,
       historyToolbar: options.historyToolbar,
+      markdownPreview: options.markdownPreview,
       markdownToolbar: options.markdownToolbar,
       mediaToolbar: options.mediaToolbar,
       syntaxHighlight: options.syntaxHighlight

@@ -42,6 +42,10 @@
     "undo": "Ongedaan maken"
   },
   "important": "Belangrijk",
+  "markdownPreview": {
+    "error": "Voorbeeld is niet beschikbaar. Probeer het later opnieuw.",
+    "label": "Voorbeeld"
+  },
   "markdownToolbar": {
     "bold": "Vet",
     "code": "Code",

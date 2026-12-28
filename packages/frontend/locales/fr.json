@@ -42,6 +42,10 @@
     "undo": "Annuler"
   },
   "important": "Important",
+  "markdownPreview": {
+    "error": "L’aperçu n’est pas disponible. Réessayez plus tard.",
+    "label": "Aperçu"
+  },
   "markdownToolbar": {
     "bold": "Gras",
     "code": "Code",

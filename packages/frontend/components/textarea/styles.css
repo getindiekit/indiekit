@@ -16,6 +16,11 @@ textarea-field {
     font-family: var(--font-family-monospace);
   }
 
+  &[hidden],
+  &[hidden] ~ syntax-highlight {
+    display: none;
+  }
+
   /* Grow with text, but keep toolbars within reach */
   &:has(~ syntax-highlight),
   .textarea-features + & {

@@ -43,8 +43,15 @@
     background: var(--color-offset-variant-darker);
   }
 
-  &[aria-disabled="true"] {
+  &[aria-disabled="true"],
+  .toolbar[inert] & {
     background: none;
     opacity: 0.4;
+  }
+
+  &[aria-pressed="true"] {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    outline: 2px solid transparent; /* Shown when colours are forced */
   }
 }

@@ -42,6 +42,10 @@
     "undo": "Anular"
   },
   "important": "Importante",
+  "markdownPreview": {
+    "error": "A pré-visualização não está disponível. Tente novamente mais tarde.",
+    "label": "Pré-visualização"
+  },
   "markdownToolbar": {
     "bold": "Negrito",
     "code": "Código",
