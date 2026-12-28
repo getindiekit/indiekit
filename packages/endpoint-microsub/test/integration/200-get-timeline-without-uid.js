@@ -52,6 +52,7 @@ describe("endpoint-microsub GET /microsub?action=timeline", () => {
     );
 
     assert.deepEqual(index?.partialFilterExpression, {
+      channel: { $exists: true },
       uid: { $exists: true },
     });
   });

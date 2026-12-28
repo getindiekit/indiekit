@@ -18,7 +18,7 @@ new Indiekit.addCollection(name, indexes);
 : Collection name. This cannot share the name of a collection added by another plug-in. Indiekit currently adds 2 collections: `posts` and `media`.
 
 `indexes`
-: An array of indexes to create on the collection, each an object with a `key` and any options `createIndex` accepts, such as `unique`. _Optional_. Indiekit creates them once it has connected to the database and before serving requests.
+: An array of indexes to create on the collection, each an object with a `key` and any options `createIndex` accepts, such as `unique`. _Optional_. A unique index constrains only documents that have every indexed field. Indiekit creates them once it has connected to the database and before serving requests.
 
 ## Example
 

@@ -183,6 +183,19 @@ export const runConformance = ({ name, open }) => {
       );
     });
 
+    it("Accepts many documents without a field indexed as unique", async () => {
+      // A collection of its own, as the index outlives this test
+      const indexed = database.collection("conformance-indexed-optional");
+      await indexed.deleteMany({});
+      await indexed.createIndex({ "properties.uid": 1 }, { unique: true });
+
+      // A unique index constrains only documents that have the field
+      await indexed.insertOne({ properties: { name: "first" } });
+      await indexed.insertOne({ properties: { name: "second" } });
+
+      assert.equal(await indexed.countDocuments({}), 2);
+    });
+
     it("Replaces the document a filter matches", async () => {
       await seed(2);
 

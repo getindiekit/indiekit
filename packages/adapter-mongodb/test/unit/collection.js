@@ -188,26 +188,17 @@ describe("adapter-mongodb/lib/collection", () => {
 
   it("Replaces an index whose options have changed", async () => {
     // A collection of its own, as the index outlives this test
-    const indexed = createMongodbCollection(
-      database.collection("test-indexed"),
-    );
+    const native = database.collection("test-indexed");
+    const indexed = createMongodbCollection(native);
+
+    // What an earlier release created: unique over every document. MongoDB
+    // names an index after its key, so asking for the narrower index now
+    // arrives as a name conflict rather than as anything about the options.
+    await native.createIndex({ "properties.name": 1 }, { unique: true });
 
     await indexed.createIndex({ "properties.name": 1 }, { unique: true });
 
-    // What a later release asks for: the same key, narrowed to the documents
-    // that have the field. MongoDB names an index after its key, so this
-    // arrives as a name conflict rather than as anything about the options.
-    await indexed.createIndex(
-      { "properties.name": 1 },
-      {
-        unique: true,
-        partialFilterExpression: { "properties.name": { $exists: true } },
-      },
-    );
-
-    const indexes = await /** @type {import("mongodb").Collection} */ (
-      indexed.native
-    ).indexes();
+    const indexes = await native.indexes();
 
     assert.deepEqual(
       indexes.find((candidate) => candidate.name === "properties.name_1")

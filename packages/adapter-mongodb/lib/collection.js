@@ -96,9 +96,20 @@ export const createMongodbCollection = (collection) => {
       });
     },
 
-    createIndex: async (key, options) => {
+    createIndex: async (key, options = {}) => {
+      // A unique index constrains only the documents that have every indexed
+      // field. MongoDB indexes a missing field as null, so say so explicitly.
+      const indexOptions = options.unique
+        ? {
+            ...options,
+            partialFilterExpression: Object.fromEntries(
+              Object.keys(key).map((path) => [path, { $exists: true }]),
+            ),
+          }
+        : options;
+
       try {
-        return await collection.createIndex(key, options);
+        return await collection.createIndex(key, indexOptions);
       } catch (error) {
         if (!isIndexKeySpecsConflict(error)) {
           throw error;
@@ -116,7 +127,7 @@ export const createMongodbCollection = (collection) => {
           /** @type {string} */ (/** @type {unknown} */ (key)),
         );
 
-        return collection.createIndex(key, options);
+        return collection.createIndex(key, indexOptions);
       }
     },
   };
