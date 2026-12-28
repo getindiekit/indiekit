@@ -37,6 +37,10 @@
     "failed": "Det gick inte att hämta aktuell plats",
     "getCurrentPosition": "Använd aktuell plats"
   },
+  "historyToolbar": {
+    "redo": "Gör om",
+    "undo": "Ångra"
+  },
   "important": "Viktigt",
   "mediaBrowser": {
     "browse": "Bläddra bland media…",

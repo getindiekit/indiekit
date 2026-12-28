@@ -37,6 +37,10 @@
     "failed": "Não foi possível obter a localização atual",
     "getCurrentPosition": "Usar localização atual"
   },
+  "historyToolbar": {
+    "redo": "Refazer",
+    "undo": "Desfazer"
+  },
   "important": "Importante",
   "mediaBrowser": {
     "browse": "Procurar mídia…",

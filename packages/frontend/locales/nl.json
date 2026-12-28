@@ -37,6 +37,10 @@
     "failed": "Kan de huidige locatie niet ophalen",
     "getCurrentPosition": "Huidige locatie gebruiken"
   },
+  "historyToolbar": {
+    "redo": "Opnieuw",
+    "undo": "Ongedaan maken"
+  },
   "important": "Belangrijk",
   "mediaBrowser": {
     "browse": "Media bekijken…",

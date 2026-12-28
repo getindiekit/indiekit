@@ -37,6 +37,10 @@
     "failed": "Der aktuelle Standort kann nicht abgerufen werden",
     "getCurrentPosition": "Aktuellen Standort verwenden"
   },
+  "historyToolbar": {
+    "redo": "Wiederholen",
+    "undo": "Rückgängig"
+  },
   "important": "Wichtig",
   "mediaBrowser": {
     "browse": "Medien durchsuchen…",
