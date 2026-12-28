@@ -14,6 +14,7 @@ import { formController } from "./lib/controllers/form.js";
 import { newController } from "./lib/controllers/new.js";
 import { postController } from "./lib/controllers/post.js";
 import { postsController } from "./lib/controllers/posts.js";
+import { previewController } from "./lib/controllers/preview.js";
 import { postData } from "./lib/middleware/post-data.js";
 import { validate } from "./lib/middleware/validation.js";
 
@@ -53,6 +54,8 @@ export default class PostsEndpoint {
 
     router.get("/create", postData.create, formController.get);
     router.post("/create", postData.create, validate.form, formController.post);
+
+    router.post("/preview", previewController);
 
     router.use("/:uid{/:action}", postData.read);
     router.get("/:uid", postController);
