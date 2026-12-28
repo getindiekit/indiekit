@@ -251,6 +251,16 @@ export function mockClient() {
     })
     .persist();
 
+  // Update post at external micropub endpoint, deleting a property
+  agent
+    .get(micropubEndpointOrigin)
+    .intercept({
+      path: "/",
+      method: "POST",
+      body: (body) => body.includes(`"delete":["name"]`),
+    })
+    .reply(200, { success: "update", success_description: "Deleted name" });
+
   // Upload file to external micropub endpoint
   agent
     .get(micropubEndpointOrigin)

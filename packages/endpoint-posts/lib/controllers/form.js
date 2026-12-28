@@ -48,7 +48,7 @@ export const formController = {
    */
   async post(request, response) {
     const { micropubEndpoint, timeZone } = request.app.locals.application;
-    const { accessToken, action, name, properties, showAdvancedOptions } =
+    const { accessToken, action, geo, name, properties, showAdvancedOptions } =
       response.locals;
 
     const errors = validationResult(request);
@@ -86,8 +86,9 @@ export const formController = {
         }
       }
 
-      // Derive location from location and/or geo values
-      if (values.location || values.geo) {
+      // Derive location from location and/or geo values. If existing geo value was
+      // removed, location will be empty.
+      if (geo || values.geo || values.location) {
         values.location = getLocationProperty(values);
       }
 
@@ -101,11 +102,25 @@ export const formController = {
       // Easy MDE appends `image` value to formData for last image uploaded
       delete values.image;
 
-      const mf2 = jf2ToMf2({ properties: sanitise(values) });
+      // Empty values are removed below, so note any that need to be deleted
+      const names = Object.keys(values);
+      const sanitisedValues = sanitise(values);
+      const deletions = names.filter(
+        (name) =>
+          !Object.hasOwn(sanitisedValues, name) &&
+          Object.hasOwn(properties, name),
+      );
+
+      const mf2 = jf2ToMf2({ properties: sanitisedValues });
 
       const jsonBody =
         action === "update"
-          ? { action, url: properties.url, replace: mf2.properties }
+          ? {
+              action,
+              url: properties.url,
+              replace: mf2.properties,
+              ...(deletions.length > 0 && { delete: deletions }),
+            }
           : mf2;
 
       const micropubResponse = await endpoint.post(
