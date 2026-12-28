@@ -111,11 +111,11 @@ export const GeoInputFieldComponent = class extends HTMLElement {
 
     $button.disabled = true;
 
-    if (error.PERMISSION_DENIED) {
-      this.showErrorMessage(this.i18nDenied);
-    } else if (error.POSITION_UNAVAILABLE) {
-      this.showErrorMessage(this.i18nFailed);
-    }
+    this.showErrorMessage(
+      error.code === error.PERMISSION_DENIED
+        ? this.i18nDenied
+        : this.i18nFailed,
+    );
   }
 
   /**
