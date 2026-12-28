@@ -29,8 +29,8 @@
     font: var(--font-label);
   }
 
-  & *:has(+ h2, + h3, + h4):not([class]):not(:first-child) {
-    margin-block-start: calc(var(--flow-space) * 2);
+  & * + :is(h2, h3, h4):not([class]) {
+    margin-block-start: calc(var(--flow-space) * 1.5);
   }
 
   & :is(h2, h3, h4):not([class]) + *:not([class]) {
@@ -59,7 +59,7 @@
     --syntax-background: var(--color-offset);
     border-inline-start: var(--border-width-thickest) solid var(--color-outline);
     font: var(--font-code);
-    overflow: scroll;
+    overflow: auto;
     padding-block: var(--space-s);
     padding-inline-start: var(--space-m);
     word-break: normal;
