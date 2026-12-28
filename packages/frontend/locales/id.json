@@ -37,6 +37,10 @@
     "failed": "Tidak bisa mendapatkan lokasi saat ini",
     "getCurrentPosition": "Gunakan lokasi saat ini"
   },
+  "historyToolbar": {
+    "redo": "Ulangi",
+    "undo": "Urungkan"
+  },
   "important": "Penting",
   "mediaBrowser": {
     "browse": "Telusuri media…",

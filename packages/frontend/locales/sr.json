@@ -37,6 +37,10 @@
     "failed": "Nije moguće dobiti trenutnu lokaciju",
     "getCurrentPosition": "Koristite trenutnu lokaciju"
   },
+  "historyToolbar": {
+    "redo": "Ponovi",
+    "undo": "Poništi"
+  },
   "important": "Važno",
   "mediaBrowser": {
     "browse": "Pregledaj medije…",

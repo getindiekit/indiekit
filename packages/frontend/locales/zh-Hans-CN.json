@@ -37,6 +37,10 @@
     "failed": "无法获取当前位置",
     "getCurrentPosition": "使用当前位置"
   },
+  "historyToolbar": {
+    "redo": "重做",
+    "undo": "撤销"
+  },
   "important": "重要",
   "mediaBrowser": {
     "browse": "浏览媒体…",

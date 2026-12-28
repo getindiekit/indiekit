@@ -37,6 +37,10 @@
     "failed": "मौज़ूदा स्थान पाने में असमर्थ",
     "getCurrentPosition": "मौज़ूदा स्थान का उपयोग करें"
   },
+  "historyToolbar": {
+    "redo": "फिर से करें",
+    "undo": "पूर्ववत करें"
+  },
   "important": "महत्वपूर्ण",
   "mediaBrowser": {
     "browse": "मीडिया ब्राउज़ करें…",

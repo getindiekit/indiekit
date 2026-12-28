@@ -37,6 +37,10 @@
     "failed": "Unable to get current location",
     "getCurrentPosition": "Use current location"
   },
+  "historyToolbar": {
+    "redo": "Redo",
+    "undo": "Undo"
+  },
   "important": "Important",
   "mediaBrowser": {
     "browse": "Browse media…",

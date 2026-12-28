@@ -37,6 +37,10 @@
     "failed": "Impossibile ottenere la posizione attuale",
     "getCurrentPosition": "Usa la posizione attuale"
   },
+  "historyToolbar": {
+    "redo": "Ripeti",
+    "undo": "Annulla"
+  },
   "important": "Importante",
   "mediaBrowser": {
     "browse": "Sfoglia i media…",

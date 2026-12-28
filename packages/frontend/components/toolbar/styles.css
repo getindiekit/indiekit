@@ -42,4 +42,9 @@
   &:active {
     background: var(--color-offset-variant-darker);
   }
+
+  &[aria-disabled="true"] {
+    background: none;
+    opacity: 0.4;
+  }
 }

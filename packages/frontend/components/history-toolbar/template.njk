@@ -1,0 +1,13 @@
+{% from "../toolbar/macro.njk" import toolbarButton with context %}
+<history-toolbar class="toolbar" for="{{ opts.for }}" hidden>
+  {{ toolbarButton({
+    label: __("historyToolbar.undo"),
+    icon: "undo",
+    attributes: { "data-action": "undo" }
+  }) }}
+  {{ toolbarButton({
+    label: __("historyToolbar.redo"),
+    icon: "redo",
+    attributes: { "data-action": "redo" }
+  }) }}
+</history-toolbar>
