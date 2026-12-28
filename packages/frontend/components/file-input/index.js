@@ -127,6 +127,7 @@ export const FileInputFieldController = class extends HTMLElement {
         openMediaBrowser($mediaBrowserTemplate, {
           endpoint: this.endpoint,
           onSelect: (file) => {
+            this.clearErrorMessage();
             this.$fileInputPath.value = file.url;
           },
         }),
@@ -146,6 +147,7 @@ export const FileInputFieldController = class extends HTMLElement {
       return;
     }
 
+    this.clearErrorMessage();
     this.$uploadProgress.hidden = false;
 
     try {
@@ -161,6 +163,30 @@ export const FileInputFieldController = class extends HTMLElement {
       this.$fileInputPath.readOnly = false;
       this.$uploadProgress.hidden = true;
     }
+  }
+
+  /**
+   * Clear error message
+   */
+  clearErrorMessage() {
+    const $errorMessage = this.querySelector(".error-message");
+
+    if (!$errorMessage) {
+      return;
+    }
+
+    $errorMessage.remove();
+
+    // Remove error state from field, including one set by the server
+    this.#internals.states.delete("error");
+    this.closest(".field")?.classList.remove("field--error");
+
+    // Update `aria-describedby` on input element to remove error message
+    const describedBy = this.$fileInputPath.getAttribute("aria-describedby");
+    this.$fileInputPath.setAttribute(
+      "aria-describedby",
+      (describedBy ?? "").replace($errorMessage.id, "").trim(),
+    );
   }
 
   /**
