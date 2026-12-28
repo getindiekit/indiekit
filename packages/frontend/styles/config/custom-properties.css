@@ -173,7 +173,11 @@ html {
   --space-2xl: clamp(2rem, 1.5rem + 2vw, 4rem); /* 32 → 64 */
 
   /* Layout */
-  --container-padding-inline: var(--space-l);
+  --container-padding-inline: clamp(
+    0.75rem,
+    0.25rem + 2vw,
+    1.5rem
+  ); /* 12 → 24 */
   --container-inline-size: min(100vw, var(--container-max-inline-size));
   --container-max-inline-size: 75rem;
 
