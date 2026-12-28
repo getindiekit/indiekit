@@ -69,11 +69,11 @@ export const actionController = async (request, response, next) => {
 
       case "update": {
         // Check for update operations
-        if (!(body.replace || body.add || body.remove)) {
+        if (!(body.replace || body.add || body.delete)) {
           throw IndiekitError.badRequest(
             response.locals.__(
               "BadRequestError.missingProperty",
-              "replace, add or remove operations",
+              "replace, add or delete operations",
             ),
           );
         }

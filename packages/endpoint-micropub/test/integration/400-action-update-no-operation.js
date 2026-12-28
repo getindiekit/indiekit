@@ -41,7 +41,7 @@ describe("endpoint-micropub POST /micropub", () => {
     assert.equal(result.status, 400);
     assert.equal(
       result.body.error_description,
-      "No replace, add or remove operations included in request",
+      "No replace, add or delete operations included in request",
     );
   });
 
