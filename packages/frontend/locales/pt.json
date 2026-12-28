@@ -42,6 +42,17 @@
     "undo": "Desfazer"
   },
   "important": "Importante",
+  "markdownToolbar": {
+    "bold": "Negrito",
+    "code": "Código",
+    "heading": "Título",
+    "italic": "Itálico",
+    "label": "Formatação",
+    "link": "Link",
+    "orderedList": "Lista numerada",
+    "quote": "Citação",
+    "unorderedList": "Lista com marcadores"
+  },
   "mediaBrowser": {
     "browse": "Procurar mídia…",
     "cancel": "Cancelar",

@@ -22,6 +22,19 @@ declare module "@accessible-components/tag-input" {
   }
 }
 
+declare module "markdown-actions" {
+  type Action = (textarea: HTMLTextAreaElement) => void;
+
+  export const insertLink: Action;
+  export const toggleBold: Action;
+  export const toggleBulletList: Action;
+  export const toggleCode: Action;
+  export const toggleH2: Action;
+  export const toggleItalic: Action;
+  export const toggleNumberedList: Action;
+  export const toggleQuote: Action;
+}
+
 /**
  * Item for the checkboxes component
  * @see {@link ../../packages/frontend/components/checkboxes/template.njk}

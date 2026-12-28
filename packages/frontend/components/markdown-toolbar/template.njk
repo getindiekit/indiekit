@@ -1,0 +1,43 @@
+{% from "../toolbar/macro.njk" import toolbarButton with context %}
+<markdown-toolbar class="toolbar" for="{{ opts.for }}" role="group" aria-label="{{ __("markdownToolbar.label") }}" hidden>
+  {{ toolbarButton({
+    label: __("markdownToolbar.bold"),
+    icon: "bold",
+    attributes: { "data-action": "bold", "data-shortcut": "b" }
+  }) }}
+  {{ toolbarButton({
+    label: __("markdownToolbar.italic"),
+    icon: "italic",
+    attributes: { "data-action": "italic", "data-shortcut": "i" }
+  }) }}
+  {{ toolbarButton({
+    label: __("markdownToolbar.heading"),
+    icon: "heading",
+    attributes: { "data-action": "heading" }
+  }) }}
+  {{ toolbarButton({
+    label: __("markdownToolbar.quote"),
+    icon: "quote",
+    attributes: { "data-action": "quote", "data-shortcut": "Shift+9" }
+  }) }}
+  {{ toolbarButton({
+    label: __("markdownToolbar.orderedList"),
+    icon: "orderedList",
+    attributes: { "data-action": "ordered-list", "data-shortcut": "Shift+7" }
+  }) }}
+  {{ toolbarButton({
+    label: __("markdownToolbar.unorderedList"),
+    icon: "unorderedList",
+    attributes: { "data-action": "unordered-list", "data-shortcut": "Shift+8" }
+  }) }}
+  {{ toolbarButton({
+    label: __("markdownToolbar.code"),
+    icon: "code",
+    attributes: { "data-action": "code", "data-shortcut": "e" }
+  }) }}
+  {{ toolbarButton({
+    label: __("markdownToolbar.link"),
+    icon: "link",
+    attributes: { "data-action": "link", "data-shortcut": "k" }
+  }) }}
+</markdown-toolbar>
