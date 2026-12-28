@@ -108,6 +108,13 @@ export const postData = {
       // Get post type config
       const { name, fields, h } = publication.postTypes[postType];
 
+      // Ensure property order matches field order defined in post type config
+      const orderedProperties = Object.fromEntries(
+        [...new Set([...Object.keys(fields ?? {}), ...Object.keys(properties)])]
+          .filter((key) => Object.hasOwn(properties, key))
+          .map((key) => [key, properties[key]]),
+      );
+
       response.locals = {
         accessToken: access_token,
         action,
@@ -122,7 +129,7 @@ export const postData = {
         postsPath: path.dirname(request.baseUrl + request.path),
         postStatus: properties["post-status"],
         postType,
-        properties,
+        properties: orderedProperties,
         scope,
         showAdvancedOptions: true,
         syndicationTargetItems: getSyndicateToItems(publication),
