@@ -42,6 +42,10 @@
     "undo": "Rückgängig"
   },
   "important": "Wichtig",
+  "markdownPreview": {
+    "error": "Vorschau ist nicht verfügbar. Versuche es später erneut.",
+    "label": "Vorschau"
+  },
   "markdownToolbar": {
     "bold": "Fett",
     "code": "Code",

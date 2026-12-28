@@ -1,0 +1,8 @@
+{% from "../toolbar/macro.njk" import toolbarButton with context %}
+<markdown-preview class="toolbar" for="{{ opts.for }}" endpoint="{{ opts.endpoint }}" i18n-label="{{ __("markdownPreview.label") }}" i18n-error="{{ __("markdownPreview.error") }}" hidden>
+  {{ toolbarButton({
+    label: __("markdownPreview.label"),
+    icon: "preview",
+    attributes: { "aria-pressed": "false" }
+  }) }}
+</markdown-preview>

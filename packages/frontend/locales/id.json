@@ -42,6 +42,10 @@
     "undo": "Urungkan"
   },
   "important": "Penting",
+  "markdownPreview": {
+    "error": "Pratinjau tidak tersedia. Coba lagi nanti.",
+    "label": "Pratinjau"
+  },
   "markdownToolbar": {
     "bold": "Tebal",
     "code": "Kode",

@@ -1,0 +1,21 @@
+/* Same shape as a textarea, with a background to show it can’t be edited */
+.markdown-preview {
+  background-color: var(--color-offset);
+  border: var(--input-border-width) solid var(--color-offset);
+  border-radius: var(--border-radius-control);
+  color: var(--color-on-background);
+  font: var(--font-body);
+  max-block-size: 70vh;
+  overflow-y: auto;
+  padding: var(--space-s);
+
+  /* Space content as `.s-flow` does, not as fields in a fieldset */
+  & > * {
+    --fieldset-flow-space: var(--flow-space);
+  }
+
+  /* Primary colour has too little contrast with offset background */
+  & a {
+    color: inherit;
+  }
+}

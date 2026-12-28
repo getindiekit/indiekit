@@ -42,6 +42,10 @@
     "undo": "Cofnij"
   },
   "important": "Ważne",
+  "markdownPreview": {
+    "error": "Podgląd jest niedostępny. Spróbuj ponownie później.",
+    "label": "Podgląd"
+  },
   "markdownToolbar": {
     "bold": "Pogrubienie",
     "code": "Kod",

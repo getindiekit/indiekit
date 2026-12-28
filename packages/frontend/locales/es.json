@@ -42,6 +42,10 @@
     "undo": "Deshacer"
   },
   "important": "Importante",
+  "markdownPreview": {
+    "error": "La vista previa no está disponible. Inténtalo de nuevo más tarde.",
+    "label": "Vista previa"
+  },
   "markdownToolbar": {
     "bold": "Negrita",
     "code": "Código",

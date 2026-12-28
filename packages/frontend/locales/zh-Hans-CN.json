@@ -42,6 +42,10 @@
     "undo": "撤销"
   },
   "important": "重要",
+  "markdownPreview": {
+    "error": "预览不可用。请稍后再试。",
+    "label": "预览"
+  },
   "markdownToolbar": {
     "bold": "粗体",
     "code": "代码",

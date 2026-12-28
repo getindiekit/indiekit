@@ -42,6 +42,10 @@
     "undo": "Undo"
   },
   "important": "Important",
+  "markdownPreview": {
+    "error": "Preview isn’t available. Try again later.",
+    "label": "Preview"
+  },
   "markdownToolbar": {
     "bold": "Bold",
     "code": "Code",

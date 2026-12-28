@@ -42,6 +42,10 @@
     "undo": "Poništi"
   },
   "important": "Važno",
+  "markdownPreview": {
+    "error": "Pregled nije dostupan. Pokušajte ponovo kasnije.",
+    "label": "Pregled"
+  },
   "markdownToolbar": {
     "bold": "Podebljano",
     "code": "Kod",
