@@ -84,6 +84,12 @@ describe("util/lib/html", () => {
     assert.equal(result, "I ate a cheese sandwich, which was > 10.");
   });
 
+  it("Converts HTML to text, without given elements", () => {
+    const html = "<h1>Title</h1><p>One</p><h2>Section</h2><p>Two</p>";
+
+    assert.equal(htmlToText(html, { skip: ["h1", "h2"] }), "One\n\nTwo");
+  });
+
   it("Omits image captions and their links", () => {
     const html =
       '<p>Lunch</p><figure><img src="lunch.jpg" alt=""><figcaption>Photo by <a href="https://bob.example">Bob</a></figcaption></figure>';

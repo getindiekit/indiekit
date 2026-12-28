@@ -1,7 +1,7 @@
 import path from "node:path";
 
 import { checkScope } from "@indiekit/endpoint-micropub/lib/scope.js";
-import { excerpt } from "@indiekit/util";
+import { excerpt, htmlToText, markdownParser } from "@indiekit/util";
 import { mf2tojf2 } from "@paulrobertlloyd/mf2tojf2";
 
 import { endpoint } from "../endpoint.js";
@@ -21,6 +21,21 @@ const getContentText = (content) => {
   if (typeof content === "object" && !Array.isArray(content)) {
     return typeof content.text === "string" ? content.text : undefined;
   }
+};
+
+/**
+ * Get excerpt of Markdown content, as a paragraph without any formatting
+ * @param {string} content - Markdown content
+ * @param {string} [locale] - Publication locale
+ * @returns {string} HTML
+ */
+const getContentExcerpt = (content, locale) => {
+  const markdown = markdownParser();
+  const text = htmlToText(markdown.render(content), {
+    skip: ["h1", "h2", "h3", "h4", "h5", "h6", "hr"],
+  });
+
+  return `<p>${markdown.utils.escapeHtml(excerpt(text, 30, locale))}</p>`;
 };
 
 /**
@@ -92,9 +107,9 @@ export const postsController = async (request, response, next) => {
         item.icon = item["post-type"];
         item.photo = getPhotoUrl(publication, item);
         item.description = {
-          text:
-            item.summary ||
-            (contentText && excerpt(contentText, 30, publication.locale)),
+          text: item.summary,
+          html:
+            contentText && getContentExcerpt(contentText, publication.locale),
         };
         item.title = getPostName(publication, item);
         item.url = path.join(request.baseUrl, request.path, uid);

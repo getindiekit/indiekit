@@ -74,11 +74,14 @@ export const getLinks = (html) => {
 /**
  * Convert HTML to plain text, without images, captions or link URLs
  * @param {string} html - HTML
+ * @param {object} [options] - Options
+ * @param {string[]} [options.skip] - Selectors for other elements to leave out
  * @returns {string} Text
  */
-export const htmlToText = (html) =>
+export const htmlToText = (html, { skip = [] } = {}) =>
   convert(html, {
     selectors: [
+      ...skip.map((selector) => ({ selector, format: "skip" })),
       { selector: "a", options: { ignoreHref: true } },
       { selector: "img", format: "skip" },
       { selector: "figcaption", format: "skip" },

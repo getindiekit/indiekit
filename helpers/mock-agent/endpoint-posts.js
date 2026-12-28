@@ -26,6 +26,7 @@ export function mockClient() {
           properties: {
             uid: ["123"],
             name: ["Foobar"],
+            content: ["# Foo\n\nUse `<details>` for **more**\n\n## Bar\n\nBaz"],
             "post-type": ["note"],
             published: ["2024-12-21"],
             url: [postOrigin],
