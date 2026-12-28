@@ -51,7 +51,6 @@
   },
   "devDependencies": {
     "@accessible-components/tag-input": "^0.2.0",
-    "easymde": "^2.21.0",
     "esbuild": "^0.28.2",
     "lightningcss": "^1.33.0",
     "markdown-actions": "^1.3.0",
