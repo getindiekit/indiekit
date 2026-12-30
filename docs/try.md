@@ -6,6 +6,7 @@ The quickest way to see Indiekit working is the [Indiekit quickstart](https://gi
 
 - [Docker](https://docs.docker.com/get-docker/) with Docker Compose
 - [Git](https://git-scm.com)
+- [Node.js](https://nodejs.org) 20 or later, for the setup script
 
 ## Two steps
 
@@ -23,18 +24,20 @@ The quickest way to see Indiekit working is the [Indiekit quickstart](https://gi
    docker compose up -d
    ```
 
-`bootstrap` asks for your site’s URL, a password for Indiekit and who you are, then writes them to `.env` and `site.json`. To try it on your own computer, press Enter at the first question to accept `http://quickstart.localhost`.
+`bootstrap` asks for your site’s URL, a password for Indiekit, and whether to start with the demo or an empty site. To try it on your own computer, press Enter at the first question to accept `http://quickstart.localhost`.
 
-## Until the first image is public
+The first time takes a few minutes. If Docker cannot download Indiekit’s image, it says so and builds the same release instead.
 
-The quickstart runs the official image, `ghcr.io/getindiekit/indiekit:beta`, which is published with each release. Until the first one is public, build the image from a copy of Indiekit, then run both steps with the quickstart’s local override:
+## Start with the demo
+
+The demo has posts of every type, with photos, replies and sample data for the optional plugins. You can [see it online](https://quickstart.rmendes.net) first. When you have seen enough, make it your own site:
 
 ```sh
-git clone https://github.com/getindiekit/indiekit
-docker build -f indiekit/docker/Dockerfile -t indiekit:local indiekit
-COMPOSE_FILE=compose.yml:compose.local.yml ./bootstrap
-COMPOSE_FILE=compose.yml:compose.local.yml docker compose up -d
+./bootstrap --clean
+docker compose up -d
 ```
+
+This removes the samples and asks who you are. Your password and the posts you wrote stay.
 
 ## First steps
 
@@ -54,4 +57,4 @@ To configure Indiekit yourself, start from the [example configuration](https://g
 
 ## Find out more
 
-The [quickstart’s README](https://github.com/getindiekit/indiekit-quickstart#readme) explains how to update it, where your content lives, and how to try it with sample content.
+The [quickstart’s README](https://github.com/getindiekit/indiekit-quickstart#readme) explains how to update it, where your content lives, and how to add optional plugins.
