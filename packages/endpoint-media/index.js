@@ -1,3 +1,4 @@
+import { IndiekitError } from "@indiekit/error";
 import deepmerge from "deepmerge";
 import express from "express";
 
@@ -28,6 +29,25 @@ export default class MediaEndpoint {
     router.post("/", actionController(this.options.imageProcessing));
 
     return router;
+  }
+
+  get routesPublic() {
+    const publicRouter = express.Router();
+
+    // Presets give uploaded files URLs under the publication, so when Indiekit
+    // serves that same host a request for a file arrives here. It matches
+    // neither of this endpoint’s routes, and would otherwise reach the
+    // authenticated router and be answered with a redirect to the login page:
+    // the page that embeds the file gets HTML where it asked for an image
+    publicRouter.use((request, response, next) => {
+      if (request.path === "/") {
+        return next();
+      }
+
+      throw IndiekitError.notFound(response.locals.__("NotFoundError.page"));
+    });
+
+    return publicRouter;
   }
 
   /**
