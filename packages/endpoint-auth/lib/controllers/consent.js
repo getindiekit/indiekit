@@ -19,28 +19,25 @@ export const consentController = {
       );
     }
 
-    try {
-      const { client, me, redirect_uri, scope, usePkce } =
-        getRequestUriData(request);
-      const authType = scope === undefined ? "authenticate" : "authorize";
+    const { client, me, redirect_uri, scope, usePkce } = getRequestUriData(
+      request,
+      response,
+    );
+    const authType = scope === undefined ? "authenticate" : "authorize";
 
-      if (hasPasswordHash()) {
-        return response.render("consent", {
-          title: response.locals.__(`auth.consent.${authType}.title`),
-          authType,
-          client,
-          me,
-          redirect_uri,
-          scopeItems: getScopeItems(scope, response),
-          usePkce,
-        });
-      }
-      return response.redirect(request.baseUrl + "/new-password?setup=true");
-    } catch {
-      throw IndiekitError.badRequest(
-        response.locals.__("BadRequestError.invalidValue", "request_uri"),
-      );
+    if (hasPasswordHash()) {
+      return response.render("consent", {
+        title: response.locals.__(`auth.consent.${authType}.title`),
+        authType,
+        client,
+        me,
+        redirect_uri,
+        scopeItems: getScopeItems(scope, response),
+        usePkce,
+      });
     }
+
+    return response.redirect(request.baseUrl + "/new-password?setup=true");
   },
 
   /**
@@ -63,7 +60,7 @@ export const consentController = {
       redirect_uri,
       state,
       usePkce,
-    } = getRequestUriData(request);
+    } = getRequestUriData(request, response);
     const authType = scope === undefined ? "authenticate" : "authorize";
 
     const errors = validationResult(request);

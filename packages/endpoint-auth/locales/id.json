@@ -23,6 +23,9 @@
       "password": {
         "invalid": "Masukkan kata sandi yang valid",
         "missing": "Masukkan kata sandi"
+      },
+      "request": {
+        "expired": "Permintaan ini telah kedaluwarsa. Kembali ke aplikasi dan coba lagi."
       }
     },
     "guidance": {

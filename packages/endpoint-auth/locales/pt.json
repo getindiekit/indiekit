@@ -23,6 +23,9 @@
       "password": {
         "invalid": "Digite uma senha válida",
         "missing": "Digite uma senha"
+      },
+      "request": {
+        "expired": "Esta solicitação expirou. Volte ao aplicativo e tente novamente."
       }
     },
     "guidance": {

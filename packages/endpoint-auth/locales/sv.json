@@ -23,6 +23,9 @@
       "password": {
         "invalid": "Ange ett giltigt lösenord",
         "missing": "Ange lösenord"
+      },
+      "request": {
+        "expired": "Denna begäran har upphört att gälla. Gå tillbaka till applikationen och försök igen."
       }
     },
     "guidance": {

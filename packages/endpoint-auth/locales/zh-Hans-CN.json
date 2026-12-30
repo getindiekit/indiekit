@@ -23,6 +23,9 @@
       "password": {
         "invalid": "输入有效密码",
         "missing": "输入密码"
+      },
+      "request": {
+        "expired": "此请求已过期。请返回应用程序重试。"
       }
     },
     "guidance": {

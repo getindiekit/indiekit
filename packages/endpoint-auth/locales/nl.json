@@ -23,6 +23,9 @@
       "password": {
         "invalid": "Voer een geldig wachtwoord in",
         "missing": "Wachtwoord invoeren"
+      },
+      "request": {
+        "expired": "Dit verzoek is verlopen. Ga terug naar de applicatie en probeer het opnieuw."
       }
     },
     "guidance": {

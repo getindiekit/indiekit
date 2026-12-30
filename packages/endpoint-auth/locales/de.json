@@ -23,6 +23,9 @@
       "password": {
         "invalid": "Gültiges Passwort eingeben",
         "missing": "Passwort eingeben"
+      },
+      "request": {
+        "expired": "Diese Anfrage ist abgelaufen. Kehre zur Anwendung zurück und versuche es erneut."
       }
     },
     "guidance": {

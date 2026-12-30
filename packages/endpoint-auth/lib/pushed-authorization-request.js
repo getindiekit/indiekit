@@ -7,6 +7,8 @@
  * @see {@link https://www.jvt.me/posts/2020/12/09/personal-indieauth-server/#pushed-authorization-requests-par}
  */
 
+import { IndiekitError } from "@indiekit/error";
+
 /**
  * An authorization request together with what the consent page needs to show
  * about it, which belongs to the request rather than to locals shared by all
@@ -35,17 +37,27 @@ export const createRequestUri = (request, data = {}) => {
 
 /**
  * Get data from PAR URI
+ *
+ * Requests are kept in memory, so are lost when the server restarts.
  * @param {Request} request - Request
+ * @param {Response} response - Response
  * @returns {SavedAuthorizationRequest} Saved authorization request
  */
-export const getRequestUriData = (request) => {
+export const getRequestUriData = (request, response) => {
   const { request_uri } = request.query;
   const reference = String(request_uri).split(":", 6)[5];
 
-  return request.app.locals[reference];
+  const data = request.app.locals[reference];
+  if (!data) {
+    throw IndiekitError.badRequest(
+      response.locals.__("auth.error.request.expired"),
+    );
+  }
+
+  return data;
 };
 
 /**
- * @import { Request } from "express"
+ * @import { Request, Response } from "express"
  * @import { ClientInformation } from "./client.js"
  */
