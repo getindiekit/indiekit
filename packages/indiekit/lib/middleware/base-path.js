@@ -49,7 +49,7 @@ export const prefixHtmlUrls = (html, basePath) => {
  * @type {RequestHandler}
  */
 export const basePath = (request, response, next) => {
-  const basePath = request.app.locals.application?.basePath;
+  const basePath = response.locals.application?.basePath;
 
   if (!basePath) {
     return next();

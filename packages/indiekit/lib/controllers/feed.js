@@ -5,7 +5,7 @@
  * @returns {Promise<Response>} Sent response
  */
 export const jf2 = async (request, response) => {
-  const { application } = request.app.locals;
+  const { application } = response.locals;
   const feedUrl = new URL(request.originalUrl, application.url).href;
 
   /**

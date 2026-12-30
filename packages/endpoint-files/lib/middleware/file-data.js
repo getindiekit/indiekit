@@ -34,7 +34,7 @@ export const fileData = {
    */
   async read(request, response, next) {
     try {
-      const { application } = request.app.locals;
+      const { application } = response.locals;
       const { uid } = request.params;
       const access_token = request.session?.access_token;
       const scope = request.session?.scope;

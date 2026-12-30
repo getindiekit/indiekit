@@ -4,7 +4,7 @@ import { supportedScopes } from "../scope.js";
  * @type {RequestHandler}
  */
 export const metadataController = (request, response) => {
-  const { application } = request.app.locals;
+  const { application } = response.locals;
 
   const metadata = {
     issuer: application.url,

@@ -21,7 +21,7 @@ import { getMediaProperties } from "../utils.js";
  * @returns {Promise<void>}
  */
 export const queryController = async (request, response, next) => {
-  const { application } = request.app.locals;
+  const { application } = response.locals;
   const mediaCollection = application.collections.get("media");
 
   try {

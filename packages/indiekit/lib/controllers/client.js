@@ -9,7 +9,7 @@ export const get = async (request, response) => {
     basePath = "",
     name: client_name,
     url: client_uri,
-  } = request.app.locals.application;
+  } = response.locals.application;
   const { href: client_id } = new URL(`${basePath}/id`, client_uri);
   const { href: logo_uri } = new URL(
     `${basePath}/assets/app-icon-512-any.png`,

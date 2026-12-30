@@ -47,7 +47,8 @@ const getContentExcerpt = (content, locale) => {
  */
 export const postsController = async (request, response, next) => {
   try {
-    const { application, publication } = request.app.locals;
+    const { application } = response.locals;
+    const { publication } = request.app.locals;
     const access_token = request.session?.access_token;
     const scope = request.session?.scope;
     const { after, before, success } = request.query;

@@ -26,7 +26,8 @@ import {
  * @param {Response} response - Express response
  */
 export async function list(request, response) {
-  const { application, publication } = request.app.locals;
+  const { application } = response.locals;
+  const { publication } = request.app.locals;
 
   await ensureNotificationsChannel(application, publication.me);
   const channels = await getChannels(application, publication.me);
@@ -42,7 +43,8 @@ export async function list(request, response) {
  * @returns {Promise<void>}
  */
 export async function action(request, response) {
-  const { application, publication } = request.app.locals;
+  const { application } = response.locals;
+  const { publication } = request.app.locals;
   const { __ } = response.locals;
   const userId = publication.me;
   const { channel: uid, method, name } = request.body;

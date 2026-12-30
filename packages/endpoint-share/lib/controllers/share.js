@@ -50,7 +50,8 @@ export const shareController = {
    * @returns {Promise<void>}
    */
   async post(request, response) {
-    const { application, publication } = request.app.locals;
+    const { application } = response.locals;
+    const { publication } = request.app.locals;
     const properties = request.body || {};
     properties["bookmark-of"] = properties.url || properties["bookmark-of"];
     const syndicationTargetItems = getSyndicateToItems(publication);

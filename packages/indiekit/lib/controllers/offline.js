@@ -17,7 +17,7 @@ export const offline = (request, response) => {
  * @returns {Promise<Response>} Sent response
  */
 export const serviceworker = async (request, response) => {
-  const { application } = request.app.locals;
+  const { application } = response.locals;
   const serviceworker = await getServiceWorker(application);
 
   return response.type("text/javascript").send(serviceworker).end();

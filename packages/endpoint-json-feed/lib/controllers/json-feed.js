@@ -7,7 +7,8 @@ import { jsonFeed } from "../json-feed.js";
  * @returns {Promise<void>}
  */
 export const jsonFeedController = async (request, response) => {
-  const { application, publication } = request.app.locals;
+  const { application } = response.locals;
+  const { publication } = request.app.locals;
   const feedUrl = new URL(request.originalUrl, application.url).href;
 
   const postsCollection = application?.collections?.get("posts");

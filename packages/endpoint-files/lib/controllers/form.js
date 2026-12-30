@@ -34,7 +34,7 @@ export const formController = {
    * @returns {Promise<void>}
    */
   async post(request, response) {
-    const { mediaEndpoint } = request.app.locals.application;
+    const { mediaEndpoint } = response.locals.application;
     const { accessToken } = response.locals;
 
     const errors = validationResult(request);

@@ -9,7 +9,7 @@ import { appIcon, shortcutIcon, scripts, styles } from "@indiekit/frontend";
  */
 export const getAppIcon = async (request, response, next) => {
   const { purpose, size } = request.params;
-  const { themeColor } = request.app.locals.application;
+  const { themeColor } = response.locals.application;
 
   try {
     const png = await appIcon(Number(size), themeColor, String(purpose));

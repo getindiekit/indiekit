@@ -48,17 +48,16 @@ describe("indiekit/lib/indieauth", () => {
 
   it("Checks if user is authenticated", async () => {
     const request = mockRequest({
-      app: {
-        locals: {
-          application: {
-            introspectionEndpoint: "https://token-endpoint.example/introspect",
-          },
-        },
-      },
       headers: { authorization: `Bearer JWT` },
       session: {},
     });
-    const response = mockResponse();
+    const response = mockResponse({
+      locals: {
+        application: {
+          introspectionEndpoint: "https://token-endpoint.example/introspect",
+        },
+      },
+    });
     const next = mock.fn();
     await indieauth.authenticate()(request, response, next);
 
@@ -72,16 +71,15 @@ describe("indiekit/lib/indieauth", () => {
     process.env.NODE_ENV = "development";
     const indieauth = new IndieAuth({ devMode: true, me });
     const request = mockRequest({
-      app: {
-        locals: {
-          application: {
-            introspectionEndpoint: "https://token-endpoint.example/introspect",
-          },
-        },
-      },
       session: {},
     });
-    const response = mockResponse();
+    const response = mockResponse({
+      locals: {
+        application: {
+          introspectionEndpoint: "https://token-endpoint.example/introspect",
+        },
+      },
+    });
     const next = mock.fn();
     await indieauth.authenticate()(request, response, next);
 
@@ -93,19 +91,17 @@ describe("indiekit/lib/indieauth", () => {
 
   it("Throws error authenticating invalid token", async () => {
     const request = mockRequest({
-      app: {
-        locals: {
-          application: {
-            introspectionEndpoint: "https://token-endpoint.example/introspect",
-          },
-        },
-      },
       headers: { authorization: "Bearer invalid" },
       method: "POST",
       session: {},
     });
     const response = mockResponse({
-      locals: { __() {} },
+      locals: {
+        __() {},
+        application: {
+          introspectionEndpoint: "https://token-endpoint.example/introspect",
+        },
+      },
     });
     const next = mock.fn();
     await indieauth.authenticate()(request, response, next);
@@ -118,19 +114,17 @@ describe("indiekit/lib/indieauth", () => {
 
   it("Throws error authenticating token with URL mismatch", async () => {
     const request = mockRequest({
-      app: {
-        locals: {
-          application: {
-            introspectionEndpoint: "https://token-endpoint.example/introspect",
-          },
-        },
-      },
       headers: { authorization: "Bearer another" },
       method: "POST",
       session: {},
     });
     const response = mockResponse({
-      locals: { __() {} },
+      locals: {
+        __() {},
+        application: {
+          introspectionEndpoint: "https://token-endpoint.example/introspect",
+        },
+      },
     });
     const next = mock.fn();
     await indieauth.authenticate()(request, response, next);
@@ -147,7 +141,13 @@ describe("indiekit/lib/indieauth", () => {
       method: "post",
       session: {},
     });
-    const response = mockResponse();
+    const response = mockResponse({
+      locals: {
+        application: {
+          introspectionEndpoint: "https://token-endpoint.example/introspect",
+        },
+      },
+    });
     const next = mock.fn();
     await indieauth.authenticate()(request, response, next);
     const result = next.mock.calls[0].arguments[0];
