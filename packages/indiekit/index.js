@@ -327,6 +327,21 @@ export const Indiekit = class {
     await getInstalledPlugins(this);
   }
 
+  /**
+   * Complete the application configuration
+   *
+   * Sets the values that do not depend on a request, before the first one is
+   * served, so plug-ins that work in the background can read them too. The
+   * `locals` middleware adds the values that do.
+   */
+  updateApplicationConfig() {
+    const { application } = this.config;
+
+    application.basePath = this.basePath;
+    application.collections = this.collections;
+    application.package = this.package;
+  }
+
   async updatePublicationConfig() {
     if (!this.publication.me) {
       throw new Error(
@@ -371,6 +386,7 @@ export const Indiekit = class {
 
     await this.createIndexes();
 
+    this.updateApplicationConfig();
     await this.updatePublicationConfig();
 
     const app = expressConfig(this);
