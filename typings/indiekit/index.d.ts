@@ -89,7 +89,10 @@ declare global {
     _syndicationEndpointPath?: string;
   }
 
-  /** Values `lib/middleware/locals.js` adds to the application for each request */
+  /**
+   * Values Indiekit adds to the application: `updateApplicationConfig()` those
+   * that do not depend on a request, `lib/middleware/locals.js` the rest
+   */
   interface IndiekitApplicationLocals {
     /** Path application served from, taken from pathname of configured `url` */
     basePath: string;

@@ -62,6 +62,19 @@ describe("indiekit server", async () => {
     assert.equal(typeof address === "object" && address?.port, 1234);
   });
 
+  it("Completes application configuration before serving a request", async () => {
+    mock.method(console, "info", () => {});
+    publication.me = "https://website.example";
+    const result = await indiekit.server({ port: 0 });
+    result.close();
+
+    // Plug-ins that work in the background read these before any request
+    const completed = /** @type {IndiekitApplication} */ (application);
+    assert.equal(completed.collections, indiekit.collections);
+    assert.equal(completed.package, indiekit.package);
+    assert.equal(completed.basePath, "");
+  });
+
   it("Returns a server bound to a port given by the operating system", async () => {
     mock.method(console, "info", () => {});
     publication.me = "https://website.example";

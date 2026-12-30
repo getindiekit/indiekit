@@ -4,7 +4,7 @@ import { sha1 } from "@indiekit/util";
 import { getEndpointUrls } from "../endpoints.js";
 import { getNavigation } from "../navigation.js";
 import { getShortcuts } from "../shortcuts.js";
-import { getBasePath, getUrl, withBasePath } from "../utils.js";
+import { getUrl, withBasePath } from "../utils.js";
 
 const jsHash = sha1(await scripts());
 const cssHash = sha1(await styles());
@@ -25,10 +25,9 @@ export const locals = (Indiekit) =>
       // Application
       const { application } = Indiekit.config;
 
-      application.basePath = getBasePath(Indiekit.applicationUrl);
-      application.collections = Indiekit.collections;
+      // `updateApplicationConfig()` set the values that do not depend on a
+      // request; these do
       application.localeUsed = response.locals.getLocale();
-      application.package = Indiekit.package;
       application.shortcuts = getShortcuts(
         Indiekit,
         response,
