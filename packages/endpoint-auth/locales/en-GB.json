@@ -23,6 +23,9 @@
       "password": {
         "invalid": "Enter a valid password",
         "missing": "Enter a password"
+      },
+      "request": {
+        "expired": "This request has expired. Return to the application and try again."
       }
     },
     "guidance": {

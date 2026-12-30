@@ -1,7 +1,7 @@
 import { strict as assert } from "node:assert";
 import { describe, it } from "node:test";
 
-import { mockRequest } from "mock-req-res";
+import { mockRequest, mockResponse } from "mock-req-res";
 
 import {
   createRequestUri,
@@ -30,7 +30,7 @@ describe("endpoint-auth/lib/pushed-authorization-request", () => {
         request_uri: "urn:ietf:params:oauth:request_uri:qGaan5uh5l9yp2AM",
       },
     });
-    const result = getRequestUriData(request);
+    const result = getRequestUriData(request, mockResponse());
 
     assert.equal(result.state, "12345");
   });

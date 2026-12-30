@@ -23,6 +23,9 @@
       "password": {
         "invalid": "Inserisci una password valida",
         "missing": "Inserisci una password"
+      },
+      "request": {
+        "expired": "Questa richiesta è scaduta. Torna all’applicazione e riprova."
       }
     },
     "guidance": {

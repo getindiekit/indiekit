@@ -23,6 +23,9 @@
       "password": {
         "invalid": "Unesite važeću lozinku",
         "missing": "Unesite lozinku"
+      },
+      "request": {
+        "expired": "Ovaj zahtev je istekao. Vratite se u aplikaciju i pokušajte ponovo."
       }
     },
     "guidance": {

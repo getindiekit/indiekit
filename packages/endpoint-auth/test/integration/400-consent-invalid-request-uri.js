@@ -8,18 +8,13 @@ const server = await testServer();
 const request = supertest.agent(server);
 
 describe("endpoint-auth GET /auth/consent", () => {
-  it("Returns 400 with no `request_uri`", async () => {
+  it("Returns 400 if server no longer has the request", async () => {
     const result = await request
       .get("/auth/consent")
       .query({ request_uri: "urn:ietf:params:oauth:request_uri:foobar" });
 
     assert.equal(result.status, 400);
-    assert.equal(
-      result.text.includes(
-        "Invalid value provided for: <code>request_uri</code>",
-      ),
-      true,
-    );
+    assert.equal(result.text.includes("This request has expired"), true);
   });
 
   after(() => server.close());

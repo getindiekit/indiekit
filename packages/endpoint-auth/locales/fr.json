@@ -23,6 +23,9 @@
       "password": {
         "invalid": "Saisir un mot de passe valide",
         "missing": "Saisir le mot de passe"
+      },
+      "request": {
+        "expired": "Cette demande a expiré. Retournez à l’application et réessayez."
       }
     },
     "guidance": {
