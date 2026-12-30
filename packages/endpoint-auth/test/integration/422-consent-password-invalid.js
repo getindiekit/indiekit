@@ -43,6 +43,10 @@ describe("endpoint-auth POST /auth/token", () => {
     assert.equal($title.textContent, "Error: Sign in - Test configuration");
     assert.ok($passwordError, "#password-error  element not found");
     assert.equal($passwordError.textContent, "Enter a valid password");
+    assert.equal(
+      document.querySelector("#password")?.hasAttribute("value"),
+      false,
+    );
   });
 
   after(() => server.close());
