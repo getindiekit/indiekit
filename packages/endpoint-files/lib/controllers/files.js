@@ -12,7 +12,7 @@ import { getFileName } from "../utils.js";
  */
 export const filesController = async (request, response, next) => {
   try {
-    const { application } = request.app.locals;
+    const { application } = response.locals;
     const access_token = request.session?.access_token;
     const scope = request.session?.scope;
     const { after, before, success } = request.query;

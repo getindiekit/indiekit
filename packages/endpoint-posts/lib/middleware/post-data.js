@@ -86,7 +86,8 @@ export const postData = {
    */
   async read(request, response, next) {
     try {
-      const { application, publication } = request.app.locals;
+      const { application } = response.locals;
+      const { publication } = request.app.locals;
       const { action = "create", uid } = request.params;
       const access_token = request.session?.access_token;
       const scope = request.session?.scope;

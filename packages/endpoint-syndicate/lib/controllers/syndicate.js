@@ -79,7 +79,8 @@ export const syndicateController = {
    */
   async post(request, response, next) {
     try {
-      const { application, publication } = request.app.locals;
+      const { application } = response.locals;
+      const { publication } = request.app.locals;
       const bearerToken = await findBearerToken(request);
       const sourceUrl = normaliseUrl(
         request.query.source_url || request.body?.syndication?.source_url,

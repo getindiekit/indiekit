@@ -84,12 +84,8 @@ export const Indiekit = class {
     this.config = config;
     this.package = package_;
 
-    // Captured before any request is served: `locals` middleware assigns to
-    // `config.application.url`, so the configured value has to be read here to
-    // stay distinguishable from one derived from a request.
-    this.applicationUrl = config.application?.url;
     // Path Indiekit is served from, if not the root of a domain
-    this.basePath = getBasePath(this.applicationUrl);
+    this.basePath = getBasePath(config.application?.url);
     this.collectionIndexes = new Map();
     this.collections = new Collections(
       () => this.database,

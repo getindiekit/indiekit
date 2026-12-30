@@ -47,7 +47,7 @@ export const formController = {
    * @returns {Promise<void>}
    */
   async post(request, response) {
-    const { micropubEndpoint, timeZone } = request.app.locals.application;
+    const { micropubEndpoint, timeZone } = response.locals.application;
     const { accessToken, action, geo, name, properties, showAdvancedOptions } =
       response.locals;
 

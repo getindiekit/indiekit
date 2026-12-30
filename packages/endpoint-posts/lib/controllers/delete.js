@@ -30,7 +30,7 @@ export const deleteController = {
    * @returns {Promise<void>}
    */
   async post(request, response) {
-    const { micropubEndpoint } = request.app.locals.application;
+    const { micropubEndpoint } = response.locals.application;
     const { accessToken, action, postName, properties } = response.locals;
 
     try {

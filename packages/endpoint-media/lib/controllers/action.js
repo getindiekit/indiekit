@@ -16,7 +16,8 @@ export const actionController = (imageProcessing) =>
     const { app, body, files, query, session } = request;
     const action = query.action || body?.action || "media";
     const url = normaliseUrl(query.url || body?.url);
-    const { application, publication } = app.locals;
+    const { application } = response.locals;
+    const { publication } = app.locals;
 
     try {
       // Check provided scope

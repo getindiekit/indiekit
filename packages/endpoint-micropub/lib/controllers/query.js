@@ -27,7 +27,8 @@ import { getMf2Properties, jf2ToMf2 } from "../mf2.js";
  * @returns {Promise<void>}
  */
 export const queryController = async (request, response, next) => {
-  const { application, publication } = request.app.locals;
+  const { application } = response.locals;
+  const { publication } = request.app.locals;
   const postsCollection = application?.collections?.get("posts");
 
   try {

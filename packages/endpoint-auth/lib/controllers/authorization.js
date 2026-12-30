@@ -27,7 +27,7 @@ export const authorizationController = (options = {}) => ({
    */
   async get(request, response, next) {
     try {
-      const { application } = request.app.locals;
+      const { application } = response.locals;
 
       // If no parameters provided, show service documentation
       if (Object.entries(request.query).length === 0) {

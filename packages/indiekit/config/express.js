@@ -12,7 +12,6 @@ import { internationalisation } from "../lib/middleware/internationalisation.js"
 import { locals } from "../lib/middleware/locals.js";
 import { logging } from "../lib/middleware/logging.js";
 import { routes } from "../lib/routes.js";
-import { getBasePath } from "../lib/utils.js";
 import { views } from "../lib/views.js";
 
 const debug = makeDebug(`indiekit:express`);
@@ -75,7 +74,7 @@ export const expressConfig = (Indiekit) => {
   app.set("view engine", "njk");
 
   // Routes, mounted at the path of the application URL, if it has one
-  app.use(getBasePath(Indiekit.applicationUrl) || "/", routes(Indiekit));
+  app.use(Indiekit.basePath || "/", routes(Indiekit));
 
   // Handle errors
   debug(`Add error handling middlewares`);

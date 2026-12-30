@@ -22,35 +22,32 @@ export const locals = (Indiekit) =>
         request.app.locals.error = Indiekit.databaseError;
       }
 
-      // Application
-      const { application } = Indiekit.config;
+      // Configuration, with the values that depend on this request. On the
+      // response, not in app locals or configuration: those are shared by every
+      // request, so they would hold whichever request set them last.
+      // `updateApplicationConfig()` set the values that do not depend on one
+      const { application: config } = Indiekit.config;
 
-      // `updateApplicationConfig()` set the values that do not depend on a
-      // request; these do
-      application.localeUsed = response.locals.getLocale();
-      application.shortcuts = getShortcuts(
-        Indiekit,
-        response,
-        application.basePath,
-      );
-      application.url = Indiekit.applicationUrl || getUrl(request);
+      const application = {
+        ...config,
+        localeUsed: response.locals.getLocale(),
+        shortcuts: getShortcuts(Indiekit, response, config.basePath),
+        url: config.url || getUrl(request),
+      };
 
       if (request.accepts("html")) {
         application.cssPath = withBasePath(
           `/assets/app-${cssHash}.css`,
-          application.basePath,
+          config.basePath,
         );
         application.jsPath = withBasePath(
           `/assets/app-${jsHash}.js`,
-          application.basePath,
+          config.basePath,
         );
-
-        // Only update if serving HTML to prevent wrong session link being shown
         application.navigation = getNavigation(Indiekit, request, response);
       }
 
-      // Configuration, with values plug-ins and this request have added
-      request.app.locals.application = /** @type {IndiekitApplication} */ ({
+      response.locals.application = /** @type {IndiekitApplication} */ ({
         ...application,
         ...getEndpointUrls(application, request),
       });

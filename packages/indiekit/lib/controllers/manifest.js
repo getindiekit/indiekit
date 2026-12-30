@@ -7,7 +7,7 @@ import { getBackgroundColor, getThemeColor } from "@indiekit/frontend";
  * @returns {Promise<Response>} Sent response
  */
 export const get = async (request, response) => {
-  const { application } = request.app.locals;
+  const { application } = response.locals;
   const basePath = application.basePath || "";
 
   response.set("Cache-Control", "public, max-age=604800"); // 7 days

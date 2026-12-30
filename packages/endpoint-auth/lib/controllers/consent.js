@@ -51,7 +51,8 @@ export const consentController = {
    * @see {@link https://indieauth.spec.indieweb.org/#authorization-response}
    */
   async post(request, response) {
-    const { application, publication } = request.app.locals;
+    const { application } = response.locals;
+    const { publication } = request.app.locals;
 
     let scope = request.body?.scope;
     const {

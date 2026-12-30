@@ -8,7 +8,7 @@ export const passwordController = {
    * @type {RequestHandler}
    */
   get(request, response) {
-    const { name } = request.app.locals.application;
+    const { name } = response.locals.application;
 
     return response.render("new-password", {
       title: response.locals.__("auth.newPassword.title"),

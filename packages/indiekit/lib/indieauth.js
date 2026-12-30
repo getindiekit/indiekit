@@ -97,7 +97,7 @@ export const IndieAuth = class {
   login() {
     return async (request, response) => {
       try {
-        const { application } = request.app.locals;
+        const { application } = response.locals;
         const applicationUrl = getCanonicalUrl(application.url);
         const basePath = application.basePath || "";
         const { href: clientId } = new URL(`${basePath}/id`, applicationUrl);
@@ -136,7 +136,7 @@ export const IndieAuth = class {
   authorize() {
     return async (request, response) => {
       try {
-        const { application } = request.app.locals;
+        const { application } = response.locals;
         const { code, redirect, state } = request.query;
 
         // Check redirect is to a local path
@@ -234,7 +234,7 @@ export const IndieAuth = class {
 
       // Introspect token sent in request
       try {
-        const { application } = request.app.locals;
+        const { application } = response.locals;
         const bearerToken = findBearerToken(request);
         const tokenValues = await introspectToken(
           application.introspectionEndpoint,

@@ -33,7 +33,8 @@ import {
  * @param {Response} response - Express response
  */
 export async function get(request, response) {
-  const { application, publication } = request.app.locals;
+  const { application } = response.locals;
+  const { publication } = request.app.locals;
   const { __ } = response.locals;
   const userId = publication.me;
   const { channel, before, after, limit } =
@@ -65,7 +66,8 @@ export async function get(request, response) {
  * @returns {Promise<void>}
  */
 export async function action(request, response) {
-  const { application, publication } = request.app.locals;
+  const { application } = response.locals;
+  const { publication } = request.app.locals;
   const { __ } = response.locals;
   const userId = publication.me;
   const { method, channel } = request.body;

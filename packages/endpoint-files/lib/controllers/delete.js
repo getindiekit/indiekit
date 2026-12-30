@@ -30,7 +30,7 @@ export const deleteController = {
    * @returns {Promise<void>}
    */
   async post(request, response) {
-    const { mediaEndpoint } = request.app.locals.application;
+    const { mediaEndpoint } = response.locals.application;
     const { accessToken, fileName, properties } = response.locals;
 
     const mediaUrl = new URL(mediaEndpoint);
