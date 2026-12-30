@@ -27,7 +27,7 @@ Add `@indiekit/adapter-sqlite` to your list of plug-ins, specifying options as r
 | :----- | :------- | :----------------------------------------------------------------------------------------- |
 | `file` | `string` | Path to the database file, or `:memory:`. _Optional_, defaults to the `SQLITE_FILE` value. |
 
-The path can also come from the `SQLITE_FILE` environment variable, given either as a plain path or as a `file:` address. A relative path, such as `./indiekit.db` or `file:./indiekit.db`, is taken from the folder Indiekit runs in.
+The path can also come from the `SQLITE_FILE` environment variable, given either as a plain path or as a `file:` address. A relative path, such as `./indiekit.db` or `file:./indiekit.db`, is taken from the folder Indiekit runs in. A `file:` address is a path only: one with a query, such as `?mode=ro`, is refused.
 
 Set `file` to `false` to run with no database.
 

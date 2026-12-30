@@ -49,6 +49,15 @@ export default class SqliteAdapter {
     }
 
     const address = file.slice("file:".length);
+    // Taken as a path, a query such as `?mode=ro` would name the file rather
+    // than set how it is opened
+    const query = /[?#].*$/.exec(address)?.[0];
+    if (query) {
+      throw new Error(
+        `This adapter cannot honour \`${query}\` in a \`file:\` address. Give the path alone.`,
+      );
+    }
+
     return address.startsWith("/")
       ? fileURLToPath(new URL(file))
       : path.resolve(address);

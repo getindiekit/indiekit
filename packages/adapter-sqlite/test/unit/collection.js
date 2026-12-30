@@ -493,6 +493,52 @@ describe("adapter-sqlite/lib/collection", () => {
     );
   });
 
+  it("Refuses update and index options it cannot honour", async () => {
+    // As for find: ignoring an option would write to the wrong documents, or
+    // build a different index, without a word
+    const refused = database.collection("refused-writes");
+    await refused.insertMany([{ n: 1 }, { n: 2 }]);
+
+    await assert.rejects(
+      // @ts-expect-error: Not a Collection API replaceOne option
+      () => refused.replaceOne({ n: 1 }, { n: 1 }, { hint: "n" }),
+      /`replaceOne` option `hint`/,
+    );
+    await assert.rejects(
+      () =>
+        // @ts-expect-error: updateOne takes no options
+        refused.updateOne({ n: 1 }, { $set: { n: 3 } }, { arrayFilters: [] }),
+      /`updateOne` option `arrayFilters`/,
+    );
+    await assert.rejects(
+      // @ts-expect-error: updateMany takes no options
+      () => refused.updateMany({}, { $set: { n: 3 } }, { arrayFilters: [] }),
+      /`updateMany` option `arrayFilters`/,
+    );
+    await assert.rejects(
+      () =>
+        refused.findOneAndUpdate(
+          {},
+          { $set: { n: 3 } },
+          // @ts-expect-error: Not a Collection API findOneAndUpdate option
+          { sort: { n: -1 } },
+        ),
+      /`findOneAndUpdate` option `sort`/,
+    );
+    await assert.rejects(
+      // @ts-expect-error: Not a Collection API index option
+      () => refused.createIndex({ n: 1 }, { name: "custom" }),
+      /index option `name`/,
+    );
+
+    // Nothing was written by a refused call
+    const stored = await refused.find({}).sort({ n: 1 }).toArray();
+    assert.deepEqual(
+      stored.map(({ n }) => n),
+      [1, 2],
+    );
+  });
+
   it("Ignores a non-positive or non-finite limit", async () => {
     for (const limit of [0, -1, NaN]) {
       const found = await posts.find({}).limit(limit).toArray();

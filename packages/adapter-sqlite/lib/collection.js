@@ -168,6 +168,7 @@ export const createSqliteCollection = (database, name) => {
     },
 
     async replaceOne(filter, replacement, options = {}) {
+      refuseOptions("replaceOne", options, ["upsert"]);
       assertStorable(replacement);
       const { where, parameters } = compile(filter);
 
@@ -192,14 +193,15 @@ export const createSqliteCollection = (database, name) => {
 
     async updateOne(filter, update, options = {}) {
       return {
-        modifiedCount: updateDocuments(filter, update, options, 1).length,
+        modifiedCount: updateDocuments("updateOne", filter, update, options, 1)
+          .length,
       };
     },
 
     async updateMany(filter, update, options = {}) {
       return {
         modifiedCount: inTransaction(
-          () => updateDocuments(filter, update, options).length,
+          () => updateDocuments("updateMany", filter, update, options).length,
         ),
       };
     },
@@ -209,7 +211,13 @@ export const createSqliteCollection = (database, name) => {
     // the update unless `returnDocument` is "after", as the Collection API
     // specifies; null when nothing matched.
     async findOneAndUpdate(filter, update, options = {}) {
-      const [updated] = updateDocuments(filter, update, options, 1);
+      const [updated] = updateDocuments(
+        "findOneAndUpdate",
+        filter,
+        update,
+        options,
+        1,
+      );
       if (!updated) {
         // eslint-disable-next-line unicorn/no-null -- the Collection API returns null
         return null;
@@ -268,9 +276,9 @@ export const createSqliteCollection = (database, name) => {
     },
 
     async createIndex(key, options = {}) {
-      const unsupported = /** @type {Record<string, unknown>} */ (options);
-      for (const option of ["expireAfterSeconds", "sparse"]) {
-        if (unsupported[option] !== undefined) {
+      // `unique` is the one index option the Collection API defines
+      for (const option of Object.keys(options)) {
+        if (option !== "unique") {
           throw new Error(
             `This database cannot honour the index option \`${option}\`.`,
           );
@@ -363,18 +371,25 @@ export const createSqliteCollection = (database, name) => {
    * Apply a Collection API update to matching documents
    *
    * Synchronous, so a caller can run it inside a transaction without yielding.
+   * @param {"updateOne"|"updateMany"|"findOneAndUpdate"} method - Collection method, to name in an error
    * @param {Record<string, unknown>} filter - Collection API filter
    * @param {object} update - Collection API update
    * @param {{upsert?: boolean, returnDocument?: "before"|"after"}} options - Options, as any of the updating operations take them
    * @param {number} [limit] - Most documents to update
    * @returns {{rowid: number | bigint, before: Document, after: Document}[]} Updated documents
    */
-  function updateDocuments(filter, update, options, limit) {
+  function updateDocuments(method, filter, update, options, limit) {
     if (options.upsert) {
       throw new Error(
         `This database does not support \`upsert\` on an update. Use \`replaceOne\` with \`{ upsert: true }\`, which states the whole document rather than inferring one from the filter.`,
       );
     }
+
+    refuseOptions(
+      method,
+      options,
+      method === "findOneAndUpdate" ? ["returnDocument"] : [],
+    );
 
     const operations = Object.entries(
       /** @type {Record<string, Record<string, unknown>>} */ (update),

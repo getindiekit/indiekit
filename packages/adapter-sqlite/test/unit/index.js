@@ -52,6 +52,12 @@ describe("adapter-sqlite", () => {
     assert.equal(Indiekit.registered.length, 0);
   });
 
+  it("Refuses a file: address with a query, rather than naming a file after it", async () => {
+    const adapter = new SqliteAdapter({ file: "file:indiekit.db?mode=ro" });
+
+    await assert.rejects(adapter.init(fakeIndiekit()), /`\?mode=ro`/);
+  });
+
   it("Opens a relative file: address from the working directory", async () => {
     const cwd = process.cwd();
     const directory = mkdtempSync(path.join(tmpdir(), "adapter-sqlite-"));
