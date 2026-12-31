@@ -12,6 +12,14 @@ describe("frontend/lib/filters/url", () => {
     assert.equal(friendlyUrl("foo.example/bar"), "foo.example/bar");
   });
 
+  it("Returns original string if not an HTTP(S) URL", () => {
+    // A host with a port parses as a URL whose scheme is the hostname
+    assert.equal(friendlyUrl("localhost:3000"), "localhost:3000");
+    assert.equal(friendlyUrl("foo.example:8080"), "foo.example:8080");
+    assert.equal(friendlyUrl("Foo: Bar"), "Foo: Bar");
+    assert.equal(friendlyUrl("http://localhost:3000/"), "localhost:3000");
+  });
+
   it("Gets image URL", () => {
     const application = testApplication({
       imageEndpoint: "/image",

@@ -8,7 +8,9 @@ import path from "node:path";
 export const friendlyUrl = (string) => {
   const url = URL.parse(string);
 
-  if (!url) {
+  // A host with a port, i.e. `localhost:3000`, parses as a URL with the scheme
+  // `localhost:`, so only shorten web URLs
+  if (!url || !["http:", "https:"].includes(url.protocol)) {
     return string;
   }
 
