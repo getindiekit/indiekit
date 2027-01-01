@@ -4,6 +4,7 @@ A database adapter connects Indiekit to the database that holds its data. It pro
 
 Only one database adapter can be configured. Configuring a second throws an error when Indiekit starts.
 
-## Pre-installed plug-ins
+## Official plug-ins
 
-- [MongoDB](mongodb.md) `@indiekit/adapter-mongodb`
+- [MongoDB](mongodb.md) `@indiekit/adapter-mongodb`, installed by default
+- [SQLite](sqlite.md) `@indiekit/adapter-sqlite`

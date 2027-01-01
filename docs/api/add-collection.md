@@ -52,8 +52,10 @@ A plug-in gets its collection from `application.collections.get(name)`. Every da
 A filter is an object whose keys are dotted paths, such as `"properties.name"`.
 
 - A plain value matches by equality. Against an array field it matches if the array contains the value. It does not match the members of an object.
+- `null` matches a field that is missing or holds null, and `{ $ne: null }` matches one that holds any other value. A stored null counts as present for `$exists`. What `null` matches inside an array is not part of the Collection API, and `$in` does not take `null`.
 - Operators: `$ne`, `$in`, `$gt`, `$gte`, `$lt`, `$lte`, `$exists` and `$type` (`"string"`). Several operators on one path are combined with AND.
-- An ordered comparison only matches values of the operand’s type: `{ $lt: "zzz" }` never matches a number.
+- An ordered comparison takes a string, a number or a boolean, and only matches values of the operand’s type: `{ $lt: "zzz" }` never matches a number.
+- Ordered comparisons, `$type` and sorting are defined for a field that holds a single value. What they do with an array field is not part of the Collection API; to match inside an array, use a plain value or `$in`.
 - `$contains` is a literal, case-insensitive substring match. The value is characters, never a pattern. It also matches inside an array.
 - `$or` takes an array of filters at the top level.
 
@@ -132,6 +134,8 @@ const same = await collection
 ```
 
 Indiekit’s own paging uses the first form, so an adapter must support both.
+
+`findOne()` options may carry `sort`, which picks the first document in that order. Any other option is not part of the Collection API, and an adapter that cannot honour one refuses it rather than ignoring it.
 
 ### `native`
 

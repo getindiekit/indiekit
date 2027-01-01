@@ -260,8 +260,8 @@ export const runConformance = ({ name, open }) => {
     });
 
     it("Tells a boolean from a number", async () => {
-      // SQLite stores both as integers, so a backend built on it has to
-      // compare them by their JSON type; MongoDB keeps them apart natively
+      // A boolean is not a number in the Collection API, whatever a backend
+      // stores it as: SQLite, for one, reads both as integers
       await items.insertMany([
         { v: true },
         { v: 1 },
@@ -294,6 +294,17 @@ export const runConformance = ({ name, open }) => {
         documents.map((document) => document.order),
         [3, 2],
       );
+    });
+
+    it("Returns the first document by findOne’s sort", async () => {
+      await items.insertMany([{ order: 2 }, { order: 3 }, { order: 1 }]);
+
+      const document = await items.findOne(
+        { order: { $gt: 0 } },
+        { sort: { order: -1 } },
+      );
+
+      assert.equal(document?.order, 3);
     });
 
     describe("filter and update grammar", () => {
@@ -333,6 +344,18 @@ export const runConformance = ({ name, open }) => {
 
       it("Matches $exists false only where the field is missing", async () => {
         assert.equal(await count({ tags: { $exists: false } }), 1);
+      });
+
+      it("Matches null where a field is missing or null", async () => {
+        // eslint-disable-next-line unicorn/no-null -- a stored null is the case under test
+        await grammar.insertMany([{ n: 20, s: null }, { n: 21 }]);
+
+        // eslint-disable-next-line unicorn/no-null -- the Collection API filter under test
+        assert.equal(await count({ s: null }), 2);
+        // eslint-disable-next-line unicorn/no-null -- the Collection API filter under test
+        assert.equal(await count({ s: { $ne: null } }), 4);
+        assert.equal(await count({ s: { $exists: true } }), 5);
+        assert.equal(await count({ s: { $exists: false } }), 1);
       });
 
       it("Matches $type string only for string values", async () => {
