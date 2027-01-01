@@ -30,7 +30,7 @@
 /**
  * Options for an index
  * @typedef {object} CreateIndexesOptions
- * @property {boolean} [unique] - Reject a document that repeats an indexed value
+ * @property {boolean} [unique] - Reject a document that repeats an indexed value. Only documents that have every indexed field are constrained
  */
 
 /**
